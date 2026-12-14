@@ -34,7 +34,11 @@ LOG_COLS = ['date', 'home', 'away', 'home_goalie', 'away_goalie', 'home_xg', 'aw
             'home_pl_prob', 'away_pl_prob', 'home_spread', 'home_spread_odds', 'away_spread_odds',
             # DraftKings closing line (last line before puck drop), filled in after the game
             'close_home_odds', 'close_away_odds', 'close_home_spread', 'close_home_spread_odds',
-            'close_away_spread_odds', 'close_total_line', 'close_over_odds', 'close_under_odds']
+            'close_away_spread_odds', 'close_total_line', 'close_over_odds', 'close_under_odds',
+            # Starting goalies: 'confirmed' (announced, via ESPN) or 'projected' (our guess),
+            # our recency-based guess, ESPN's listed starter and who actually started (NHL ids)
+            'home_goalie_status', 'away_goalie_status', 'home_guess_id', 'away_guess_id',
+            'home_espn_id', 'away_espn_id', 'home_starter_id', 'away_starter_id']
 ODDS_COLS = ['home_odds', 'away_odds', 'over_odds', 'under_odds', 'home_spread_odds', 'away_spread_odds',
              'close_home_odds', 'close_away_odds', 'close_home_spread_odds', 'close_away_spread_odds',
              'close_over_odds', 'close_under_odds']
@@ -42,6 +46,7 @@ ODDS_COLS = ['home_odds', 'away_odds', 'over_odds', 'under_odds', 'home_spread_o
 CLOSE_KEYS = {'close_home_odds': 'home_ml', 'close_away_odds': 'away_ml', 'close_home_spread': 'home_spread',
               'close_home_spread_odds': 'home_spread_odds', 'close_away_spread_odds': 'away_spread_odds',
               'close_total_line': 'total', 'close_over_odds': 'over_odds', 'close_under_odds': 'under_odds'}
+ID_COLS = ['home_guess_id', 'away_guess_id', 'home_espn_id', 'away_espn_id', 'home_starter_id', 'away_starter_id']
 
 
 # ------------------------------------------------------------------ model
@@ -79,8 +84,11 @@ class Engine:
     def rating(self, player_id):
         return float(self.goalie_now.loc[player_id, 'rating']) if player_id in self.goalie_now.index else 0.0
 
-    def goalie_options(self, team, played_yesterday_starter=None, b2b=False):
-        """Goalies to choose from (current roster), ordered with the projected starter first."""
+    def goalie_options(self, team, played_yesterday_starter=None, b2b=False, announced=None):
+        """Goalies to choose from (current roster), ordered with the likely starter first.
+
+        Returns (options, guess_id, espn_id). `announced` is ESPN's listed starter
+        ({'name', 'status'}); a confirmed starter goes first, otherwise our recency-based guess does."""
         try:
             roster = S.roster_goalies(team)
         except Exception as e:  # roster endpoint down: fall back to recent games
@@ -111,10 +119,52 @@ class Engine:
             rested = not (b2b and o['id'] == played_yesterday_starter and len(opts) > 1)
             return (rested, o['weight'])
 
-        return sorted(opts, key=score, reverse=True)
+        opts = sorted(opts, key=score, reverse=True)
+        guess_id = opts[0]['id'] if opts else None
+        for o in opts:
+            o['status'] = 'projected' if o['id'] == guess_id else None
+
+        espn = match_goalie(announced['name'], opts) if announced else None
+        if announced and espn is None:
+            # Not on the roster we know (e.g. just called up): add him if we have his history
+            known = self.goalie_now[self.goalie_now['name'].map(S.name_key) == S.name_key(announced['name'])]
+            if len(known):
+                pid = known.index[-1]
+                espn = {'id': int(pid), 'name': announced['name'], 'rating': round(self.rating(pid), 3),
+                        'starts_last10': 0, 'weight': 0.0, 'status': None}
+                opts.append(espn)
+            else:
+                print(f'{team}: ESPN starter {announced["name"]} not found on roster')
+        if espn is not None:
+            if announced['status'] == 'confirmed':
+                for o in opts:
+                    o['status'] = None
+                espn['status'] = 'confirmed'
+                opts.remove(espn)
+                opts.insert(0, espn)
+            elif espn['status'] is None:
+                espn['status'] = 'expected'     # ESPN expects him, we don't: shown, not used
+        return opts, guess_id, (espn['id'] if espn is not None else None)
 
 
 # ------------------------------------------------------------------ helpers
+def match_goalie(name, opts):
+    """The option whose name matches `name` (accents and punctuation ignored), else None.
+    Falls back to last name plus first initial, for 'Sam'/'Samuel' style differences."""
+    key = S.name_key(name)
+    for o in opts:
+        if S.name_key(o['name']) == key:
+            return o
+    parts = (name or '').split()
+    if len(parts) < 2:
+        return None
+    first, last = S.name_key(parts[0])[:1], S.name_key(' '.join(parts[1:]))
+    hits = [o for o in opts if len(o['name'].split()) > 1
+            and S.name_key(' '.join(o['name'].split()[1:])) == last
+            and S.name_key(o['name'])[:1] == first]
+    return hits[0] if len(hits) == 1 else None
+
+
 def et_today():
     return datetime.now(ET).date().isoformat()
 
@@ -131,13 +181,14 @@ def load_log():
         if c not in log.columns:
             log[c] = np.nan
     # Text columns: keep them as objects so writing 'OT' into an all-blank column works
-    for c in ['home_goalie', 'away_goalie', 'result_type', 'model_version']:
+    for c in ['home_goalie', 'away_goalie', 'result_type', 'model_version',
+              'home_goalie_status', 'away_goalie_status']:
         log[c] = log[c].astype(object)
     return log[LOG_COLS + [c for c in log.columns if c not in LOG_COLS]]
 
 
 def save_log(log):
-    for c in ['home_won', 'home_score', 'away_score', 'game_id'] + ODDS_COLS:
+    for c in ['home_won', 'home_score', 'away_score', 'game_id'] + ODDS_COLS + ID_COLS:
         log[c] = pd.to_numeric(log[c], errors='coerce').astype('Int64')
     log.sort_values('date', kind='stable').to_csv(LOG_FILE, index=False)
 
@@ -157,6 +208,12 @@ def update_results(log, today):
             log.at[i, 'result_type'] = g['last_period']
             log.at[i, 'home_won'] = int(g['home_score'] > g['away_score'])
             log.at[i, 'game_id'] = g['id']
+            try:   # who actually started, to keep score on the goalie guesses
+                st = S.starting_goalies(g['id'])
+                log.at[i, 'home_starter_id'] = st.get(g['home'])
+                log.at[i, 'away_starter_id'] = st.get(g['away'])
+            except Exception as e:
+                print(f'no starters for game {g["id"]}: {e!r}')
             filled += 1
     print(f'filled in {filled} results')
     return log
@@ -236,6 +293,11 @@ def run(date=None):
             print(f'odds lookup failed: {e}')
             odds = {}
         prev = yesterdays_starters(today)
+        try:
+            announced = S.espn_goalies(today)
+        except Exception as e:
+            print(f'starting goalie lookup failed: {e}')
+            announced = {}
 
         for g in games:
             h, a = g['home'], g['away']
@@ -243,8 +305,9 @@ def run(date=None):
                 print(f'skipping {a}@{h}: no team data')
                 continue
             hb2b, ab2b = int(h in prev), int(a in prev)
-            hopts = eng.goalie_options(h, prev.get(h), hb2b)
-            aopts = eng.goalie_options(a, prev.get(a), ab2b)
+            ann = announced.get((h, a), {})
+            hopts, hguess, hespn = eng.goalie_options(h, prev.get(h), hb2b, ann.get(h))
+            aopts, aguess, aespn = eng.goalie_options(a, prev.get(a), ab2b, ann.get(a))
             hg = hopts[0] if hopts else {'id': None, 'name': 'Unknown', 'rating': 0.0}
             ag = aopts[0] if aopts else {'id': None, 'name': 'Unknown', 'rating': 0.0}
 
@@ -280,7 +343,11 @@ def run(date=None):
                        'model_version': MODEL_VERSION,
                        'home_pl_prob': round(p['home_-1.5'], 3), 'away_pl_prob': round(p['away_-1.5'], 3),
                        'home_spread': o.get('home_spread'), 'home_spread_odds': o.get('home_spread_odds'),
-                       'away_spread_odds': o.get('away_spread_odds')}
+                       'away_spread_odds': o.get('away_spread_odds'),
+                       'home_goalie_status': hg.get('status') or 'projected',
+                       'away_goalie_status': ag.get('status') or 'projected',
+                       'home_guess_id': hguess, 'away_guess_id': aguess,
+                       'home_espn_id': hespn, 'away_espn_id': aespn}
                 log = log[~((log['date'] == today) & (log['home'] == h) & (log['away'] == a))]
                 log = pd.concat([log, pd.DataFrame([row])], ignore_index=True)
 
