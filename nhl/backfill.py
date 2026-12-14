@@ -71,7 +71,11 @@ def predict_date(day, teams, goalies, logged):
 
     eng = P.Engine(teams=t_before, goalies=g_before)
     assert int(eng.data_through) < cut, 'backfill would use games from the day it predicts'
-    odds = closing_odds(day)
+    # Closing lines (moneyline, puck line, total) for finished games; the older summary
+    # format covers any game ESPN hasn't marked finished yet
+    odds = S.espn_closing_odds(day)
+    for k, v in closing_odds(day).items():
+        odds.setdefault(k, v)
 
     # Teams that played the day before are on a back-to-back; their starter comes from the data
     yday = _int_date(P.shift(day, -1))
@@ -125,6 +129,11 @@ def predict_date(day, teams, goalies, logged):
             'total_line': o.get('total'), 'over_prob': round(p['over'], 3),
             'over_odds': o.get('over_odds'), 'under_odds': o.get('under_odds'),
             'model_version': P.MODEL_VERSION, 'source': SOURCE,
+            'home_pl_prob': round(p['home_-1.5'], 3), 'away_pl_prob': round(p['away_-1.5'], 3),
+            'home_spread': o.get('home_spread'), 'home_spread_odds': o.get('home_spread_odds'),
+            'away_spread_odds': o.get('away_spread_odds'),
+            # The odds used are already the closing line, so the closing columns match them
+            **({col: o.get(key) for col, key in P.CLOSE_KEYS.items()} if done and o else {}),
             'home_goalie_status': 'projected', 'away_goalie_status': 'projected',
             'home_guess_id': hguess, 'away_guess_id': aguess,
             'home_starter_id': started.get(h), 'away_starter_id': started.get(a),

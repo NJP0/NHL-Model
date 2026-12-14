@@ -16,6 +16,11 @@ on:
     - cron: '37 23 * * *'   #   6:37 pm                   7:37 pm   pre-game
     - cron: '37 1 * * *'    #   8:37 pm                   9:37 pm   before the 10 pm West Coast games
   workflow_dispatch:        # "Run workflow" button on the Actions tab
+    inputs:
+      backfill_closing:
+        description: 'Also fetch closing lines and scores for every settled game (one-off, ~3 min)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -37,6 +42,10 @@ jobs:
           cache: pip
 
       - run: pip install -r requirements.txt
+
+      - name: Backfill closing lines
+        if: ${{ inputs.backfill_closing }}
+        run: python -m nhl.pipeline backfill-closing
 
       - name: Add yesterday's games, update results, predict today's games
         run: python -m nhl.pipeline
