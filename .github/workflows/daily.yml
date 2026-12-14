@@ -1,0 +1,54 @@
+name: Daily predictions
+
+on:
+  schedule:
+    # Times are UTC. In winter (EST) these are 10:00 am, 4:00 pm and 6:30 pm Eastern.
+    - cron: '0 15 * * *'    # morning: yesterday's results, first predictions and odds
+    - cron: '0 21 * * *'    # afternoon: refreshed odds and goalies
+    - cron: '30 23 * * *'   # just before the 7 pm puck drops: final pre-game lines
+  workflow_dispatch:        # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-predictions
+  cancel-in-progress: false
+
+jobs:
+  predict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      # Past seasons' goalie files never change, so keep them between runs
+      - uses: actions/cache@v4
+        with:
+          path: |
+            data/raw/goalies_2008_to_2024.csv
+            data/raw/goalies_2025.csv
+          key: moneypuck-goalie-history-v1
+
+      - name: Download data, update results, predict today's games
+        run: python -m nhl.pipeline
+
+      - name: Save predictions
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prediction_log.csv docs/data
+          if git diff --cached --quiet; then
+            echo "nothing changed"
+          else
+            git commit -m "Predictions for $(TZ=America/New_York date +%F) ($(TZ=America/New_York date +%H:%M) ET)"
+            git pull --rebase
+            git push
+          fi

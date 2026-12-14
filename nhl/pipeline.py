@@ -1,0 +1,256 @@
+"""The daily run: download data, retrain, fill in results, predict today's games,
+and write the JSON the web page reads.
+
+    python -m nhl.pipeline              # today (US Eastern date)
+    python -m nhl.pipeline 2026-12-15   # a specific date
+"""
+import json
+import os
+import sys
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+import numpy as np
+import pandas as pd
+
+from . import data as D
+from . import features as F
+from . import model as M
+from . import sources as S
+
+ET = ZoneInfo('America/New_York')
+LOG_FILE = os.path.join(D.ROOT, 'prediction_log.csv')
+SITE_DATA = os.path.join(D.ROOT, 'docs', 'data')
+MODEL_VERSION = 'v2-ewm16-g60'
+OT_HOME = 0.5          # share of OT/shootout games the home team wins
+LOG_COLS = ['date', 'home', 'away', 'home_goalie', 'away_goalie', 'home_xg', 'away_xg',
+            'home_win_prob', 'away_win_prob', 'home_won', 'home_odds', 'away_odds',
+            'game_id', 'home_score', 'away_score', 'result_type', 'total_line',
+            'over_prob', 'over_odds', 'under_odds', 'model_version']
+
+
+# ------------------------------------------------------------------ model
+class Engine:
+    """Everything needed to price a game: trained model, team form, goalie ratings."""
+
+    def __init__(self, cfg=None):
+        self.cfg = cfg or F.Config()
+        paths = D.fetch_all()
+        teams = D.load_teams(paths['teams'])
+        self.goalies = D.load_goalies(paths['goalies'])
+        t = F.team_table(teams, self.goalies, self.cfg)
+        m = F.matchup_table(t, self.cfg)
+        self.model = M.fit(m[m['season'] >= 2010], self.cfg)
+        self.form = F.team_form_now(t, self.cfg)
+        self.goalie_now = F.goalie_ratings_now(self.goalies, self.cfg)
+        self.starters = F.starters(F.goalie_table(self.goalies, self.cfg))
+        self.data_through = str(teams['gameDate'].max())
+
+        # Unpack scaler + Poisson GLM into one linear formula: log(xG) = b + w . x
+        scaler, glm = self.model[0], self.model[-1]
+        w = glm.coef_ / scaler.scale_
+        self.w = dict(zip(F.feature_names(self.cfg), w))
+        self.b = glm.intercept_ - float(np.dot(w, scaler.mean_))
+
+    def base_eta(self, team, opp, is_home, b2b, opp_b2b):
+        """log(expected goals) for `team`, leaving out the two goalie terms."""
+        x = {c: self.form.loc[team, c] for c in F.form_cols(self.cfg)}
+        x.update({'opp_' + c: self.form.loc[opp, c] for c in F.form_cols(self.cfg)})
+        x.update({'is_home': is_home, 'b2b': b2b, 'opp_b2b': opp_b2b})
+        return self.b + sum(self.w[k] * v for k, v in x.items())
+
+    def xg(self, base, own_goalie, opp_goalie):
+        return float(np.exp(base + self.w['goalie_rating'] * own_goalie
+                            + self.w['opp_goalie_rating'] * opp_goalie))
+
+    def rating(self, player_id):
+        return float(self.goalie_now.loc[player_id, 'rating']) if player_id in self.goalie_now.index else 0.0
+
+    def goalie_options(self, team, played_yesterday_starter=None, b2b=False):
+        """Goalies to choose from (current roster), ordered with the projected starter first."""
+        try:
+            roster = S.roster_goalies(team)
+        except Exception as e:  # roster endpoint down: fall back to MoneyPuck
+            print(f'roster lookup failed for {team}: {e}')
+            roster = []
+        if not roster:
+            g = self.goalie_now[self.goalie_now['team'] == team]
+            roster = list(zip(g.index, g['name']))
+
+        # Recent starts, newest last; MoneyPuck can lag a day, so add yesterday's
+        # starter from the NHL box score when it's missing
+        seq = list(self.starters[self.starters['playerTeam'] == team]
+                   .sort_values('gameDate').tail(20)['playerId'])
+        if played_yesterday_starter and (not seq or seq[-1] != played_yesterday_starter):
+            seq.append(played_yesterday_starter)
+        # Starts weighted by recency (half-life 6 games): picked the actual starter
+        # 65% of the time in Nov-Dec 2026, better than raw counts or "last starter"
+        weight = Counter()
+        for i, pid in enumerate(seq):
+            weight[pid] += 0.5 ** ((len(seq) - 1 - i) / 6)
+        last10 = Counter(seq[-10:])
+        opts = [{'id': int(pid), 'name': name, 'rating': round(self.rating(pid), 3),
+                 'starts_last10': int(last10.get(pid, 0)), 'weight': round(weight.get(pid, 0), 3)}
+                for pid, name in roster]
+
+        def score(o):
+            # On the second night of a back-to-back, teams usually start the other goalie
+            rested = not (b2b and o['id'] == played_yesterday_starter and len(opts) > 1)
+            return (rested, o['weight'])
+
+        return sorted(opts, key=score, reverse=True)
+
+
+# ------------------------------------------------------------------ helpers
+def et_today():
+    return datetime.now(ET).date().isoformat()
+
+
+def shift(date, days):
+    return (datetime.fromisoformat(date) + timedelta(days=days)).date().isoformat()
+
+
+def load_log():
+    if not os.path.exists(LOG_FILE):
+        return pd.DataFrame(columns=LOG_COLS)
+    log = pd.read_csv(LOG_FILE, dtype={'date': str})
+    for c in LOG_COLS:
+        if c not in log.columns:
+            log[c] = np.nan
+    # Text columns: keep them as objects so writing 'OT' into an all-blank column works
+    for c in ['home_goalie', 'away_goalie', 'result_type', 'model_version']:
+        log[c] = log[c].astype(object)
+    return log[LOG_COLS + [c for c in log.columns if c not in LOG_COLS]]
+
+
+def save_log(log):
+    for c in ['home_won', 'home_score', 'away_score', 'game_id',
+              'home_odds', 'away_odds', 'over_odds', 'under_odds']:
+        log[c] = pd.to_numeric(log[c], errors='coerce').astype('Int64')
+    log.sort_values('date', kind='stable').to_csv(LOG_FILE, index=False)
+
+
+def update_results(log, today):
+    """Fill in final scores for logged games that have finished (OT and shootouts included)."""
+    pending = log[log['home_won'].isna() & (log['date'] < today)]
+    filled = 0
+    for date in sorted(pending['date'].unique()):
+        finals = {(g['home'], g['away']): g for g in S.games_on(date) if g['state'] in ('OFF', 'FINAL')}
+        for i in pending.index[pending['date'] == date]:
+            g = finals.get((log.at[i, 'home'], log.at[i, 'away']))
+            if g is None:
+                continue
+            log.at[i, 'home_score'] = g['home_score']
+            log.at[i, 'away_score'] = g['away_score']
+            log.at[i, 'result_type'] = g['last_period']
+            log.at[i, 'home_won'] = int(g['home_score'] > g['away_score'])
+            log.at[i, 'game_id'] = g['id']
+            filled += 1
+    print(f'filled in {filled} results')
+    return log
+
+
+def yesterdays_starters(date):
+    """{team: starter playerId} for teams that played the day before `date`."""
+    out = {}
+    for g in S.games_on(shift(date, -1)):
+        if g['game_type'] in (2, 3):
+            # Every team that played yesterday is on a back-to-back today
+            out.setdefault(g['home'], None)
+            out.setdefault(g['away'], None)
+            try:
+                out.update(S.starting_goalies(g['id']))
+            except Exception as e:
+                print(f'no starters yet for game {g["id"]}: {e!r}')
+    return out
+
+
+def edge_block(prob, odds):
+    if odds is None or (isinstance(odds, float) and np.isnan(odds)):
+        return None
+    return {'odds': int(odds), 'implied': round(M.implied_prob(odds), 4),
+            'edge': round(prob - M.implied_prob(odds), 4), 'ev': round(M.ev_per_dollar(prob, odds), 4)}
+
+
+# ------------------------------------------------------------------ main
+def run(date=None):
+    today = date or et_today()
+    log = update_results(load_log(), today)
+
+    games = [g for g in S.games_on(today) if g['game_type'] in (2, 3)]
+    print(f'{len(games)} games on {today}')
+    out_games = []
+    if games:
+        eng = Engine()
+        try:
+            odds = S.espn_odds(today)
+        except Exception as e:
+            print(f'odds lookup failed: {e}')
+            odds = {}
+        prev = yesterdays_starters(today)
+
+        for g in games:
+            h, a = g['home'], g['away']
+            if h not in eng.form.index or a not in eng.form.index:
+                print(f'skipping {a}@{h}: no team data')
+                continue
+            hb2b, ab2b = int(h in prev), int(a in prev)
+            hopts = eng.goalie_options(h, prev.get(h), hb2b)
+            aopts = eng.goalie_options(a, prev.get(a), ab2b)
+            hg = hopts[0] if hopts else {'id': None, 'name': 'Unknown', 'rating': 0.0}
+            ag = aopts[0] if aopts else {'id': None, 'name': 'Unknown', 'rating': 0.0}
+
+            base_h = eng.base_eta(h, a, 1, hb2b, ab2b)
+            base_a = eng.base_eta(a, h, 0, ab2b, hb2b)
+            hxg, axg = eng.xg(base_h, hg['rating'], ag['rating']), eng.xg(base_a, ag['rating'], hg['rating'])
+            o = odds.get((h, a), {})
+            p = M.game_probs(hxg, axg, OT_HOME, o.get('total') or 5.5)
+
+            out_games.append({
+                'id': g['id'], 'start_utc': g['start_utc'], 'state': g['state'],
+                'home_score': g['home_score'], 'away_score': g['away_score'],
+                'home': {'abbr': h, 'b2b': hb2b, 'goalies': hopts,
+                         'form': {k: round(float(eng.form.loc[h, k]), 3) for k in F.form_cols(eng.cfg)}},
+                'away': {'abbr': a, 'b2b': ab2b, 'goalies': aopts,
+                         'form': {k: round(float(eng.form.loc[a, k]), 3) for k in F.form_cols(eng.cfg)}},
+                'base_home': base_h, 'base_away': base_a,
+                'odds': o or None,
+                'projected': {'home_xg': round(hxg, 3), 'away_xg': round(axg, 3),
+                              'home_win': round(p['home_win'], 4), 'away_win': round(p['away_win'], 4),
+                              'home_edge': edge_block(p['home_win'], o.get('home_ml')),
+                              'away_edge': edge_block(p['away_win'], o.get('away_ml'))},
+            })
+
+            # Log (or refresh) the pre-game prediction; once a game starts its row is frozen
+            if g['state'] in ('FUT', 'PRE'):
+                row = {'date': today, 'home': h, 'away': a, 'home_goalie': hg['name'], 'away_goalie': ag['name'],
+                       'home_xg': round(hxg, 2), 'away_xg': round(axg, 2),
+                       'home_win_prob': round(p['home_win'], 3), 'away_win_prob': round(p['away_win'], 3),
+                       'home_won': np.nan, 'home_odds': o.get('home_ml'), 'away_odds': o.get('away_ml'),
+                       'game_id': g['id'], 'total_line': o.get('total'), 'over_prob': round(p['over'], 3),
+                       'over_odds': o.get('over_odds'), 'under_odds': o.get('under_odds'),
+                       'model_version': MODEL_VERSION}
+                log = log[~((log['date'] == today) & (log['home'] == h) & (log['away'] == a))]
+                log = pd.concat([log, pd.DataFrame([row])], ignore_index=True)
+
+        meta = {'w_goalie': eng.w['goalie_rating'], 'w_opp_goalie': eng.w['opp_goalie_rating'],
+                'data_through': eng.data_through}
+    else:
+        meta = {}
+
+    save_log(log)
+    os.makedirs(SITE_DATA, exist_ok=True)
+    today_json = {'date': today, 'generated_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+                  'model_version': MODEL_VERSION, 'ot_home': OT_HOME, 'max_goals': M.MAX_GOALS,
+                  **meta, 'games': out_games}
+    with open(os.path.join(SITE_DATA, 'today.json'), 'w') as f:
+        json.dump(today_json, f, indent=1, default=lambda x: None if pd.isna(x) else x)
+    hist = log.replace({np.nan: None}).to_dict(orient='records')
+    with open(os.path.join(SITE_DATA, 'history.json'), 'w') as f:
+        json.dump(hist, f, default=lambda x: None if pd.isna(x) else (x.item() if hasattr(x, 'item') else x))
+    print(f'wrote {len(out_games)} games to docs/data/today.json')
+
+
+if __name__ == '__main__':
+    run(sys.argv[1] if len(sys.argv) > 1 else None)
