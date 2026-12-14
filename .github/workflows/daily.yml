@@ -2,10 +2,19 @@ name: Daily predictions
 
 on:
   schedule:
-    # Times are UTC. In winter (EST) these are 10:00 am, 4:00 pm and 6:30 pm Eastern.
-    - cron: '0 15 * * *'    # morning: yesterday's results, first predictions and odds
-    - cron: '0 21 * * *'    # afternoon: refreshed odds and goalies
-    - cron: '30 23 * * *'   # just before the 7 pm puck drops: final pre-game lines
+    # Cron times are UTC, so each Eastern time shifts by an hour with daylight saving.
+    # The pre-game runs cover both offsets: whatever the season, two of them are due
+    # between 6 and 7 pm Eastern. They are set off the hour because GitHub starts scheduled
+    # runs late, most of all at the top of the hour; a run due at 6:07 pm can start up to
+    # 53 minutes late and still land before a 7 pm puck drop.
+    #                           Eastern (EST, Nov-Mar)   Eastern (EDT, Mar-Nov)
+    - cron: '17 14 * * *'   #   9:17 am                  10:17 am   results, first predictions
+    - cron: '47 20 * * *'   #   3:47 pm                   4:47 pm   refreshed odds and goalies
+    - cron: '7 22 * * *'    #   5:07 pm                   6:07 pm   pre-game
+    - cron: '37 22 * * *'   #   5:37 pm                   6:37 pm   pre-game
+    - cron: '7 23 * * *'    #   6:07 pm                   7:07 pm   pre-game
+    - cron: '37 23 * * *'   #   6:37 pm                   7:37 pm   pre-game
+    - cron: '37 1 * * *'    #   8:37 pm                   9:37 pm   before the 10 pm West Coast games
   workflow_dispatch:        # "Run workflow" button on the Actions tab
 
 permissions:
@@ -34,13 +43,38 @@ jobs:
 
       - name: Save predictions
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add prediction_log.csv docs/data data/team_games.csv data/goalie_games.csv
           if git diff --cached --quiet; then
             echo "nothing changed"
-          else
-            git commit -m "Predictions for $(TZ=America/New_York date +%F) ($(TZ=America/New_York date +%H:%M) ET)"
-            git pull --rebase
-            git push
+            exit 0
           fi
+          git commit -m "Predictions for $(TZ=America/New_York date +%F) ($(TZ=America/New_York date +%H:%M) ET)"
+
+          # main may have moved while the pipeline ran. Rebase onto it and push, retrying
+          # if someone pushes in between. A conflict stops the run with a red X and an
+          # error on the run page instead of leaving the predictions unsaved without a word.
+          for attempt in 1 2 3; do
+            git fetch origin "$GITHUB_REF_NAME"
+            if ! git rebase FETCH_HEAD; then
+              files=$(git diff --name-only --diff-filter=U | tr '\n' ' ')
+              git rebase --abort || true
+              echo "::error title=Predictions not saved::This run's files conflict with newer commits on $GITHUB_REF_NAME. Nothing was pushed. Conflicting files: $files. Re-run the workflow to predict again from the latest $GITHUB_REF_NAME."
+              {
+                echo "### Predictions not saved"
+                echo "This run's output conflicts with newer commits on \`$GITHUB_REF_NAME\`, so nothing was pushed."
+                echo "Files: \`$files\`"
+                echo "Re-run the workflow to predict again from the latest \`$GITHUB_REF_NAME\`."
+              } >> "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then
+              exit 0
+            fi
+            echo "::warning::push rejected (attempt $attempt), fetching again"
+            sleep $((attempt * 5))
+          done
+          echo "::error title=Predictions not saved::Push to $GITHUB_REF_NAME was rejected 3 times. Nothing was pushed."
+          exit 1

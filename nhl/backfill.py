@@ -94,8 +94,9 @@ def predict_date(day, teams, goalies, logged):
             continue
         hb2b, ab2b = int(h in prev), int(a in prev)
         roster = lambda team: list(last_team[last_team['team'] == team]['name'].items())
-        hopts = eng.goalie_options(h, prev.get(h), hb2b, roster=roster(h))
-        aopts = eng.goalie_options(a, prev.get(a), ab2b, roster=roster(a))
+        # ESPN's announced starters aren't kept after the game, so the backfill uses our guess
+        hopts, hguess, _ = eng.goalie_options(h, prev.get(h), hb2b, roster=roster(h))
+        aopts, aguess, _ = eng.goalie_options(a, prev.get(a), ab2b, roster=roster(a))
         hg = hopts[0] if hopts else {'name': 'Unknown', 'rating': 0.0}
         ag = aopts[0] if aopts else {'name': 'Unknown', 'rating': 0.0}
 
@@ -106,6 +107,12 @@ def predict_date(day, teams, goalies, logged):
         p = M.game_probs(hxg, axg, P.OT_HOME, o.get('total') or 5.5)
 
         done = g['state'] in ('OFF', 'FINAL')
+        started = {}
+        if done:   # who actually started, to keep score on the goalie guesses (as the daily run does)
+            try:
+                started = S.starting_goalies(g['id'])
+            except Exception as e:
+                print(f'  no starters for game {g["id"]}: {e!r}')
         rows.append({
             'date': day, 'home': h, 'away': a, 'home_goalie': hg['name'], 'away_goalie': ag['name'],
             'home_xg': round(hxg, 2), 'away_xg': round(axg, 2),
@@ -118,6 +125,9 @@ def predict_date(day, teams, goalies, logged):
             'total_line': o.get('total'), 'over_prob': round(p['over'], 3),
             'over_odds': o.get('over_odds'), 'under_odds': o.get('under_odds'),
             'model_version': P.MODEL_VERSION, 'source': SOURCE,
+            'home_goalie_status': 'projected', 'away_goalie_status': 'projected',
+            'home_guess_id': hguess, 'away_guess_id': aguess,
+            'home_starter_id': started.get(h), 'away_starter_id': started.get(a),
         })
     return rows
 
