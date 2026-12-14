@@ -18,12 +18,20 @@ games. Each run:
 3. **Fills in results** for logged games from the NHL API, including OT and shootout winners.
 4. **Predicts today's games.** It finds back-to-backs from yesterday's schedule, projects
    each starting goalie and pulls DraftKings moneyline, puck line and total odds from ESPN.
+   Once a starter is **confirmed** (ESPN's scoreboard marks its probable goalie "Confirmed"
+   when the team or beat reporters announce it), that goalie replaces our guess. Starters
+   are usually confirmed after the morning skate, so the afternoon and early-evening runs
+   pick them up.
+   ESPN's earlier "Expected" goalie is shown and logged but not used yet.
 5. **Saves everything:** it appends to `prediction_log.csv` and writes
    `docs/data/today.json` and `docs/data/history.json`. The web page in `docs/` reads
    these files.
 
 A game's row in the log keeps updating until puck drop, then stays fixed. The log records
-the prediction made with the last odds and projected goalies before the game.
+the prediction made with the last odds and goalies before the game. Goalie columns:
+`*_goalie_status` (`confirmed` or `projected`), `*_guess_id` (our recency-based guess),
+`*_espn_id` (ESPN's listed starter) and `*_starter_id` (who actually started), all NHL
+player ids, so the accuracy of each can be checked.
 
 If newer commits on `main` conflict with a run's output, the run fails with a red X and a
 "Predictions not saved" error, and nothing is pushed. Re-run the workflow to predict again.
@@ -36,9 +44,10 @@ If newer commits on `main` conflict with a run's output, the run fails with a re
   most likely score. Each bet (ML, puck line, over/under) shows its model probability,
   break-even probability, edge and EV per $1. Bets at or above your edge threshold are
   highlighted.
-- **Goalie dropdowns:** projected starters are a guess, right about 65% of the time. When
-  the real starter is announced, pick them and every number recalculates instantly. Your
-  pick is remembered on that device.
+- **Goalie dropdowns:** each goalie is labeled Confirmed (announced starter) or Projected
+  (our guess, right about 65% of the time). When ESPN expects a different goalie, the card
+  says so. Pick any goalie and every number recalculates instantly. Your pick is remembered
+  on that device until that team's starter is confirmed.
 - **Results:** pick record, profit from betting every model favorite, profit from value
   bets at your edge threshold, calibration, a cumulative profit chart and recent games.
 

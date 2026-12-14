@@ -184,7 +184,10 @@ function bet(label, prob, odds, push = 0) {
 
 // ------------------------------------------------------------ Today view
 let TODAY = null;
-function goalieKey(gameId, side) { return `g:${TODAY.date}:${gameId}:${side}`; }
+// A pick made before the starter was confirmed is dropped once he is (new key)
+function goalieKey(g, side) {
+  return `g:${TODAY.date}:${g.id}:${side}` + (g[side].goalies[0]?.status === 'confirmed' ? ':c' : '');
+}
 
 function renderToday() {
   const root = $('#view-today');
@@ -196,7 +199,7 @@ function renderToday() {
     `${dt.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })} · `,
     `updated ${gen.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}`,
     TODAY.data_through ? ` · stats through ${TODAY.data_through.replace(/(\d{4})(\d{2})(\d{2})/, '$2/$3')}` : '',
-    ' · projected goalies are guesses: switch to the confirmed starter when announced'));
+    ' · goalies marked Confirmed are announced starters; Projected ones are guesses until announced'));
   if (!TODAY.games.length) { root.append(h('div', { class: 'empty' }, 'No NHL games today.')); return; }
   const grid = h('div', { class: 'grid' });
   const games = [...TODAY.games].sort((a, b) => a.start_utc.localeCompare(b.start_utc));
@@ -207,8 +210,8 @@ function renderToday() {
 function gameCard(g) {
   const card = h('div', { class: 'card' });
   const draw = () => {
-    const hgId = store.get(goalieKey(g.id, 'home'), g.home.goalies[0]?.id);
-    const agId = store.get(goalieKey(g.id, 'away'), g.away.goalies[0]?.id);
+    const hgId = store.get(goalieKey(g, 'home'), g.home.goalies[0]?.id);
+    const agId = store.get(goalieKey(g, 'away'), g.away.goalies[0]?.id);
     const hg = g.home.goalies.find(x => x.id === hgId) || g.home.goalies[0] || { rating: 0 };
     const ag = g.away.goalies.find(x => x.id === agId) || g.away.goalies[0] || { rating: 0 };
     const hxg = Math.exp(g.base_home + TODAY.w_goalie * hg.rating + TODAY.w_opp_goalie * ag.rating);
@@ -238,15 +241,23 @@ function gameCard(g) {
 
     const goalieSelect = (side, team, chosen) => {
       const sel = h('select', { 'aria-label': `${team.abbr} goalie`, onchange: e => {
-        store.set(goalieKey(g.id, side), Number(e.target.value)); draw(); } },
+        store.set(goalieKey(g, side), Number(e.target.value)); draw(); } },
         team.goalies.map((x, i) => {
           const opt = h('option', { value: x.id }, x.name);
           if (x.id === chosen.id) opt.selected = true;
           return opt;
         }));
       return h('div', { class: 'goalie' }, sel,
-        h('div', { class: 'sub' }, `${chosen.id === team.goalies[0]?.id ? 'Projected' : 'Your pick'} · GSAx/100 ${signed(chosen.rating ?? 0)} · ${chosen.starts_last10 ?? 0}/10 starts`,
-          team.b2b ? h('span', { class: 'tag' }, 'B2B') : null));
+        h('div', { class: 'sub' }, `${label(team, chosen)} · GSAx/100 ${signed(chosen.rating ?? 0)} · ${chosen.starts_last10 ?? 0}/10 starts`,
+          team.b2b ? h('span', { class: 'tag' }, 'B2B') : null),
+        espnPick(team, chosen));
+    };
+    const label = (team, x) => x.id === team.goalies[0]?.id
+      ? (x.status === 'confirmed' ? 'Confirmed' : 'Projected') : 'Your pick';
+    // ESPN lists a different expected starter than ours (not confirmed yet)
+    const espnPick = (team, chosen) => {
+      const e = team.goalies.find(x => x.status === 'expected');
+      return e && e.id !== chosen.id ? h('div', { class: 'sub' }, `ESPN expects ${e.name}`) : null;
     };
     const teamRow = (team, side, chosen, xg) => h('div', { class: 'team-row' },
       h('div', { class: 'abbr' }, team.abbr),
