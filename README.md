@@ -36,6 +36,12 @@ player ids, so the accuracy of each can be checked.
 If newer commits on `main` conflict with a run's output, the run fails with a red X and a
 "Predictions not saved" error, and nothing is pushed. Re-run the workflow to predict again.
 
+The log saves the moneyline, puck line (DraftKings line and odds, plus the model's chance
+each team wins by 2+) and total. After a game ends, the next run adds DraftKings' **closing
+line** for all three markets from ESPN's game summary. To fill closing lines and final
+scores for games logged before this existed, run the workflow by hand with
+"backfill closing lines" ticked (or `python -m nhl.pipeline backfill-closing`).
+
 ## The web page
 
 `docs/index.html` is served by GitHub Pages:
@@ -50,6 +56,9 @@ If newer commits on `main` conflict with a run's output, the run fails with a re
   on that device until that team's starter is confirmed.
 - **Results:** pick record, profit from betting every model favorite, profit from value
   bets at your edge threshold, calibration, a cumulative profit chart and recent games.
+  **Against the closing line** compares the model's log loss with the no-vig closing
+  line for moneyline, puck line and total, and shows how often value bets got a better
+  price than the close and their average closing-line value (CLV).
 
 ## Data: all from the NHL API
 
