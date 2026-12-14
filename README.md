@@ -20,7 +20,8 @@ games. Each run:
    each starting goalie and pulls DraftKings moneyline, puck line and total odds from ESPN.
    Once a starter is **confirmed** (ESPN's scoreboard marks its probable goalie "Confirmed"
    when the team or beat reporters announce it), that goalie replaces our guess. Starters
-   are usually confirmed after the morning skate, so the 4 pm and 6:30 pm runs pick them up.
+   are usually confirmed after the morning skate, so the afternoon and early-evening runs
+   pick them up.
    ESPN's earlier "Expected" goalie is shown and logged but not used yet.
 5. **Saves everything:** it appends to `prediction_log.csv` and writes
    `docs/data/today.json` and `docs/data/history.json`. The web page in `docs/` reads
