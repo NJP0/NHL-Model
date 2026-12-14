@@ -304,6 +304,122 @@ function strategyBets(r) {
   return out;
 }
 
+// ------------------------------------------------------------ closing line
+const noVig = (a, b) => implied(a) / (implied(a) + implied(b));
+const logLoss = (p, y) => -(y ? Math.log(Math.max(p, 1e-9)) : Math.log(Math.max(1 - p, 1e-9)));
+const num = x => x == null || x === '' ? null : Number(x);
+
+// Each settled game priced three ways at the closing line. One "side" per market is scored
+// (home ML, home puck line, over); `bets` are the value bets the model flagged at our logged odds.
+function closeMarkets(r) {
+  if (num(r.close_home_odds) == null || num(r.close_away_odds) == null) return [];
+  const out = [];
+  const hs = num(r.home_score), as = num(r.away_score);
+  let grid = null;
+  const P = () => grid || (grid = probs(r.home_xg, r.away_xg, TODAY?.ot_home ?? 0.5, TODAY?.max_goals ?? 12));
+  const side = (label, prob, taken, close, fair, won) => {
+    const s = { label, prob, close, fair, won };
+    if (taken != null) {
+      s.taken = taken; s.edge = prob - implied(taken);
+      s.beat = payout(taken) > payout(close) ? 1 : payout(taken) < payout(close) ? -1 : 0;
+      s.clv = fair * payout(taken) - (1 - fair);   // EV of our price if the closing line is the truth
+    }
+    return s;
+  };
+
+  // Moneyline
+  const fairH = noVig(r.close_home_odds, r.close_away_odds);
+  out.push({ market: 'Moneyline', prob: r.home_win_prob, fair: fairH, y: r.home_won == 1,
+    sides: [side(`${r.home} ML`, r.home_win_prob, num(r.home_odds), r.close_home_odds, fairH, r.home_won == 1),
+            side(`${r.away} ML`, r.away_win_prob, num(r.away_odds), r.close_away_odds, 1 - fairH, r.home_won == 0)] });
+
+  // Puck line, at the closing line (nearly always ±1.5, which can't push)
+  const L = num(r.close_home_spread);
+  if (L != null && hs != null && num(r.close_home_spread_odds) != null) {
+    let ph;
+    if (L === -1.5 && r.home_pl_prob != null) ph = r.home_pl_prob;
+    else if (L === 1.5 && r.away_pl_prob != null) ph = 1 - r.away_pl_prob;
+    else ph = P().cover('home', L)[0];
+    const margin = hs - as + L;
+    if (margin !== 0) {
+      const fair = noVig(r.close_home_spread_odds, r.close_away_spread_odds);
+      const same = num(r.home_spread) === L;   // our logged price is only comparable at the same line
+      const hl = `${r.home} ${signed(L, 1)}`, al = `${r.away} ${signed(-L, 1)}`;
+      out.push({ market: 'Puck line', prob: ph, fair, y: margin > 0,
+        sides: [side(hl, ph, same ? num(r.home_spread_odds) : null, r.close_home_spread_odds, fair, margin > 0),
+                side(al, 1 - ph, same ? num(r.away_spread_odds) : null, r.close_away_spread_odds, 1 - fair, margin < 0)] });
+    }
+  }
+
+  // Total, at the closing total
+  const T = num(r.close_total_line);
+  if (T != null && hs != null && num(r.close_over_odds) != null) {
+    // NHL final scores already count the shootout winner's goal, as books do for totals
+    const goals = hs + as;
+    if (goals !== T) {
+      let po;
+      if (num(r.total_line) === T && r.over_prob != null) po = r.over_prob;
+      else { const [ov, un] = P().total(T); po = ov / (ov + un); }
+      const fair = noVig(r.close_over_odds, r.close_under_odds);
+      const same = num(r.total_line) === T;
+      out.push({ market: 'Total', prob: po, fair, y: goals > T,
+        sides: [side(`Over ${T}`, po, same ? num(r.over_odds) : null, r.close_over_odds, fair, goals > T),
+                side(`Under ${T}`, 1 - po, same ? num(r.under_odds) : null, r.close_under_odds, 1 - fair, goals < T)] });
+    }
+  }
+  return out;
+}
+
+function closingSummary(done) {
+  const acc = {};
+  for (const r of done) for (const m of closeMarkets(r)) {
+    const a = acc[m.market] ||= { n: 0, model: 0, close: 0, bets: 0, beat: 0, clv: 0 };
+    a.n++; a.model += logLoss(m.prob, m.y); a.close += logLoss(m.fair, m.y);
+    for (const s of m.sides) if (s.edge != null && s.edge >= edgeMin) {
+      a.bets++; a.clv += s.clv; if (s.beat > 0) a.beat++;
+    }
+  }
+  return ['Moneyline', 'Puck line', 'Total'].filter(k => acc[k]).map(k => ({ market: k, ...acc[k] }));
+}
+
+function closeTile(done) {
+  const ml = closingSummary(done).find(a => a.market === 'Moneyline');
+  if (!ml) return null;
+  const d = (ml.close - ml.model) / ml.n;
+  return h('div', { class: 'tile' }, h('div', { class: 'label' }, 'Moneyline vs closing line'),
+    h('div', { class: 'value' }, h('span', { class: d > 0 ? 'pos' : 'neg' }, d > 0 ? 'Beating it' : 'Behind it')),
+    h('div', { class: 'delta' }, `log loss ${(ml.model / ml.n).toFixed(4)} vs ${(ml.close / ml.n).toFixed(4)} · ${ml.n} games`));
+}
+
+function closingSection(done) {
+  const rows = closingSummary(done);
+  const wrap = h('div', {});
+  wrap.append(h('h2', {}, 'Against the closing line'));
+  if (!rows.length) { wrap.append(h('p', { class: 'meta' }, 'No closing lines logged yet.')); return wrap; }
+  wrap.append(h('div', { class: 'table-card' }, h('table', {},
+    h('thead', {}, h('tr', {}, ['Market', 'Games', 'Model log loss', 'Closing line log loss', 'Sharper',
+      `Value bets (≥ ${pct(edgeMin, 0)})`, 'Beat the close', 'Avg CLV'].map((x, i) =>
+      h('th', { class: i ? 'num' : null }, x)))),
+    h('tbody', {}, rows.map(a => {
+      const m = a.model / a.n, c = a.close / a.n, better = m < c;
+      return h('tr', {},
+        h('td', {}, a.market), h('td', { class: 'num' }, a.n),
+        h('td', { class: 'num' }, m.toFixed(4)), h('td', { class: 'num' }, c.toFixed(4)),
+        h('td', { class: 'num ' + (better ? 'pos' : 'neg') }, better ? 'Model' : 'Closing line'),
+        h('td', { class: 'num' }, a.bets || '—'),
+        h('td', { class: 'num' }, a.bets ? pct(a.beat / a.bets, 0) : '—'),
+        h('td', { class: 'num ' + (a.clv >= 0 ? 'pos' : 'neg') }, a.bets ? signed(a.clv / a.bets * 100, 1) + '%' : '—'));
+    })))));
+  wrap.append(h('p', { class: 'meta' },
+    'Closing line = DraftKings’ last price before puck drop, with the bookmaker’s margin removed. ',
+    'Log loss scores each probability against the result (lower is better); the model beats the closing line ',
+    'only if its log loss is lower. Beat the close = our logged odds paid more than the closing odds. ',
+    'Avg CLV = expected profit per $1 at our odds if the closing line is the true probability. ',
+    'Our odds come from the last run before the game, so they are often close to the closing line. ',
+    'Puck lines and totals are scored at the closing line; bets there need odds logged at that same line.'));
+  return wrap;
+}
+
 function renderResults() {
   const root = $('#view-results');
   root.replaceChildren();
@@ -340,27 +456,34 @@ function renderResults() {
     tile('Betting every model favorite', units(fav.u), `${fav.n} bets · ROI ${fav.n ? pct(fav.u / fav.n) : '—'}`),
     tile(`Value bets (edge ≥ ${pct(edgeMin, 0)})`, units(val.u), `${val.n} bets · ${val.w} won · ROI ${val.n ? pct(val.u / val.n) : '—'}`),
     tile('Calibration', `${expHome.toFixed(0)} / ${actHome}`, 'home wins expected / actual'),
+    closeTile(done),
   ));
 
   root.append(h('h2', {}, 'Cumulative profit, 1 unit per bet (moneyline)'));
   root.append(profitChart(points));
   root.append(h('p', { class: 'meta' }, 'Under ~300 bets, results are mostly luck. Games without logged odds count toward the record but not profit.'));
 
+  root.append(closingSection(done));
+
   root.append(h('h2', {}, 'Recent games'));
   const recent = [...done].reverse().slice(0, 60);
   root.append(h('div', { class: 'table-card' }, h('table', {},
-    h('thead', {}, h('tr', {}, ['Date', 'Matchup', 'Goalies', 'Model', 'Odds', 'Result', 'Pick'].map((x, i) =>
+    h('thead', {}, h('tr', {}, ['Date', 'Matchup', 'Goalies', 'Model', 'Our odds', 'Close', 'Result', 'Pick'].map((x, i) =>
       h('th', { class: i >= 3 ? 'num' : null }, x)))),
     h('tbody', {}, recent.map(r => {
       const pickHome = r.home_win_prob > 0.5;
       const pickProb = pickHome ? r.home_win_prob : r.away_win_prob;
       const pickOdds = pickHome ? r.home_odds : r.away_odds;
+      const closeOdds = pickHome ? r.close_home_odds : r.close_away_odds;
+      const beat = pickOdds != null && closeOdds != null ? Math.sign(payout(pickOdds) - payout(closeOdds)) : 0;
       const score = r.home_score != null ? `${r.away_score}–${r.home_score}${r.result_type && r.result_type !== 'REG' ? ' ' + r.result_type : ''}` : (r.home_won == 1 ? 'home W' : 'away W');
       return h('tr', {},
         h('td', {}, r.date.slice(5)), h('td', {}, `${r.away} @ ${r.home}`),
         h('td', { style: 'color:var(--text-secondary);font-size:12px' }, `${r.away_goalie || '?'} / ${r.home_goalie || '?'}`),
         h('td', { class: 'num' }, `${pickHome ? r.home : r.away} ${pct(pickProb, 0)}`),
         h('td', { class: 'num' }, fmtOdds(pickOdds)),
+        h('td', { class: 'num ' + (beat > 0 ? 'pos' : beat < 0 ? 'neg' : ''),
+                  title: beat > 0 ? 'Our odds beat the close' : beat < 0 ? 'Closing odds were better' : null }, fmtOdds(closeOdds)),
         h('td', { class: 'num' }, score),
         h('td', { class: 'num ' + (correct(r) ? 'pos' : 'neg') }, correct(r) ? '✓' : '✗'));
     })))));

@@ -3,6 +3,7 @@ and write the JSON the web page reads.
 
     python -m nhl.pipeline              # today (US Eastern date)
     python -m nhl.pipeline 2026-12-15   # a specific date
+    python -m nhl.pipeline backfill-closing   # one-off: closing lines for every settled game
 """
 import json
 import os
@@ -28,7 +29,19 @@ OT_HOME = 0.5          # share of OT/shootout games the home team wins
 LOG_COLS = ['date', 'home', 'away', 'home_goalie', 'away_goalie', 'home_xg', 'away_xg',
             'home_win_prob', 'away_win_prob', 'home_won', 'home_odds', 'away_odds',
             'game_id', 'home_score', 'away_score', 'result_type', 'total_line',
-            'over_prob', 'over_odds', 'under_odds', 'model_version']
+            'over_prob', 'over_odds', 'under_odds', 'model_version',
+            # Puck line: model chance each team wins by 2+ (covers -1.5), and the book's line
+            'home_pl_prob', 'away_pl_prob', 'home_spread', 'home_spread_odds', 'away_spread_odds',
+            # DraftKings closing line (last line before puck drop), filled in after the game
+            'close_home_odds', 'close_away_odds', 'close_home_spread', 'close_home_spread_odds',
+            'close_away_spread_odds', 'close_total_line', 'close_over_odds', 'close_under_odds']
+ODDS_COLS = ['home_odds', 'away_odds', 'over_odds', 'under_odds', 'home_spread_odds', 'away_spread_odds',
+             'close_home_odds', 'close_away_odds', 'close_home_spread_odds', 'close_away_spread_odds',
+             'close_over_odds', 'close_under_odds']
+# closing-line column -> key in the line dicts from nhl.sources
+CLOSE_KEYS = {'close_home_odds': 'home_ml', 'close_away_odds': 'away_ml', 'close_home_spread': 'home_spread',
+              'close_home_spread_odds': 'home_spread_odds', 'close_away_spread_odds': 'away_spread_odds',
+              'close_total_line': 'total', 'close_over_odds': 'over_odds', 'close_under_odds': 'under_odds'}
 
 
 # ------------------------------------------------------------------ model
@@ -124,8 +137,7 @@ def load_log():
 
 
 def save_log(log):
-    for c in ['home_won', 'home_score', 'away_score', 'game_id',
-              'home_odds', 'away_odds', 'over_odds', 'under_odds']:
+    for c in ['home_won', 'home_score', 'away_score', 'game_id'] + ODDS_COLS:
         log[c] = pd.to_numeric(log[c], errors='coerce').astype('Int64')
     log.sort_values('date', kind='stable').to_csv(LOG_FILE, index=False)
 
@@ -147,6 +159,40 @@ def update_results(log, today):
             log.at[i, 'game_id'] = g['id']
             filled += 1
     print(f'filled in {filled} results')
+    return log
+
+
+def fill_closing(log, today, days=3):
+    """Add DraftKings closing lines to finished games from the last `days` days (all of them if None).
+
+    Also fills the puck-line probabilities for older rows logged before they were saved
+    (from the logged expected goals, so they match what the model said at the time).
+    """
+    miss = log['home_pl_prob'].isna() & log['home_xg'].notna()
+    for i in log.index[miss]:
+        p = M.game_probs(float(log.at[i, 'home_xg']), float(log.at[i, 'away_xg']), OT_HOME)
+        log.at[i, 'home_pl_prob'] = round(p['home_-1.5'], 3)
+        log.at[i, 'away_pl_prob'] = round(p['away_-1.5'], 3)
+
+    need = log['home_won'].notna() & log['close_home_odds'].isna() & (log['date'] < today)
+    if days is not None:
+        need &= log['date'] >= shift(today, -days)
+    filled = 0
+    for date in sorted(log.loc[need, 'date'].unique()):
+        rows = log.index[need & (log['date'] == date)]
+        try:
+            close = S.espn_closing_odds(date, {(log.at[i, 'home'], log.at[i, 'away']) for i in rows})
+        except Exception as e:
+            print(f'closing odds lookup failed for {date}: {e!r}')
+            continue
+        for i in rows:
+            line = close.get((log.at[i, 'home'], log.at[i, 'away']))
+            if not line or line.get('home_ml') is None:
+                continue
+            for col, key in CLOSE_KEYS.items():
+                log.at[i, col] = line.get(key)
+            filled += 1
+    print(f'filled in {filled} closing lines')
     return log
 
 
@@ -177,6 +223,7 @@ def run(date=None):
     today = date or et_today()
     store.update(shift(today, -1))      # add finished games' play-by-play to the data tables
     log = update_results(load_log(), today)
+    log = fill_closing(log, today)
 
     games = [g for g in S.games_on(today) if g['game_type'] in (2, 3)]
     print(f'{len(games)} games on {today}')
@@ -230,7 +277,10 @@ def run(date=None):
                        'home_won': np.nan, 'home_odds': o.get('home_ml'), 'away_odds': o.get('away_ml'),
                        'game_id': g['id'], 'total_line': o.get('total'), 'over_prob': round(p['over'], 3),
                        'over_odds': o.get('over_odds'), 'under_odds': o.get('under_odds'),
-                       'model_version': MODEL_VERSION}
+                       'model_version': MODEL_VERSION,
+                       'home_pl_prob': round(p['home_-1.5'], 3), 'away_pl_prob': round(p['away_-1.5'], 3),
+                       'home_spread': o.get('home_spread'), 'home_spread_odds': o.get('home_spread_odds'),
+                       'away_spread_odds': o.get('away_spread_odds')}
                 log = log[~((log['date'] == today) & (log['home'] == h) & (log['away'] == a))]
                 log = pd.concat([log, pd.DataFrame([row])], ignore_index=True)
 
@@ -246,11 +296,39 @@ def run(date=None):
                   **meta, 'games': out_games}
     with open(os.path.join(SITE_DATA, 'today.json'), 'w') as f:
         json.dump(today_json, f, indent=1, default=lambda x: None if pd.isna(x) else x)
-    hist = log.replace({np.nan: None}).to_dict(orient='records')
-    with open(os.path.join(SITE_DATA, 'history.json'), 'w') as f:
-        json.dump(hist, f, default=lambda x: None if pd.isna(x) else (x.item() if hasattr(x, 'item') else x))
+    write_history(log)
     print(f'wrote {len(out_games)} games to docs/data/today.json')
 
 
+def write_history(log):
+    os.makedirs(SITE_DATA, exist_ok=True)
+    hist = log.replace({np.nan: None}).to_dict(orient='records')
+    with open(os.path.join(SITE_DATA, 'history.json'), 'w') as f:
+        json.dump(hist, f, default=lambda x: None if pd.isna(x) else (x.item() if hasattr(x, 'item') else x))
+
+
+def backfill_scores(log):
+    """Final scores for settled rows logged before scores were saved (puck lines and totals need them)."""
+    need = log['home_won'].notna() & log['home_score'].isna()
+    for date in sorted(log.loc[need, 'date'].unique()):
+        finals = {(g['home'], g['away']): g for g in S.games_on(date) if g['state'] in ('OFF', 'FINAL')}
+        for i in log.index[need & (log['date'] == date)]:
+            g = finals.get((log.at[i, 'home'], log.at[i, 'away']))
+            if g is not None:
+                log.at[i, 'home_score'], log.at[i, 'away_score'] = g['home_score'], g['away_score']
+                log.at[i, 'result_type'], log.at[i, 'game_id'] = g['last_period'], g['id']
+    return log
+
+
+def backfill_closing():
+    """One-off: closing lines, final scores and puck-line probabilities for every settled game in the log."""
+    log = fill_closing(backfill_scores(load_log()), et_today(), days=None)
+    save_log(log)
+    write_history(log)
+
+
 if __name__ == '__main__':
-    run(sys.argv[1] if len(sys.argv) > 1 else None)
+    if sys.argv[1:] == ['backfill-closing']:
+        backfill_closing()
+    else:
+        run(sys.argv[1] if len(sys.argv) > 1 else None)

@@ -6,6 +6,7 @@ import requests
 
 NHL = 'https://api-web.nhle.com/v1'
 ESPN = 'https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard'
+ESPN_SUMMARY = 'https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary'
 HEADERS = {'User-Agent': 'nhl-model-personal/1.0 (non-commercial)'}
 
 # ESPN uses a few different abbreviations from the NHL
@@ -67,31 +68,64 @@ def _num(x):
         return None
 
 
+def _line(o, which='close'):
+    """One ESPN odds block -> our line dict. `which` is 'close' (latest line, or the closing line
+    once the game has started) or 'open'; falls back to the other when one is missing."""
+    ml, sp, tot = o.get('moneyline', {}), o.get('pointSpread', {}), o.get('total', {})
+    other = 'open' if which == 'close' else 'close'
+    cur = lambda side: (side or {}).get(which) or (side or {}).get(other) or {}
+    return {
+        'book': (o.get('provider') or {}).get('name', 'DraftKings'),
+        'home_ml': _num(cur(ml.get('home')).get('odds')),
+        'away_ml': _num(cur(ml.get('away')).get('odds')),
+        'home_spread': _num(cur(sp.get('home')).get('line')),
+        'home_spread_odds': _num(cur(sp.get('home')).get('odds')),
+        'away_spread': _num(cur(sp.get('away')).get('line')),
+        'away_spread_odds': _num(cur(sp.get('away')).get('odds')),
+        'total': _num(str(cur(tot.get('over')).get('line', '')).lstrip('ou')) or o.get('overUnder'),
+        'over_odds': _num(cur(tot.get('over')).get('odds')),
+        'under_odds': _num(cur(tot.get('under')).get('odds')),
+    }
+
+
+def _teams(c):
+    return {x['homeAway']: ESPN_FIX.get(x['team']['abbreviation'], x['team']['abbreviation'])
+            for x in c['competitors']}
+
+
 def espn_odds(date):
     """{(home, away): {...}} of DraftKings lines from ESPN for a date (YYYY-MM-DD)."""
     d = _get(ESPN, params={'dates': date.replace('-', '')})
     out = {}
     for ev in d.get('events', []):
         c = ev['competitions'][0]
-        teams = {x['homeAway']: ESPN_FIX.get(x['team']['abbreviation'], x['team']['abbreviation'])
-                 for x in c['competitors']}
         if not c.get('odds'):
             continue
-        o = c['odds'][0]
-        ml, sp, tot = o.get('moneyline', {}), o.get('pointSpread', {}), o.get('total', {})
+        teams = _teams(c)
         # 'close' is the latest line (ESPN keeps updating it until puck drop)
-        cur = lambda side: (side or {}).get('close') or (side or {}).get('open') or {}
-        line = {
-            'book': (o.get('provider') or {}).get('name', 'DraftKings'),
-            'home_ml': _num(cur(ml.get('home')).get('odds')),
-            'away_ml': _num(cur(ml.get('away')).get('odds')),
-            'home_spread': _num(cur(sp.get('home')).get('line')),
-            'home_spread_odds': _num(cur(sp.get('home')).get('odds')),
-            'away_spread': _num(cur(sp.get('away')).get('line')),
-            'away_spread_odds': _num(cur(sp.get('away')).get('odds')),
-            'total': _num(str(cur(tot.get('over')).get('line', '')).lstrip('ou')) or o.get('overUnder'),
-            'over_odds': _num(cur(tot.get('over')).get('odds')),
-            'under_odds': _num(cur(tot.get('under')).get('odds')),
-        }
-        out[(teams['home'], teams['away'])] = line
+        out[(teams['home'], teams['away'])] = _line(c['odds'][0])
+    return out
+
+
+def espn_closing_odds(date, matchups=None):
+    """{(home, away): {...}} of DraftKings closing lines for finished games on a date.
+
+    Once a game is over ESPN drops the odds from the scoreboard, but each game's summary
+    page still carries the final pre-game line ('close'). `matchups` limits the lookups to
+    those (home, away) pairs, one request per game.
+    """
+    d = _get(ESPN, params={'dates': date.replace('-', '')})
+    out = {}
+    for ev in d.get('events', []):
+        c = ev['competitions'][0]
+        teams = _teams(c)
+        key = (teams['home'], teams['away'])
+        if matchups is not None and key not in matchups:
+            continue
+        if not (c.get('status', {}).get('type', {}).get('completed')):
+            continue
+        summary = _get(ESPN_SUMMARY, params={'event': ev['id']})
+        pick = [p for p in summary.get('pickcenter') or [] if p.get('moneyline')]
+        if pick:
+            out[key] = _line(pick[0], 'close')
     return out
