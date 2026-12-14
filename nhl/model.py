@@ -1,6 +1,5 @@
 """Poisson goals model and the score-grid math built on it."""
 import numpy as np
-import pandas as pd
 from scipy.stats import poisson
 from sklearn.linear_model import PoissonRegressor
 from sklearn.pipeline import make_pipeline

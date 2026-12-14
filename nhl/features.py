@@ -1,4 +1,4 @@
-"""Turn MoneyPuck game logs into model features.
+"""Turn the team-game and goalie-game tables (built from NHL play-by-play) into model features.
 
 Every feature for a game uses only games played *before* it (shift(1)), so the
 backtest never peeks at the result it's predicting.
@@ -46,9 +46,8 @@ def goalie_table(g, cfg):
 
 
 def starters(g):
-    """The goalie with the most ice time is that game's starter."""
-    return (g.sort_values('icetime', ascending=False)
-             .drop_duplicates(['gameId', 'playerTeam'])
+    """Each team's starting goalie in each game (the one in net for the first shot)."""
+    return (g[g['started'] == 1].drop_duplicates(['gameId', 'playerTeam'])
              [['gameId', 'playerTeam', 'playerId', 'name', 'gameDate', 'goalie_rating']])
 
 

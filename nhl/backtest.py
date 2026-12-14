@@ -3,16 +3,16 @@
     python -m nhl.backtest
 
 Scores each configuration on home-win probability for games decided in
-regulation or OT (MoneyPuck data doesn't record shootout winners).
+regulation or OT (shootouts left out, to match the earlier MoneyPuck-based numbers).
 Lower log loss is better; a coin flip scores 0.693.
 """
 import numpy as np
 import pandas as pd
 from scipy.stats import poisson
 
-from . import data as D
 from . import features as F
 from . import model as M
+from . import store
 
 TEST_SEASONS = [2022, 2023, 2024, 2025, 2026]
 
@@ -40,9 +40,9 @@ def evaluate(m, cfg, test_seasons=TEST_SEASONS, fixed_train_end=None, first_seas
         test['xg'] = M.predict_xg(model, test, cfg)
         opp = test[['gameId', 'playerTeam', 'xg']].rename(columns={'playerTeam': 'opposingTeam', 'xg': 'opp_xg'})
         home = test[test['is_home'] == 1].merge(opp, on=['gameId', 'opposingTeam'])
-        home = home[home['goalsFor'] != home['goalsAgainst']]
+        home = home[home['result_type'] != 'SO']
         p = np.clip(home_win_prob(home['xg'], home['opp_xg']), 1e-6, 1 - 1e-6)
-        y = (home['goalsFor'] > home['goalsAgainst']).astype(int).values
+        y = home['won'].astype(int).values
         out.append({'season': s, 'games': len(y),
                     'log_loss': -np.mean(y * np.log(p) + (1 - y) * np.log(1 - p)),
                     'accuracy': np.mean((p > 0.5) == y),
@@ -51,8 +51,7 @@ def evaluate(m, cfg, test_seasons=TEST_SEASONS, fixed_train_end=None, first_seas
 
 
 def run(configs):
-    paths = D.fetch_all()
-    teams, goalies = D.load_teams(paths['teams']), D.load_goalies(paths['goalies'])
+    teams, goalies = store.load()
     results = {}
     for name, (cfg, kw) in configs.items():
         t = F.team_table(teams, goalies, cfg)
