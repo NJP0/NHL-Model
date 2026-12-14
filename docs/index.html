@@ -150,6 +150,7 @@ const store = {
   set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
 };
 let edgeMin = store.get('edgeMin', 0.03);
+let withBackfill = store.get('withBackfill', true);
 
 // ------------------------------------------------------------ model math (mirrors nhl/model.py)
 function pmf(k, lam) { let p = Math.exp(-lam); for (let i = 1; i <= k; i++) p *= lam / i; return p; }
@@ -308,7 +309,16 @@ function renderResults() {
   const root = $('#view-results');
   root.replaceChildren();
   if (!HIST) { root.append(h('div', { class: 'empty' }, 'Loading…')); return; }
-  const done = settled(HIST);
+  const isBackfill = r => r.source === 'backfill';
+  const nBackfill = settled(HIST).filter(isBackfill).length;
+  if (nBackfill) {
+    const box = h('input', { type: 'checkbox' });
+    box.checked = withBackfill;
+    box.addEventListener('change', () => { withBackfill = box.checked; store.set('withBackfill', withBackfill); renderResults(); });
+    root.append(h('label', { class: 'meta', style: 'display:block' }, box,
+      ` Include ${nBackfill} backfilled games. These were predicted after the fact, using only data from before each game and the closing odds, to fill days the daily run missed.`));
+  }
+  const done = settled(HIST).filter(r => withBackfill || !isBackfill(r));
   if (!done.length) { root.append(h('div', { class: 'empty' }, 'No settled games yet.')); return; }
 
   const correct = r => (r.home_win_prob > 0.5) === (r.home_won == 1);
@@ -357,7 +367,8 @@ function renderResults() {
       const pickOdds = pickHome ? r.home_odds : r.away_odds;
       const score = r.home_score != null ? `${r.away_score}–${r.home_score}${r.result_type && r.result_type !== 'REG' ? ' ' + r.result_type : ''}` : (r.home_won == 1 ? 'home W' : 'away W');
       return h('tr', {},
-        h('td', {}, r.date.slice(5)), h('td', {}, `${r.away} @ ${r.home}`),
+        h('td', {}, r.date.slice(5), isBackfill(r) ? h('span', { class: 'badge', style: 'margin-left:6px', title: 'Backfilled: predicted after the fact from pre-game data' }, 'backfill') : null),
+        h('td', {}, `${r.away} @ ${r.home}`),
         h('td', { style: 'color:var(--text-secondary);font-size:12px' }, `${r.away_goalie || '?'} / ${r.home_goalie || '?'}`),
         h('td', { class: 'num' }, `${pickHome ? r.home : r.away} ${pct(pickProb, 0)}`),
         h('td', { class: 'num' }, fmtOdds(pickOdds)),

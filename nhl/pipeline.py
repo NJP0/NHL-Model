@@ -24,20 +24,28 @@ ET = ZoneInfo('America/New_York')
 LOG_FILE = os.path.join(pbp.ROOT, 'prediction_log.csv')
 SITE_DATA = os.path.join(pbp.ROOT, 'docs', 'data')
 MODEL_VERSION = 'v3-nhl-xg'
+# How a log row was made: 'live' (the daily run, before puck drop) or 'backfill'
+# (nhl/backfill.py, after the fact but only from data available before the game).
+# Rows from the original hand-kept log leave it blank.
+SOURCE = 'live'
 OT_HOME = 0.5          # share of OT/shootout games the home team wins
 LOG_COLS = ['date', 'home', 'away', 'home_goalie', 'away_goalie', 'home_xg', 'away_xg',
             'home_win_prob', 'away_win_prob', 'home_won', 'home_odds', 'away_odds',
             'game_id', 'home_score', 'away_score', 'result_type', 'total_line',
-            'over_prob', 'over_odds', 'under_odds', 'model_version']
+            'over_prob', 'over_odds', 'under_odds', 'model_version', 'source']
 
 
 # ------------------------------------------------------------------ model
 class Engine:
     """Everything needed to price a game: trained model, team form, goalie ratings."""
 
-    def __init__(self, cfg=None):
+    def __init__(self, cfg=None, teams=None, goalies=None):
+        """Uses the stored data tables unless `teams` and `goalies` are given
+        (the backfill passes tables cut off before the date it predicts)."""
         self.cfg = cfg or F.Config()
-        teams, self.goalies = store.load()
+        if teams is None or goalies is None:
+            teams, goalies = store.load()
+        self.goalies = goalies
         t = F.team_table(teams, self.goalies, self.cfg)
         m = F.matchup_table(t, self.cfg)
         self.model = M.fit(m[m['season'] >= 2010], self.cfg)
@@ -66,13 +74,14 @@ class Engine:
     def rating(self, player_id):
         return float(self.goalie_now.loc[player_id, 'rating']) if player_id in self.goalie_now.index else 0.0
 
-    def goalie_options(self, team, played_yesterday_starter=None, b2b=False):
-        """Goalies to choose from (current roster), ordered with the projected starter first."""
-        try:
-            roster = S.roster_goalies(team)
-        except Exception as e:  # roster endpoint down: fall back to recent games
-            print(f'roster lookup failed for {team}: {e}')
-            roster = []
+    def goalie_options(self, team, played_yesterday_starter=None, b2b=False, roster=None):
+        """Goalies to choose from (current roster unless `roster` is given), projected starter first."""
+        if roster is None:
+            try:
+                roster = S.roster_goalies(team)
+            except Exception as e:  # roster endpoint down: fall back to recent games
+                print(f'roster lookup failed for {team}: {e}')
+                roster = []
         if not roster:
             g = self.goalie_now[self.goalie_now['team'] == team]
             roster = list(zip(g.index, g['name']))
@@ -118,7 +127,7 @@ def load_log():
         if c not in log.columns:
             log[c] = np.nan
     # Text columns: keep them as objects so writing 'OT' into an all-blank column works
-    for c in ['home_goalie', 'away_goalie', 'result_type', 'model_version']:
+    for c in ['home_goalie', 'away_goalie', 'result_type', 'model_version', 'source']:
         log[c] = log[c].astype(object)
     return log[LOG_COLS + [c for c in log.columns if c not in LOG_COLS]]
 
@@ -170,6 +179,14 @@ def edge_block(prob, odds):
         return None
     return {'odds': int(odds), 'implied': round(M.implied_prob(odds), 4),
             'edge': round(prob - M.implied_prob(odds), 4), 'ev': round(M.ev_per_dollar(prob, odds), 4)}
+
+
+def write_history(log):
+    """docs/data/history.json: the whole log, for the Results view."""
+    os.makedirs(SITE_DATA, exist_ok=True)
+    hist = log.replace({np.nan: None}).to_dict(orient='records')
+    with open(os.path.join(SITE_DATA, 'history.json'), 'w') as f:
+        json.dump(hist, f, default=lambda x: None if pd.isna(x) else (x.item() if hasattr(x, 'item') else x))
 
 
 # ------------------------------------------------------------------ main
@@ -230,7 +247,7 @@ def run(date=None):
                        'home_won': np.nan, 'home_odds': o.get('home_ml'), 'away_odds': o.get('away_ml'),
                        'game_id': g['id'], 'total_line': o.get('total'), 'over_prob': round(p['over'], 3),
                        'over_odds': o.get('over_odds'), 'under_odds': o.get('under_odds'),
-                       'model_version': MODEL_VERSION}
+                       'model_version': MODEL_VERSION, 'source': SOURCE}
                 log = log[~((log['date'] == today) & (log['home'] == h) & (log['away'] == a))]
                 log = pd.concat([log, pd.DataFrame([row])], ignore_index=True)
 
@@ -246,9 +263,7 @@ def run(date=None):
                   **meta, 'games': out_games}
     with open(os.path.join(SITE_DATA, 'today.json'), 'w') as f:
         json.dump(today_json, f, indent=1, default=lambda x: None if pd.isna(x) else x)
-    hist = log.replace({np.nan: None}).to_dict(orient='records')
-    with open(os.path.join(SITE_DATA, 'history.json'), 'w') as f:
-        json.dump(hist, f, default=lambda x: None if pd.isna(x) else (x.item() if hasattr(x, 'item') else x))
+    write_history(log)
     print(f'wrote {len(out_games)} games to docs/data/today.json')
 
 

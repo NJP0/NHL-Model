@@ -80,6 +80,16 @@ The test covers games decided in regulation or OT across 2022-23 to 2026-27.
 These didn't help and were left out: Corsi, score- and venue-adjusted xG, log-scaled
 features, different goalie windows and shrinkage, and other form half-lives.
 
+## Backfilled days
+
+`python -m nhl.backfill START END` adds the predictions the daily run would have made on days it
+missed. For each date the model is retrained, and team form, goalie ratings, back-to-backs and the
+projected starters are built, only from games played before that date. Odds are DraftKings closing
+lines from ESPN. Rerunning it with the live run's data for 2026-12-14 reproduces the live log
+exactly. These rows have `source` = `backfill` in `prediction_log.csv` (live rows say `live`;
+the original hand-kept rows leave it blank). The Results page tags them and has a checkbox to
+leave them out. Nov 20 to Dec 13, 2026 is backfilled this way.
+
 ## Run it yourself
 
 ```bash
@@ -87,6 +97,7 @@ pip install -r requirements.txt
 python -m nhl.pipeline               # today's games (US Eastern date)
 python -m nhl.pipeline 2026-12-15    # a specific date
 python -m nhl.backtest               # compare model settings
+python -m nhl.backfill 2026-11-20 2026-12-13  # fill days the daily run missed (see below)
 python -m nhl.pbp backfill 2010 2026 # re-download all play-by-play (~12 min, only needed to retrain xG)
 python -m nhl.xg train               # retrain the expected-goals model
 python -m nhl.store build            # rebuild the data tables from the downloaded play-by-play
@@ -106,6 +117,7 @@ cd docs && python -m http.server     # view the page at http://localhost:8000
 | `nhl/sources.py` | NHL API (schedule, results, rosters, starters) and ESPN odds |
 | `nhl/pipeline.py` | The daily run |
 | `nhl/backtest.py` | Walk-forward backtest |
+| `nhl/backfill.py` | Fills missed days in the log from pre-game data only |
 | `docs/` | The web page and the JSON it reads |
 | `prediction_log.csv` | Every logged prediction and result (your original log is kept as is) |
 | `legacy/` | The original MoneyPuck-based scripts, for reference |

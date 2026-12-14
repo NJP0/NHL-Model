@@ -52,6 +52,13 @@ def evaluate(m, cfg, test_seasons=TEST_SEASONS, fixed_train_end=None, first_seas
 
 def run(configs):
     teams, goalies = store.load()
+    # Check every config's stats exist before the slow part, so a stale column name
+    # fails right away with a clear message instead of partway through the run
+    for name, (cfg, _) in configs.items():
+        missing = [s for s in cfg.stats if s not in teams.columns]
+        if missing:
+            raise KeyError(f"config {name!r} uses columns not in {store.pbp.TEAM_GAMES}: {missing}. "
+                           f"Available: {', '.join(teams.columns)}")
     results = {}
     for name, (cfg, kw) in configs.items():
         t = F.team_table(teams, goalies, cfg)
@@ -68,13 +75,13 @@ def run(configs):
 if __name__ == '__main__':
     C = F.Config
     run({
-        'original (10-game, train<2023)': (C(form='rolling', window=10), {'fixed_train_end': 2023}),
-        'original, retrained yearly':     (C(form='rolling', window=10), {}),
+        'original (10-game, train<2023)': (C(form='rolling', window=10, goalie_window=30), {'fixed_train_end': 2023}),
+        'original, retrained yearly':     (C(form='rolling', window=10, goalie_window=30), {}),
         'rolling 20':                     (C(form='rolling', window=20), {}),
         'ewm halflife 8':                 (C(halflife=8), {}),
         'ewm halflife 12':                (C(halflife=12), {}),
         'ewm halflife 20':                (C(halflife=20), {}),
-        'ewm 12 + log features':          (C(halflife=12, log_features=True), {}),
-        'ewm 12 + score-adj xG':          (C(halflife=12, stats=['scoreVenueAdjustedxGoalsFor', 'scoreVenueAdjustedxGoalsAgainst'] + F.STATS[2:]), {}),
-        'ewm 12 + goalie 60g':            (C(halflife=12, goalie_window=60), {}),
+        'ewm 16 + log features':          (C(log_features=True), {}),
+        'ewm 16 + goalie 30g':            (C(goalie_window=30), {}),
+        'current model (v3)':             (C(), {}),
     })
