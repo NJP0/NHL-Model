@@ -1,4 +1,4 @@
-"""The daily run: download data, retrain, fill in results, predict today's games,
+"""The daily run: add yesterday's games from the NHL API, retrain, fill in results, predict today's games,
 and write the JSON the web page reads.
 
     python -m nhl.pipeline              # today (US Eastern date)
@@ -14,15 +14,16 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
-from . import data as D
 from . import features as F
 from . import model as M
+from . import pbp
 from . import sources as S
+from . import store
 
 ET = ZoneInfo('America/New_York')
-LOG_FILE = os.path.join(D.ROOT, 'prediction_log.csv')
-SITE_DATA = os.path.join(D.ROOT, 'docs', 'data')
-MODEL_VERSION = 'v2-ewm16-g60'
+LOG_FILE = os.path.join(pbp.ROOT, 'prediction_log.csv')
+SITE_DATA = os.path.join(pbp.ROOT, 'docs', 'data')
+MODEL_VERSION = 'v3-nhl-xg'
 OT_HOME = 0.5          # share of OT/shootout games the home team wins
 LOG_COLS = ['date', 'home', 'away', 'home_goalie', 'away_goalie', 'home_xg', 'away_xg',
             'home_win_prob', 'away_win_prob', 'home_won', 'home_odds', 'away_odds',
@@ -36,9 +37,7 @@ class Engine:
 
     def __init__(self, cfg=None):
         self.cfg = cfg or F.Config()
-        paths = D.fetch_all()
-        teams = D.load_teams(paths['teams'])
-        self.goalies = D.load_goalies(paths['goalies'])
+        teams, self.goalies = store.load()
         t = F.team_table(teams, self.goalies, self.cfg)
         m = F.matchup_table(t, self.cfg)
         self.model = M.fit(m[m['season'] >= 2010], self.cfg)
@@ -71,15 +70,15 @@ class Engine:
         """Goalies to choose from (current roster), ordered with the projected starter first."""
         try:
             roster = S.roster_goalies(team)
-        except Exception as e:  # roster endpoint down: fall back to MoneyPuck
+        except Exception as e:  # roster endpoint down: fall back to recent games
             print(f'roster lookup failed for {team}: {e}')
             roster = []
         if not roster:
             g = self.goalie_now[self.goalie_now['team'] == team]
             roster = list(zip(g.index, g['name']))
 
-        # Recent starts, newest last; MoneyPuck can lag a day, so add yesterday's
-        # starter from the NHL box score when it's missing
+        # Recent starts, newest last; add yesterday's starter from the box score
+        # in case that game isn't in the data tables yet
         seq = list(self.starters[self.starters['playerTeam'] == team]
                    .sort_values('gameDate').tail(20)['playerId'])
         if played_yesterday_starter and (not seq or seq[-1] != played_yesterday_starter):
@@ -176,6 +175,7 @@ def edge_block(prob, odds):
 # ------------------------------------------------------------------ main
 def run(date=None):
     today = date or et_today()
+    store.update(shift(today, -1))      # add finished games' play-by-play to the data tables
     log = update_results(load_log(), today)
 
     games = [g for g in S.games_on(today) if g['game_type'] in (2, 3)]

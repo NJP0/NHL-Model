@@ -24,27 +24,19 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.13'
           cache: pip
 
       - run: pip install -r requirements.txt
 
-      # Past seasons' goalie files never change, so keep them between runs
-      - uses: actions/cache@v4
-        with:
-          path: |
-            data/raw/goalies_2008_to_2024.csv
-            data/raw/goalies_2025.csv
-          key: moneypuck-goalie-history-v1
-
-      - name: Download data, update results, predict today's games
+      - name: Add yesterday's games, update results, predict today's games
         run: python -m nhl.pipeline
 
       - name: Save predictions
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add prediction_log.csv docs/data
+          git add prediction_log.csv docs/data data/team_games.csv data/goalie_games.csv
           if git diff --cached --quiet; then
             echo "nothing changed"
           else

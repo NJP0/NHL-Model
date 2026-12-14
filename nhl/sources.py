@@ -8,7 +8,7 @@ NHL = 'https://api-web.nhle.com/v1'
 ESPN = 'https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard'
 HEADERS = {'User-Agent': 'nhl-model-personal/1.0 (non-commercial)'}
 
-# ESPN uses a few different abbreviations from the NHL / MoneyPuck
+# ESPN uses a few different abbreviations from the NHL
 ESPN_FIX = {'SJ': 'SJS', 'TB': 'TBL', 'LA': 'LAK', 'NJ': 'NJD', 'UTAH': 'UTA'}
 
 

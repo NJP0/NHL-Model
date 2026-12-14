@@ -9,9 +9,10 @@ downloaded or typed in by hand.
 A GitHub Actions workflow (`.github/workflows/daily.yml`) runs at 10 am, 4 pm and 6:30 pm
 Eastern. Each run:
 
-1. **Downloads the data:** MoneyPuck team game-by-game (`all_teams.csv`) and goalie
-   game-by-game files (2008 to now).
-2. **Retrains the model** on every regular-season game since 2010.
+1. **Adds yesterday's games:** it downloads their play-by-play from the NHL's free API,
+   scores every shot with this project's own expected-goals model, and appends the results
+   to `data/team_games.csv` and `data/goalie_games.csv`.
+2. **Retrains the model** on every game since 2010-11.
 3. **Fills in results** for logged games from the NHL API, including OT and shootout winners.
 4. **Predicts today's games.** It finds back-to-backs from yesterday's schedule, projects
    each starting goalie and pulls DraftKings moneyline, puck line and total odds from ESPN.
@@ -36,7 +37,22 @@ the prediction made with the last odds and projected goalies before the game.
 - **Results:** pick record, profit from betting every model favorite, profit from value
   bets at your edge threshold, calibration, a cumulative profit chart and recent games.
 
-## Model (v2)
+## Data: all from the NHL API
+
+No third-party stats site is needed. `nhl/pbp.py` pulls play-by-play for every game, which
+records each shot's location, shot type, manpower situation and the goalie in net.
+
+- **Expected goals (`nhl/xg.py`, saved as `models/xg.joblib`):** a gradient-boosted model
+  trained on 1.67 million unblocked shots from 2010-11 to now. It uses distance, angle,
+  shot type, skaters on each side, empty net, rebounds and rush plays. The NHL changed how it
+  records shot locations in 2022-23, so the model also has a recording-era flag. On games
+  it never saw: AUC 0.786, and predicted goals within about 5% of actual goals in every
+  season.
+- **Checked against MoneyPuck:** goals and shots on goal match game for game. Team xG
+  correlates 0.85 per game and 0.90 for full-season team averages.
+- **Starters** are the goalie in net for the first shot each team faced.
+
+## Model (v3)
 
 Each team's goals in a game are modeled with a Poisson regression on:
 
@@ -57,11 +73,12 @@ The test covers games decided in regulation or OT across 2022-23 to 2026-27.
 
 | Version | Log loss | Accuracy |
 |---|---|---|
-| Original (10-game average, 30-game goalie window, trained on seasons before 2023) | 0.6654 | 59.5% |
-| **v2 (16-game half-life weighted form, 60-game goalie window, retrained daily)** | **0.6600** | **60.2%** |
+| Original (MoneyPuck data, 10-game average, 30-game goalie window, trained on seasons before 2023) | 0.6654 | 59.5% |
+| v2 (MoneyPuck data, 16-game half-life weighted form, 60-game goalie window) | 0.6600 | 60.2% |
+| **v3 (same settings as v2, NHL API data and own xG)** | **0.6600** | **60.1%** |
 
 These didn't help and were left out: Corsi, score- and venue-adjusted xG, log-scaled
-features, and different goalie shrinkage.
+features, different goalie windows and shrinkage, and other form half-lives.
 
 ## Run it yourself
 
@@ -70,6 +87,9 @@ pip install -r requirements.txt
 python -m nhl.pipeline               # today's games (US Eastern date)
 python -m nhl.pipeline 2026-12-15    # a specific date
 python -m nhl.backtest               # compare model settings
+python -m nhl.pbp backfill 2010 2026 # re-download all play-by-play (~12 min, only needed to retrain xG)
+python -m nhl.xg train               # retrain the expected-goals model
+python -m nhl.store build            # rebuild the data tables from the downloaded play-by-play
 cd docs && python -m http.server     # view the page at http://localhost:8000
 ```
 
@@ -77,7 +97,10 @@ cd docs && python -m http.server     # view the page at http://localhost:8000
 
 | Path | What it is |
 |---|---|
-| `nhl/data.py` | MoneyPuck downloads, cached in `data/raw/` (not committed) |
+| `nhl/pbp.py` | NHL play-by-play download and parsing (shots, goalies) |
+| `nhl/xg.py` | Expected-goals model |
+| `nhl/store.py` | Builds and updates `data/team_games.csv` and `data/goalie_games.csv` |
+| `models/xg.joblib` | The trained xG model (load it with the pinned scikit-learn version) |
 | `nhl/features.py` | Team form, rest days and goalie ratings |
 | `nhl/model.py` | Poisson model, score grid and odds math |
 | `nhl/sources.py` | NHL API (schedule, results, rosters, starters) and ESPN odds |
@@ -85,6 +108,4 @@ cd docs && python -m http.server     # view the page at http://localhost:8000
 | `nhl/backtest.py` | Walk-forward backtest |
 | `docs/` | The web page and the JSON it reads |
 | `prediction_log.csv` | Every logged prediction and result (your original log is kept as is) |
-| `legacy/` | The original scripts, for reference |
-
-Data from [MoneyPuck.com](https://moneypuck.com), free for non-commercial use with credit.
+| `legacy/` | The original MoneyPuck-based scripts, for reference |
