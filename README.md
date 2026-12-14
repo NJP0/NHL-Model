@@ -6,8 +6,10 @@ downloaded or typed in by hand.
 
 ## What runs each day
 
-A GitHub Actions workflow (`.github/workflows/daily.yml`) runs at 10 am, 4 pm and 6:30 pm
-Eastern. Each run:
+A GitHub Actions workflow (`.github/workflows/daily.yml`) runs in the morning, mid-afternoon,
+four times around 5 to 7:30 pm Eastern (so that at least two runs are due in the hour before
+the 7 pm puck drops in both standard and daylight time) and once before the 10 pm West Coast
+games. Each run:
 
 1. **Adds yesterday's games:** it downloads their play-by-play from the NHL's free API,
    scores every shot with this project's own expected-goals model, and appends the results
@@ -29,6 +31,9 @@ the prediction made with the last odds and goalies before the game. Goalie colum
 `*_goalie_status` (`confirmed` or `projected`), `*_guess_id` (our recency-based guess),
 `*_espn_id` (ESPN's listed starter) and `*_starter_id` (who actually started), all NHL
 player ids, so the accuracy of each can be checked.
+
+If newer commits on `main` conflict with a run's output, the run fails with a red X and a
+"Predictions not saved" error, and nothing is pushed. Re-run the workflow to predict again.
 
 ## The web page
 
