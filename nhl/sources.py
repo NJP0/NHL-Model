@@ -1,6 +1,9 @@
 """Live data: NHL schedule, results, rosters and starting goalies (api-web.nhle.com)
 and sportsbook odds (ESPN's public scoreboard, which carries DraftKings lines)."""
+import re
 import time
+import unicodedata
+from functools import lru_cache
 
 import requests
 
@@ -67,9 +70,44 @@ def _num(x):
         return None
 
 
+@lru_cache(maxsize=8)
+def _espn_scoreboard(date):
+    return _get(ESPN, params={'dates': date.replace('-', '')})
+
+
+def name_key(name):
+    """'Leevi Meriläinen' -> 'leevimerilainen', for matching names across sources."""
+    s = unicodedata.normalize('NFKD', name or '').encode('ascii', 'ignore').decode()
+    return re.sub(r'[^a-z]', '', s.lower())
+
+
+def espn_goalies(date):
+    """{(home, away): {team: {'name': ..., 'status': 'confirmed' | 'expected'}}} of ESPN's
+    announced starting goalies for a date (YYYY-MM-DD).
+
+    ESPN lists a probable starter for each team ahead of time ('Expected') and switches it
+    to 'Confirmed' once the team or beat reporters announce the starter, usually after the
+    morning skate and always by warmups."""
+    out = {}
+    for ev in _espn_scoreboard(date).get('events', []):
+        c = ev['competitions'][0]
+        teams, goalies = {}, {}
+        for x in c['competitors']:
+            abbr = ESPN_FIX.get(x['team']['abbreviation'], x['team']['abbreviation'])
+            teams[x['homeAway']] = abbr
+            for p in x.get('probables') or []:
+                name = (p.get('athlete') or {}).get('fullName')
+                status = ((p.get('status') or {}).get('type') or (p.get('status') or {}).get('name') or '').lower()
+                if p.get('name') == 'probableStartingGoalie' and name and status in ('confirmed', 'expected'):
+                    goalies[abbr] = {'name': name, 'status': status}
+        if 'home' in teams and 'away' in teams:
+            out[(teams['home'], teams['away'])] = goalies
+    return out
+
+
 def espn_odds(date):
     """{(home, away): {...}} of DraftKings lines from ESPN for a date (YYYY-MM-DD)."""
-    d = _get(ESPN, params={'dates': date.replace('-', '')})
+    d = _espn_scoreboard(date)
     out = {}
     for ev in d.get('events', []):
         c = ev['competitions'][0]
