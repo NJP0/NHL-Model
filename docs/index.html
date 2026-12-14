@@ -65,6 +65,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 16px; }
 .prob-bar span { border-radius: 999px; }
 .prob-labels { display: flex; justify-content: space-between; font-size: 13px; margin-top: 4px; }
 .prob-labels b { font-variant-numeric: tabular-nums; }
+.live-line { text-align: center; font-size: 13px; margin: 4px 0 2px; color: var(--bad); }
 .likely { text-align: center; color: var(--text-secondary); font-size: 12px; margin-bottom: 8px; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
 th { text-align: left; font-weight: 500; color: var(--text-muted); font-size: 11px;
@@ -200,12 +201,59 @@ function renderToday() {
     `${dt.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })} · `,
     `updated ${gen.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}`,
     TODAY.data_through ? ` · stats through ${TODAY.data_through.replace(/(\d{4})(\d{2})(\d{2})/, '$2/$3')}` : '',
+    h('span', { id: 'live-note' }),
     ' · goalies marked Confirmed are announced starters; Projected ones are guesses until announced'));
   if (!TODAY.games.length) { root.append(h('div', { class: 'empty' }, 'No NHL games today.')); return; }
+  CARDS.length = 0;
   const grid = h('div', { class: 'grid' });
   const games = [...TODAY.games].sort((a, b) => a.start_utc.localeCompare(b.start_utc));
   for (const g of games) grid.append(gameCard(g));
   root.append(grid);
+}
+
+// ------------------------------------------------------------ live scores (ESPN, polled from the browser)
+const LIVE = {};          // 'HOME|AWAY' -> {state: 'pre'|'in'|'post', hs, as, period, clock, detail}
+const LIVE_ABBR_FIX = { SJ: 'SJS', TB: 'TBL', LA: 'LAK', NJ: 'NJD', UTAH: 'UTA' };
+const CARDS = [];
+const liveOf = g => LIVE[`${g.home.abbr}|${g.away.abbr}`];
+
+// Chance each team wins from here: current score plus Poisson goals over the time left
+function liveProbs(hxg, axg, L, otHome) {
+  if (L.state === 'post') return { homeWin: L.hs > L.as ? 1 : 0, awayWin: L.as > L.hs ? 1 : 0 };
+  if (L.period > 3) return { homeWin: otHome, awayWin: 1 - otHome };      // OT / shootout
+  const left = Math.max(0, (3 - L.period) * 1200 + L.clock) / 3600;
+  let hw = 0, aw = 0;
+  const ph = [], pa = [];
+  for (let k = 0; k <= 10; k++) { ph.push(pmf(k, hxg * left)); pa.push(pmf(k, axg * left)); }
+  for (let i = 0; i <= 10; i++) for (let j = 0; j <= 10; j++) {
+    const p = ph[i] * pa[j], d = (L.hs + i) - (L.as + j);
+    if (d > 0) hw += p; else if (d < 0) aw += p; else { hw += p * otHome; aw += p * (1 - otHome); }
+  }
+  return { homeWin: hw / (hw + aw), awayWin: aw / (hw + aw) };
+}
+
+async function pollLive() {
+  if (!TODAY || !TODAY.games.length || document.hidden) return;
+  const now = Date.now();
+  const anyActive = TODAY.games.some(g => {
+    const L = liveOf(g);
+    return !(L && L.state === 'post') && new Date(g.start_utc).getTime() - 15 * 60e3 < now;
+  });
+  if (!anyActive && Object.keys(LIVE).length) return;     // nothing started yet, or everything is final
+  try {
+    const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=${TODAY.date.replaceAll('-', '')}`);
+    const d = await r.json();
+    for (const e of d.events || []) {
+      const c = e.competitions[0], st = c.status;
+      const t = {};
+      for (const x of c.competitors) t[x.homeAway] = { abbr: LIVE_ABBR_FIX[x.team.abbreviation] || x.team.abbreviation, score: Number(x.score || 0) };
+      LIVE[`${t.home.abbr}|${t.away.abbr}`] = { state: st.type.state, hs: t.home.score, as: t.away.score,
+        period: st.period, clock: st.clock, detail: st.type.shortDetail };
+    }
+    CARDS.forEach(c => c._draw());
+    const el = document.getElementById('live-note');
+    if (el) el.textContent = ` · scores updated ${new Date().toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', second: '2-digit' })}`;
+  } catch (err) { /* offline or ESPN down: keep the last scores */ }
 }
 
 function gameCard(g) {
@@ -231,12 +279,23 @@ function gameCard(g) {
       const [ov, un, push] = P.total(o.total);
       bets.push(bet(`Over ${o.total}`, ov, o.over_odds, push), bet(`Under ${o.total}`, un, o.under_odds, push));
     }
-    const hasValue = g.state.match(/FUT|PRE/) && bets.some(b => b.edge != null && b.edge >= edgeMin && b.odds != null);
+    const L = liveOf(g);
+    const started = L ? L.state !== 'pre' : !/FUT|PRE/.test(g.state);
+    const hasValue = !started && bets.some(b => b.edge != null && b.edge >= edgeMin && b.odds != null);
     card.className = 'card' + (hasValue ? ' has-value' : '');
 
     const start = new Date(g.start_utc);
-    let status;
-    if (g.state === 'OFF' || g.state === 'FINAL') status = h('span', { class: 'badge' }, `Final ${A} ${g.away_score}–${g.home_score} ${H}`);
+    let status, liveLine = null;
+    if (L && L.state !== 'pre') {
+      status = h('span', { class: 'badge' + (L.state === 'in' ? ' live' : '') },
+        `${L.state === 'in' ? '● ' : ''}${A} ${L.as}–${L.hs} ${H} · ${L.detail}`);
+      if (L.state === 'in') {
+        const LP = liveProbs(hxg, axg, L, TODAY.ot_home);
+        liveLine = h('div', { class: 'live-line' }, 'Live win chance: ',
+          h('b', {}, `${A} ${pct(LP.awayWin)}`), ' · ', h('b', {}, `${H} ${pct(LP.homeWin)}`));
+      }
+    }
+    else if (g.state === 'OFF' || g.state === 'FINAL') status = h('span', { class: 'badge' }, `Final ${A} ${g.away_score}–${g.home_score} ${H}`);
     else if (g.state === 'LIVE' || g.state === 'CRIT') status = h('span', { class: 'badge live' }, `Live ${g.away_score ?? 0}–${g.home_score ?? 0}`);
     else status = hasValue ? h('span', { class: 'badge value' }, 'Value') : null;
 
@@ -278,9 +337,10 @@ function gameCard(g) {
         h('div', { class: 'prob-labels' },
           h('span', {}, `${A} `, h('b', {}, pct(P.awayWin)), ` · fair ${fmtOdds(toAmerican(P.awayWin))}`),
           h('span', {}, `fair ${fmtOdds(toAmerican(P.homeWin))} · `, h('b', {}, pct(P.homeWin)), ` ${H}`))),
-      h('div', { class: 'likely' }, `Most likely regulation score: ${A} ${P.likely[1]} – ${P.likely[0]} ${H}`),
+      liveLine,
+      h('div', { class: 'likely' }, `${started ? 'Pre-game: m' : 'M'}ost likely regulation score: ${A} ${P.likely[1]} – ${P.likely[0]} ${H}`),
       g.odds ? h('table', {},
-        h('thead', {}, h('tr', {}, h('th', {}, `Bet (${o.book || 'book'})`), h('th', { class: 'num' }, 'Odds'),
+        h('thead', {}, h('tr', {}, h('th', {}, `${started ? 'Pre-game bet' : 'Bet'} (${o.book || 'book'})`), h('th', { class: 'num' }, 'Odds'),
           h('th', { class: 'num' }, 'Model'), h('th', { class: 'num' }, 'Break-even'),
           h('th', { class: 'num' }, 'Edge'), h('th', { class: 'num' }, 'EV/$1'))),
         h('tbody', {}, bets.map(b => h('tr', { class: b.edge != null && b.edge >= edgeMin ? 'value' : null },
@@ -292,6 +352,7 @@ function gameCard(g) {
     );
   };
   card._draw = draw;
+  CARDS.push(card);
   draw();
   return card;
 }
@@ -585,9 +646,13 @@ if (location.hash === '#results') show('results');
 
 const bust = '?t=' + Date.now();
 renderToday(); renderResults();
-fetch('data/today.json' + bust).then(r => r.json()).then(d => { TODAY = d; renderToday(); })
+fetch('data/today.json' + bust).then(r => r.json()).then(d => { TODAY = d; renderToday(); pollLive(); })
   .catch(() => { $('#view-today').replaceChildren(h('div', { class: 'empty' }, 'Could not load today’s predictions.')); });
 fetch('data/history.json' + bust).then(r => r.json()).then(d => { HIST = d; renderResults(); })
   .catch(() => { $('#view-results').replaceChildren(h('div', { class: 'empty' }, 'Could not load history.')); });
+
+// Live scores every 30 seconds while games are on (paused while the tab is hidden)
+setInterval(pollLive, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) pollLive(); });
 </script>
 </body>
