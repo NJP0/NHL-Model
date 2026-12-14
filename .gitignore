@@ -1,0 +1,5 @@
+# MoneyPuck downloads (re-fetched by the daily run)
+data/raw/
+__pycache__/
+*.pyc
+.venv/

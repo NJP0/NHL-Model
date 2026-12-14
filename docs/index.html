@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NHL Model</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏒</text></svg>">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f6f4; --surface-1: #ffffff; --surface-2: #f0f0ed; --border: #e2e2de;
+  --text-primary: #191919; --text-secondary: #666666; --text-muted: #8a8a85;
+  --accent: #257de0; --series-1: #257de0; --series-2: #f47230;
+  --good: #006c10; --good-bg: #e3f4e6; --bad: #b42324; --bad-bg: #fbe7e7;
+  --value-bg: #eaf3fd; --grid: #ececea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #111111; --surface-1: #191919; --surface-2: #222222; --border: #2e2e2e;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --text-muted: #777;
+    --accent: #338ced; --series-1: #338ced; --series-2: #e76624;
+    --good: #3fcf57; --good-bg: #16301b; --bad: #f07a7b; --bad-bg: #3a1c1c;
+    --value-bg: #15273d; --grid: #2a2a2a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text-primary);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+header { position: sticky; top: 0; z-index: 5; background: var(--surface-1);
+  border-bottom: 1px solid var(--border); }
+.bar { max-width: 1100px; margin: 0 auto; padding: 10px 16px; display: flex;
+  align-items: center; gap: 16px; flex-wrap: wrap; }
+.brand { font-weight: 650; font-size: 17px; }
+nav { display: flex; gap: 4px; }
+nav button { border: 0; background: none; color: var(--text-secondary); font: inherit;
+  padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+nav button[aria-selected="true"] { background: var(--surface-2); color: var(--text-primary); font-weight: 600; }
+.spacer { flex: 1; }
+.ctl { color: var(--text-secondary); font-size: 13px; display: flex; gap: 6px; align-items: center; }
+select { font: inherit; color: var(--text-primary); background: var(--surface-1);
+  border: 1px solid var(--border); border-radius: 6px; padding: 3px 6px; max-width: 100%; }
+main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+.meta { color: var(--text-secondary); font-size: 13px; margin: 0 0 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.card.has-value { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.card-top { display: flex; justify-content: space-between; align-items: baseline;
+  color: var(--text-secondary); font-size: 13px; margin-bottom: 10px; }
+.badge { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-2); color: var(--text-secondary); }
+.badge.value { background: var(--accent); color: #fff; }
+.badge.live { background: var(--bad-bg); color: var(--bad); }
+.team-row { display: grid; grid-template-columns: 52px 1fr auto; align-items: center;
+  gap: 10px; padding: 6px 0; }
+.abbr { font-weight: 700; font-size: 18px; }
+.xg { text-align: right; font-variant-numeric: tabular-nums; }
+.xg b { font-size: 20px; }
+.xg small { display: block; color: var(--text-muted); font-size: 11px; }
+.goalie select { width: 100%; font-size: 13px; }
+.goalie .sub { color: var(--text-muted); font-size: 11px; margin-top: 2px; }
+.tag { font-size: 10px; font-weight: 700; color: var(--bad); margin-left: 4px; }
+.prob { margin: 10px 0 4px; }
+.prob-bar { display: flex; height: 8px; gap: 2px; }
+.prob-bar span { border-radius: 999px; }
+.prob-labels { display: flex; justify-content: space-between; font-size: 13px; margin-top: 4px; }
+.prob-labels b { font-variant-numeric: tabular-nums; }
+.likely { text-align: center; color: var(--text-secondary); font-size: 12px; margin-bottom: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; font-weight: 500; color: var(--text-muted); font-size: 11px;
+  border-bottom: 1px solid var(--border); padding: 4px 4px; }
+td { padding: 5px 4px; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; }
+td.num, th.num { text-align: right; }
+tr.value td { background: var(--value-bg); }
+tr.value td:first-child { font-weight: 600; }
+.pos { color: var(--good); } .neg { color: var(--bad); }
+.empty { padding: 40px; text-align: center; color: var(--text-secondary); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.tile .label { color: var(--text-secondary); font-size: 12px; }
+.tile .value { font-size: 26px; font-weight: 600; margin-top: 2px; }
+.tile .delta { font-size: 12px; color: var(--text-secondary); }
+h2 { font-size: 15px; margin: 22px 0 10px; }
+.chart-wrap { position: relative; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 12px; padding: 12px; }
+.legend { display: flex; gap: 16px; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; flex-wrap: wrap; }
+.legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+svg text { fill: var(--text-muted); font-size: 11px; }
+.tooltip { position: absolute; pointer-events: none; background: var(--surface-1);
+  border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px; font-size: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.12); display: none; white-space: nowrap; }
+.table-card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; overflow-x: auto; }
+footer { max-width: 1100px; margin: 10px auto 40px; padding: 0 16px; color: var(--text-muted); font-size: 12px; }
+footer a { color: inherit; }
+details summary { cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">🏒 NHL Model</div>
+    <nav role="tablist">
+      <button role="tab" data-view="today" aria-selected="true">Today</button>
+      <button role="tab" data-view="results" aria-selected="false">Results</button>
+    </nav>
+    <div class="spacer"></div>
+    <label class="ctl">Value bet when edge ≥
+      <select id="edge-min">
+        <option value="0">0%</option><option value="0.02">2%</option>
+        <option value="0.03">3%</option><option value="0.05">5%</option><option value="0.08">8%</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section id="view-today"></section>
+  <section id="view-results" hidden></section>
+</main>
+
+<footer>
+  Team and goalie data from <a href="https://moneypuck.com" target="_blank" rel="noopener">MoneyPuck.com</a>.
+  Schedules and results from the NHL. Odds from ESPN (DraftKings lines).
+  Edge = model probability minus the break-even probability of the odds. For entertainment; bet responsibly.
+</footer>
+
+<script>
+// ------------------------------------------------------------ helpers
+const $ = (s, el = document) => el.querySelector(s);
+function h(tag, attrs = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false)
+    el.append(k instanceof Node ? k : document.createTextNode(String(k)));
+  return el;
+}
+const pct = (p, d = 1) => p == null ? '—' : (p * 100).toFixed(d) + '%';
+const signed = (x, d = 2) => (x > 0 ? '+' : '') + x.toFixed(d);
+const fmtOdds = o => o == null ? '—' : (o > 0 ? '+' + o : String(o));
+const implied = o => o < 0 ? -o / (-o + 100) : 100 / (o + 100);
+const payout = o => o < 0 ? 100 / -o : o / 100;
+const toAmerican = p => p >= 0.5 ? Math.round(-100 * p / (1 - p)) : Math.round(100 * (1 - p) / p);
+const store = {
+  get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
+};
+let edgeMin = store.get('edgeMin', 0.03);
+
+// ------------------------------------------------------------ model math (mirrors nhl/model.py)
+function pmf(k, lam) { let p = Math.exp(-lam); for (let i = 1; i <= k; i++) p *= lam / i; return p; }
+function probs(hxg, axg, otHome, maxGoals) {
+  const ph = [], pa = [];
+  for (let g = 0; g <= maxGoals; g++) { ph.push(pmf(g, hxg)); pa.push(pmf(g, axg)); }
+  const cells = [];   // [homeGoals, awayGoals, prob] after OT: ties split into +1 either way
+  let best = [0, 0, -1];
+  for (let i = 0; i <= maxGoals; i++) for (let j = 0; j <= maxGoals; j++) {
+    const p = ph[i] * pa[j];
+    if (p > best[2]) best = [i, j, p];
+    if (i === j) { cells.push([i + 1, j, p * otHome]); cells.push([i, j + 1, p * (1 - otHome)]); }
+    else cells.push([i, j, p]);
+  }
+  const sum = f => cells.reduce((s, [i, j, p]) => s + (f(i, j) ? p : 0), 0);
+  return {
+    homeWin: sum((i, j) => i > j), awayWin: sum((i, j) => j > i), likely: best,
+    // P(side covers line L), P(push)
+    cover: (side, L) => {
+      const m = (i, j) => (side === 'home' ? i - j : j - i) + L;
+      return [sum((i, j) => m(i, j) > 0), sum((i, j) => m(i, j) === 0)];
+    },
+    total: (line) => [sum((i, j) => i + j > line), sum((i, j) => i + j < line), sum((i, j) => i + j === line)],
+  };
+}
+function bet(label, prob, odds, push = 0) {
+  if (odds == null) return { label, prob, odds: null };
+  const lose = 1 - prob - push;
+  return { label, prob, odds, implied: implied(odds), edge: prob - implied(odds),
+           ev: prob * payout(odds) - lose };
+}
+
+// ------------------------------------------------------------ Today view
+let TODAY = null;
+function goalieKey(gameId, side) { return `g:${TODAY.date}:${gameId}:${side}`; }
+
+function renderToday() {
+  const root = $('#view-today');
+  root.replaceChildren();
+  if (!TODAY) { root.append(h('div', { class: 'empty' }, 'Loading…')); return; }
+  const gen = new Date(TODAY.generated_at);
+  const dt = new Date(TODAY.date + 'T12:00:00');
+  root.append(h('p', { class: 'meta' },
+    `${dt.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })} · `,
+    `updated ${gen.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}`,
+    TODAY.data_through ? ` · stats through ${TODAY.data_through.replace(/(\d{4})(\d{2})(\d{2})/, '$2/$3')}` : '',
+    ' · projected goalies are guesses: switch to the confirmed starter when announced'));
+  if (!TODAY.games.length) { root.append(h('div', { class: 'empty' }, 'No NHL games today.')); return; }
+  const grid = h('div', { class: 'grid' });
+  const games = [...TODAY.games].sort((a, b) => a.start_utc.localeCompare(b.start_utc));
+  for (const g of games) grid.append(gameCard(g));
+  root.append(grid);
+}
+
+function gameCard(g) {
+  const card = h('div', { class: 'card' });
+  const draw = () => {
+    const hgId = store.get(goalieKey(g.id, 'home'), g.home.goalies[0]?.id);
+    const agId = store.get(goalieKey(g.id, 'away'), g.away.goalies[0]?.id);
+    const hg = g.home.goalies.find(x => x.id === hgId) || g.home.goalies[0] || { rating: 0 };
+    const ag = g.away.goalies.find(x => x.id === agId) || g.away.goalies[0] || { rating: 0 };
+    const hxg = Math.exp(g.base_home + TODAY.w_goalie * hg.rating + TODAY.w_opp_goalie * ag.rating);
+    const axg = Math.exp(g.base_away + TODAY.w_goalie * ag.rating + TODAY.w_opp_goalie * hg.rating);
+    const P = probs(hxg, axg, TODAY.ot_home, TODAY.max_goals);
+    const o = g.odds || {};
+    const H = g.home.abbr, A = g.away.abbr;
+
+    const bets = [
+      bet(`${H} ML`, P.homeWin, o.home_ml), bet(`${A} ML`, P.awayWin, o.away_ml)];
+    if (o.home_spread != null) {
+      const [c, p] = P.cover('home', o.home_spread); bets.push(bet(`${H} ${signed(o.home_spread, 1)}`, c, o.home_spread_odds, p));
+      const [c2, p2] = P.cover('away', o.away_spread); bets.push(bet(`${A} ${signed(o.away_spread, 1)}`, c2, o.away_spread_odds, p2));
+    }
+    if (o.total != null) {
+      const [ov, un, push] = P.total(o.total);
+      bets.push(bet(`Over ${o.total}`, ov, o.over_odds, push), bet(`Under ${o.total}`, un, o.under_odds, push));
+    }
+    const hasValue = g.state.match(/FUT|PRE/) && bets.some(b => b.edge != null && b.edge >= edgeMin && b.odds != null);
+    card.className = 'card' + (hasValue ? ' has-value' : '');
+
+    const start = new Date(g.start_utc);
+    let status;
+    if (g.state === 'OFF' || g.state === 'FINAL') status = h('span', { class: 'badge' }, `Final ${A} ${g.away_score}–${g.home_score} ${H}`);
+    else if (g.state === 'LIVE' || g.state === 'CRIT') status = h('span', { class: 'badge live' }, `Live ${g.away_score ?? 0}–${g.home_score ?? 0}`);
+    else status = hasValue ? h('span', { class: 'badge value' }, 'Value') : null;
+
+    const goalieSelect = (side, team, chosen) => {
+      const sel = h('select', { 'aria-label': `${team.abbr} goalie`, onchange: e => {
+        store.set(goalieKey(g.id, side), Number(e.target.value)); draw(); } },
+        team.goalies.map((x, i) => {
+          const opt = h('option', { value: x.id }, x.name);
+          if (x.id === chosen.id) opt.selected = true;
+          return opt;
+        }));
+      return h('div', { class: 'goalie' }, sel,
+        h('div', { class: 'sub' }, `${chosen.id === team.goalies[0]?.id ? 'Projected' : 'Your pick'} · GSAx/100 ${signed(chosen.rating ?? 0)} · ${chosen.starts_last10 ?? 0}/10 starts`,
+          team.b2b ? h('span', { class: 'tag' }, 'B2B') : null));
+    };
+    const teamRow = (team, side, chosen, xg) => h('div', { class: 'team-row' },
+      h('div', { class: 'abbr' }, team.abbr),
+      goalieSelect(side, team, chosen),
+      h('div', { class: 'xg' }, h('b', {}, xg.toFixed(2)), h('small', {}, 'exp. goals')));
+
+    const ml = side => side === 'home' ? o.home_ml : o.away_ml;
+    card.replaceChildren(
+      h('div', { class: 'card-top' },
+        h('span', {}, start.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })), status),
+      teamRow(g.away, 'away', ag, axg),
+      teamRow(g.home, 'home', hg, hxg),
+      h('div', { class: 'prob' },
+        h('div', { class: 'prob-bar', role: 'img', 'aria-label': `${A} ${pct(P.awayWin)}, ${H} ${pct(P.homeWin)}` },
+          h('span', { style: `width:${P.awayWin * 100}%;background:var(--series-2)` }),
+          h('span', { style: `width:${P.homeWin * 100}%;background:var(--series-1)` })),
+        h('div', { class: 'prob-labels' },
+          h('span', {}, `${A} `, h('b', {}, pct(P.awayWin)), ` · fair ${fmtOdds(toAmerican(P.awayWin))}`),
+          h('span', {}, `fair ${fmtOdds(toAmerican(P.homeWin))} · `, h('b', {}, pct(P.homeWin)), ` ${H}`))),
+      h('div', { class: 'likely' }, `Most likely regulation score: ${A} ${P.likely[1]} – ${P.likely[0]} ${H}`),
+      g.odds ? h('table', {},
+        h('thead', {}, h('tr', {}, h('th', {}, `Bet (${o.book || 'book'})`), h('th', { class: 'num' }, 'Odds'),
+          h('th', { class: 'num' }, 'Model'), h('th', { class: 'num' }, 'Break-even'),
+          h('th', { class: 'num' }, 'Edge'), h('th', { class: 'num' }, 'EV/$1'))),
+        h('tbody', {}, bets.map(b => h('tr', { class: b.edge != null && b.edge >= edgeMin ? 'value' : null },
+          h('td', {}, b.label), h('td', { class: 'num' }, fmtOdds(b.odds)), h('td', { class: 'num' }, pct(b.prob)),
+          h('td', { class: 'num' }, pct(b.implied)),
+          h('td', { class: 'num ' + (b.edge > 0 ? 'pos' : 'neg') }, b.edge == null ? '—' : signed(b.edge * 100, 1) + '%'),
+          h('td', { class: 'num ' + (b.ev > 0 ? 'pos' : 'neg') }, b.ev == null ? '—' : signed(b.ev)))))
+      ) : h('p', { class: 'meta' }, 'No odds posted yet.'),
+    );
+  };
+  card._draw = draw;
+  draw();
+  return card;
+}
+
+// ------------------------------------------------------------ Results view
+let HIST = null;
+function settled(rows) {
+  return rows.filter(r => r.home_won !== null && r.home_won !== undefined && r.home_won !== '');
+}
+function strategyBets(r) {
+  // One flat 1-unit bet per qualifying side. Returns [{strategy, profit}]
+  const out = [];
+  if (r.home_odds == null || r.away_odds == null) return out;
+  const sides = [
+    { prob: r.home_win_prob, odds: r.home_odds, won: r.home_won == 1 },
+    { prob: r.away_win_prob, odds: r.away_odds, won: r.home_won == 0 }];
+  for (const s of sides) {
+    const profit = s.won ? payout(s.odds) : -1;
+    if (s.prob > 0.5) out.push({ strategy: 'fav', profit });
+    if (s.prob - implied(s.odds) >= edgeMin) out.push({ strategy: 'value', profit, edge: s.prob - implied(s.odds) });
+  }
+  return out;
+}
+
+function renderResults() {
+  const root = $('#view-results');
+  root.replaceChildren();
+  if (!HIST) { root.append(h('div', { class: 'empty' }, 'Loading…')); return; }
+  const done = settled(HIST);
+  if (!done.length) { root.append(h('div', { class: 'empty' }, 'No settled games yet.')); return; }
+
+  const correct = r => (r.home_win_prob > 0.5) === (r.home_won == 1);
+  const wins = done.filter(correct).length;
+  const expHome = done.reduce((s, r) => s + r.home_win_prob, 0);
+  const actHome = done.filter(r => r.home_won == 1).length;
+  let fav = { n: 0, w: 0, u: 0 }, val = { n: 0, w: 0, u: 0 };
+  const series = { fav: [], value: [] };
+  const byDate = new Map();
+  for (const r of done) {
+    for (const b of strategyBets(r)) {
+      const s = b.strategy === 'fav' ? fav : val;
+      s.n++; s.u += b.profit; if (b.profit > 0) s.w++;
+      byDate.set(r.date, byDate.get(r.date) || { fav: 0, value: 0 });
+      byDate.get(r.date)[b.strategy] += b.profit;
+    }
+  }
+  let cf = 0, cv = 0;
+  const points = [...byDate.keys()].sort().map(d => {
+    cf += byDate.get(d).fav; cv += byDate.get(d).value;
+    return { date: d, fav: cf, value: cv };
+  });
+
+  const tile = (label, value, delta) => h('div', { class: 'tile' },
+    h('div', { class: 'label' }, label), h('div', { class: 'value' }, value), h('div', { class: 'delta' }, delta));
+  const units = u => h('span', { class: u >= 0 ? 'pos' : 'neg' }, signed(u) + 'u');
+  root.append(h('div', { class: 'tiles' },
+    tile('Pick record', `${wins}–${done.length - wins}`, `${pct(wins / done.length)} correct · home teams won ${pct(actHome / done.length)}`),
+    tile('Betting every model favorite', units(fav.u), `${fav.n} bets · ROI ${fav.n ? pct(fav.u / fav.n) : '—'}`),
+    tile(`Value bets (edge ≥ ${pct(edgeMin, 0)})`, units(val.u), `${val.n} bets · ${val.w} won · ROI ${val.n ? pct(val.u / val.n) : '—'}`),
+    tile('Calibration', `${expHome.toFixed(0)} / ${actHome}`, 'home wins expected / actual'),
+  ));
+
+  root.append(h('h2', {}, 'Cumulative profit, 1 unit per bet (moneyline)'));
+  root.append(profitChart(points));
+  root.append(h('p', { class: 'meta' }, 'Under ~300 bets, results are mostly luck. Games without logged odds count toward the record but not profit.'));
+
+  root.append(h('h2', {}, 'Recent games'));
+  const recent = [...done].reverse().slice(0, 60);
+  root.append(h('div', { class: 'table-card' }, h('table', {},
+    h('thead', {}, h('tr', {}, ['Date', 'Matchup', 'Goalies', 'Model', 'Odds', 'Result', 'Pick'].map((x, i) =>
+      h('th', { class: i >= 3 ? 'num' : null }, x)))),
+    h('tbody', {}, recent.map(r => {
+      const pickHome = r.home_win_prob > 0.5;
+      const pickProb = pickHome ? r.home_win_prob : r.away_win_prob;
+      const pickOdds = pickHome ? r.home_odds : r.away_odds;
+      const score = r.home_score != null ? `${r.away_score}–${r.home_score}${r.result_type && r.result_type !== 'REG' ? ' ' + r.result_type : ''}` : (r.home_won == 1 ? 'home W' : 'away W');
+      return h('tr', {},
+        h('td', {}, r.date.slice(5)), h('td', {}, `${r.away} @ ${r.home}`),
+        h('td', { style: 'color:var(--text-secondary);font-size:12px' }, `${r.away_goalie || '?'} / ${r.home_goalie || '?'}`),
+        h('td', { class: 'num' }, `${pickHome ? r.home : r.away} ${pct(pickProb, 0)}`),
+        h('td', { class: 'num' }, fmtOdds(pickOdds)),
+        h('td', { class: 'num' }, score),
+        h('td', { class: 'num ' + (correct(r) ? 'pos' : 'neg') }, correct(r) ? '✓' : '✗'));
+    })))));
+}
+
+function profitChart(points) {
+  const wrap = h('div', { class: 'chart-wrap' });
+  const lines = [{ key: 'fav', name: 'Every model favorite', color: 'var(--series-1)' },
+                 { key: 'value', name: `Value bets (edge ≥ ${pct(edgeMin, 0)})`, color: 'var(--series-2)' }];
+  wrap.append(h('div', { class: 'legend' }, lines.map(l => h('span', {}, h('i', { style: `background:${l.color}` }), l.name))));
+  if (points.length < 2) { wrap.append(h('p', { class: 'meta' }, 'Not enough betting days yet.')); return wrap; }
+  const W = 1000, H = 260, m = { l: 44, r: 12, t: 10, b: 24 };
+  const vals = points.flatMap(p => [p.fav, p.value, 0]);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+  const x = i => m.l + (i / (points.length - 1)) * (W - m.l - m.r);
+  const y = v => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
+  const NS = 'http://www.w3.org/2000/svg';
+  const s = (tag, attrs) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); return el; };
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, width: '100%', role: 'img', 'aria-label': 'Cumulative profit by date' });
+  // grid + y ticks
+  const step = niceStep((hi - lo) / 5);
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
+    svg.append(s('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v === 0 ? 'var(--text-muted)' : 'var(--grid)', 'stroke-width': 1 }));
+    const t = s('text', { x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end' }); t.textContent = (v > 0 ? '+' : '') + +v.toFixed(1); svg.append(t);
+  }
+  // x labels (~6)
+  const every = Math.max(1, Math.ceil(points.length / 6));
+  points.forEach((p, i) => { if (i % every === 0 || i === points.length - 1) {
+    const t = s('text', { x: x(i), y: H - 6, 'text-anchor': i === 0 ? 'start' : i === points.length - 1 ? 'end' : 'middle' });
+    t.textContent = p.date.slice(5); svg.append(t); } });
+  for (const l of lines) {
+    svg.append(s('path', { d: points.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p[l.key]).toFixed(1)}`).join(''),
+      fill: 'none', stroke: l.color, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+  }
+  const cross = s('line', { y1: m.t, y2: H - m.b, stroke: 'var(--text-muted)', 'stroke-width': 1, visibility: 'hidden' });
+  const dots = lines.map(l => { const c = s('circle', { r: 4, fill: l.color, stroke: 'var(--surface-1)', 'stroke-width': 2, visibility: 'hidden' }); svg.append(c); return c; });
+  svg.append(cross);
+  const tip = h('div', { class: 'tooltip' });
+  const hit = s('rect', { x: m.l, y: 0, width: W - m.l - m.r, height: H, fill: 'transparent' });
+  hit.addEventListener('pointermove', e => {
+    const r = svg.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width * W;
+    const i = Math.max(0, Math.min(points.length - 1, Math.round((px - m.l) / (W - m.l - m.r) * (points.length - 1))));
+    const p = points[i];
+    cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
+    lines.forEach((l, k) => { dots[k].setAttribute('cx', x(i)); dots[k].setAttribute('cy', y(p[l.key])); dots[k].setAttribute('visibility', 'visible'); });
+    tip.replaceChildren(h('div', { style: 'font-weight:600' }, p.date),
+      ...lines.map(l => h('div', {}, h('i', { style: `display:inline-block;width:10px;height:3px;background:${l.color};margin-right:6px;vertical-align:middle` }), `${l.name}: ${signed(p[l.key])}u`)));
+    tip.style.display = 'block';
+    const left = (x(i) / W) * r.width + 12;
+    tip.style.left = Math.min(left, r.width - tip.offsetWidth + 12) + 'px';
+    tip.style.top = '40px';
+  });
+  hit.addEventListener('pointerleave', () => { tip.style.display = 'none'; cross.setAttribute('visibility', 'hidden'); dots.forEach(d => d.setAttribute('visibility', 'hidden')); });
+  svg.append(hit);
+  wrap.append(svg, tip);
+  return wrap;
+}
+function niceStep(raw) {
+  const p = Math.pow(10, Math.floor(Math.log10(raw))); const f = raw / p;
+  return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p;
+}
+
+// ------------------------------------------------------------ wiring
+function show(view) {
+  for (const b of document.querySelectorAll('nav button')) b.setAttribute('aria-selected', b.dataset.view === view);
+  $('#view-today').hidden = view !== 'today';
+  $('#view-results').hidden = view !== 'results';
+  location.hash = view === 'today' ? '' : view;
+}
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
+const edgeSel = $('#edge-min');
+edgeSel.value = String(edgeMin);
+edgeSel.addEventListener('change', () => { edgeMin = Number(edgeSel.value); store.set('edgeMin', edgeMin); renderToday(); renderResults(); });
+if (location.hash === '#results') show('results');
+
+const bust = '?t=' + Date.now();
+renderToday(); renderResults();
+fetch('data/today.json' + bust).then(r => r.json()).then(d => { TODAY = d; renderToday(); })
+  .catch(() => { $('#view-today').replaceChildren(h('div', { class: 'empty' }, 'Could not load today’s predictions.')); });
+fetch('data/history.json' + bust).then(r => r.json()).then(d => { HIST = d; renderResults(); })
+  .catch(() => { $('#view-results').replaceChildren(h('div', { class: 'empty' }, 'Could not load history.')); });
+</script>
+</body>
