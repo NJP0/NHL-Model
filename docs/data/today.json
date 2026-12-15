@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "generated_at": "2026-12-15T11:30:28+00:00",
+ "generated_at": "2026-12-15T15:09:25+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
@@ -77,13 +77,13 @@
    "base_home": 1.176648094989793,
    "base_away": 1.1124853391810687,
    "odds": {
-    "book": "DraftKings",
-    "home_ml": -115.0,
-    "away_ml": -105.0,
-    "home_spread": -1.5,
-    "home_spread_odds": 230.0,
-    "away_spread": 1.5,
-    "away_spread_odds": -285.0,
+    "book": "Draft Kings",
+    "home_ml": -105.0,
+    "away_ml": -115.0,
+    "home_spread": 1.5,
+    "home_spread_odds": -270.0,
+    "away_spread": -1.5,
+    "away_spread_odds": null,
     "total": 6.5,
     "over_odds": 102.0,
     "under_odds": -122.0
@@ -94,16 +94,16 @@
     "home_win": 0.5452,
     "away_win": 0.4547,
     "home_edge": {
-     "odds": -115,
-     "implied": 0.5349,
-     "edge": 0.0104,
-     "ev": 0.0194
-    },
-    "away_edge": {
      "odds": -105,
      "implied": 0.5122,
-     "edge": -0.0575,
-     "ev": -0.1122
+     "edge": 0.033,
+     "ev": 0.0645
+    },
+    "away_edge": {
+     "odds": -115,
+     "implied": 0.5349,
+     "edge": -0.0802,
+     "ev": -0.1499
     }
    }
   },
@@ -184,13 +184,13 @@
    "base_home": 1.2348902699127204,
    "base_away": 1.018559294277378,
    "odds": {
-    "book": "DraftKings",
+    "book": "Draft Kings",
     "home_ml": -162.0,
     "away_ml": 136.0,
     "home_spread": -1.5,
-    "home_spread_odds": 160.0,
+    "home_spread_odds": 154.0,
     "away_spread": 1.5,
-    "away_spread_odds": -192.0,
+    "away_spread_odds": -185.0,
     "total": 6.5,
     "over_odds": 102.0,
     "under_odds": -122.0
@@ -291,13 +291,13 @@
    "base_home": 1.4017966468954168,
    "base_away": 0.9235007781859488,
    "odds": {
-    "book": "DraftKings",
-    "home_ml": -225.0,
-    "away_ml": 185.0,
+    "book": "Draft Kings",
+    "home_ml": -238.0,
+    "away_ml": 195.0,
     "home_spread": -1.5,
-    "home_spread_odds": 110.0,
+    "home_spread_odds": 105.0,
     "away_spread": 1.5,
-    "away_spread_odds": -130.0,
+    "away_spread_odds": -125.0,
     "total": 6.5,
     "over_odds": -110.0,
     "under_odds": -110.0
@@ -308,16 +308,16 @@
     "home_win": 0.7318,
     "away_win": 0.2679,
     "home_edge": {
-     "odds": -225,
-     "implied": 0.6923,
-     "edge": 0.0395,
-     "ev": 0.057
+     "odds": -238,
+     "implied": 0.7041,
+     "edge": 0.0276,
+     "ev": 0.0392
     },
     "away_edge": {
-     "odds": 185,
-     "implied": 0.3509,
-     "edge": -0.083,
-     "ev": -0.2366
+     "odds": 195,
+     "implied": 0.339,
+     "edge": -0.0711,
+     "ev": -0.2098
     }
    }
   },
@@ -390,7 +390,7 @@
    "base_home": 1.0834430990600858,
    "base_away": 1.1376187012670558,
    "odds": {
-    "book": "DraftKings",
+    "book": "Draft Kings",
     "home_ml": 110.0,
     "away_ml": -130.0,
     "home_spread": 1.5,
@@ -398,8 +398,8 @@
     "away_spread": -1.5,
     "away_spread_odds": 190.0,
     "total": 6.5,
-    "over_odds": 110.0,
-    "under_odds": -130.0
+    "over_odds": 114.0,
+    "under_odds": -135.0
    },
    "projected": {
     "home_xg": 2.85,
@@ -489,7 +489,7 @@
    "base_home": 0.8603692684492953,
    "base_away": 1.3489755195417026,
    "odds": {
-    "book": "DraftKings",
+    "book": "Draft Kings",
     "home_ml": 215.0,
     "away_ml": -265.0,
     "home_spread": 1.5,
@@ -604,7 +604,7 @@
    "base_home": 1.0923639303861132,
    "base_away": 1.0579059496889343,
    "odds": {
-    "book": "DraftKings",
+    "book": "Draft Kings",
     "home_ml": -112.0,
     "away_ml": -108.0,
     "home_spread": -1.5,
@@ -703,7 +703,7 @@
    "base_home": 1.193061474009926,
    "base_away": 1.1126196231568983,
    "odds": {
-    "book": "DraftKings",
+    "book": "Draft Kings",
     "home_ml": -130.0,
     "away_ml": 110.0,
     "home_spread": -1.5,
@@ -802,13 +802,13 @@
    "base_home": 1.2890081151597341,
    "base_away": 0.9703919153067444,
    "odds": {
-    "book": "DraftKings",
+    "book": "Draft Kings",
     "home_ml": -218.0,
     "away_ml": 180.0,
     "home_spread": -1.5,
-    "home_spread_odds": 120.0,
+    "home_spread_odds": 114.0,
     "away_spread": 1.5,
-    "away_spread_odds": -142.0,
+    "away_spread_odds": -135.0,
     "total": 6.5,
     "over_odds": -102.0,
     "under_odds": -118.0
@@ -909,13 +909,13 @@
    "base_home": 1.3187550745728376,
    "base_away": 0.9050987748730752,
    "odds": {
-    "book": "DraftKings",
+    "book": "Draft Kings",
     "home_ml": -192.0,
     "away_ml": 160.0,
     "home_spread": -1.5,
-    "home_spread_odds": 136.0,
+    "home_spread_odds": 130.0,
     "away_spread": 1.5,
-    "away_spread_odds": -162.0,
+    "away_spread_odds": -155.0,
     "total": 5.5,
     "over_odds": -135.0,
     "under_odds": 114.0
@@ -1008,13 +1008,13 @@
    "base_home": 1.179980747876002,
    "base_away": 1.0311348713229431,
    "odds": {
-    "book": "DraftKings",
-    "home_ml": -130.0,
-    "away_ml": 110.0,
+    "book": "Draft Kings",
+    "home_ml": -125.0,
+    "away_ml": 105.0,
     "home_spread": -1.5,
-    "home_spread_odds": 190.0,
+    "home_spread_odds": 195.0,
     "away_spread": 1.5,
-    "away_spread_odds": -230.0,
+    "away_spread_odds": -238.0,
     "total": 6.5,
     "over_odds": 114.0,
     "under_odds": -135.0
@@ -1025,16 +1025,16 @@
     "home_win": 0.5263,
     "away_win": 0.4737,
     "home_edge": {
-     "odds": -130,
-     "implied": 0.5652,
-     "edge": -0.0389,
-     "ev": -0.0689
+     "odds": -125,
+     "implied": 0.5556,
+     "edge": -0.0293,
+     "ev": -0.0527
     },
     "away_edge": {
-     "odds": 110,
-     "implied": 0.4762,
-     "edge": -0.0025,
-     "ev": -0.0052
+     "odds": 105,
+     "implied": 0.4878,
+     "edge": -0.0141,
+     "ev": -0.0289
     }
    }
   },
@@ -1115,9 +1115,9 @@
    "base_home": 1.1770971496371567,
    "base_away": 1.0939291133359268,
    "odds": {
-    "book": "DraftKings",
-    "home_ml": -122.0,
-    "away_ml": 102.0,
+    "book": "Draft Kings",
+    "home_ml": -120.0,
+    "away_ml": 100.0,
     "home_spread": -1.5,
     "home_spread_odds": 200.0,
     "away_spread": 1.5,
@@ -1132,16 +1132,16 @@
     "home_win": 0.5399,
     "away_win": 0.46,
     "home_edge": {
-     "odds": -122,
-     "implied": 0.5495,
-     "edge": -0.0096,
-     "ev": -0.0175
+     "odds": -120,
+     "implied": 0.5455,
+     "edge": -0.0055,
+     "ev": -0.0101
     },
     "away_edge": {
-     "odds": 102,
-     "implied": 0.495,
-     "edge": -0.035,
-     "ev": -0.0708
+     "odds": 100,
+     "implied": 0.5,
+     "edge": -0.04,
+     "ev": -0.08
     }
    }
   }
