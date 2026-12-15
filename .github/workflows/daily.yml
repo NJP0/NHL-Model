@@ -3,6 +3,8 @@ name: Daily predictions
 on:
   schedule:
     # Cron times are UTC, so each Eastern time shifts by an hour with daylight saving.
+    # (The page itself also checks ESPN every few minutes for confirmed goalies and live
+    # scores, so it stays current between these runs.)
     # The pre-game runs cover both offsets: whatever the season, two of them are due
     # between 6 and 7 pm Eastern. They are set off the hour because GitHub starts scheduled
     # runs late, most of all at the top of the hour; a run due at 6:07 pm can start up to

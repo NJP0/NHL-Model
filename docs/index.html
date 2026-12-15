@@ -232,6 +232,23 @@ function liveProbs(hxg, axg, L, otHome) {
   return { homeWin: hw / (hw + aw), awayWin: aw / (hw + aw) };
 }
 
+// Confirmed starting goalies from ESPN: the confirmed goalie moves to the top of the
+// dropdown, marked Confirmed, and the numbers recalculate. (The daily job does the same
+// for the logged prediction; this keeps the page current between its runs.)
+const nameKey = n => (n || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+function applyConfirmed(g, side, name) {
+  const list = g[side].goalies;
+  const i = list.findIndex(x => nameKey(x.name) === nameKey(name));
+  if (i < 0 || (i === 0 && list[0].status === 'confirmed')) return;
+  list.forEach(x => { if (x.status === 'confirmed' || x.status === 'projected') x.status = null; });
+  const [x] = list.splice(i, 1);
+  x.status = 'confirmed';
+  list.unshift(x);
+}
+const unconfirmed = g => !/OFF|FINAL|LIVE|CRIT/.test(g.state) &&
+  ['home', 'away'].some(s => g[s].goalies[0]?.status !== 'confirmed');
+
+let lastPoll = 0;
 async function pollLive() {
   if (!TODAY || !TODAY.games.length || document.hidden) return;
   const now = Date.now();
@@ -239,7 +256,10 @@ async function pollLive() {
     const L = liveOf(g);
     return !(L && L.state === 'post') && new Date(g.start_utc).getTime() - 15 * 60e3 < now;
   });
-  if (!anyActive && Object.keys(LIVE).length) return;     // nothing started yet, or everything is final
+  // Every 30 s while games are on; every 5 min before puck drop while starters are unconfirmed
+  const waitingOnGoalies = TODAY.games.some(g => unconfirmed(g) && !(liveOf(g) && liveOf(g).state !== 'pre'));
+  if (lastPoll && !anyActive && !(waitingOnGoalies && now - lastPoll >= 5 * 60e3)) return;
+  lastPoll = now;
   try {
     const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=${TODAY.date.replaceAll('-', '')}`);
     const d = await r.json();
@@ -249,6 +269,12 @@ async function pollLive() {
       for (const x of c.competitors) t[x.homeAway] = { abbr: LIVE_ABBR_FIX[x.team.abbreviation] || x.team.abbreviation, score: Number(x.score || 0) };
       LIVE[`${t.home.abbr}|${t.away.abbr}`] = { state: st.type.state, hs: t.home.score, as: t.away.score,
         period: st.period, clock: st.clock, detail: st.type.shortDetail };
+      const game = TODAY.games.find(g => g.home.abbr === t.home.abbr && g.away.abbr === t.away.abbr);
+      if (game) for (const x of c.competitors) for (const p of x.probables || []) {
+        const status = ((p.status || {}).type || (p.status || {}).name || '').toLowerCase();
+        if (p.name === 'probableStartingGoalie' && status === 'confirmed' && p.athlete)
+          applyConfirmed(game, x.homeAway, p.athlete.fullName);
+      }
     }
     CARDS.forEach(c => c._draw());
     const el = document.getElementById('live-note');
