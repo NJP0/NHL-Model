@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "generated_at": "2026-12-15T16:44:23+00:00",
+ "generated_at": "2026-12-15T16:59:57+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
@@ -78,15 +78,15 @@
    "base_away": 1.1124853391810692,
    "odds": {
     "book": "DraftKings",
-    "home_ml": -105.0,
-    "away_ml": -115.0,
+    "home_ml": 100.0,
+    "away_ml": -120.0,
     "home_spread": 1.5,
     "home_spread_odds": -258.0,
     "away_spread": -1.5,
     "away_spread_odds": 210.0,
     "total": 6.5,
-    "over_odds": 102.0,
-    "under_odds": -122.0
+    "over_odds": 105.0,
+    "under_odds": -125.0
    },
    "projected": {
     "home_xg": 3.25,
@@ -94,16 +94,16 @@
     "home_win": 0.5452,
     "away_win": 0.4547,
     "home_edge": {
-     "odds": -105,
-     "implied": 0.5122,
-     "edge": 0.033,
-     "ev": 0.0645
+     "odds": 100,
+     "implied": 0.5,
+     "edge": 0.0452,
+     "ev": 0.0905
     },
     "away_edge": {
-     "odds": -115,
-     "implied": 0.5349,
-     "edge": -0.0802,
-     "ev": -0.1499
+     "odds": -120,
+     "implied": 0.5455,
+     "edge": -0.0907,
+     "ev": -0.1664
     }
    }
   },
