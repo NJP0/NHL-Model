@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "generated_at": "2026-12-16T09:57:27+00:00",
+ "generated_at": "2026-12-16T10:11:40+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
@@ -93,7 +93,7 @@
    "base_home": 1.2246523851734943,
    "base_away": 0.9352888549697562,
    "odds": {
-    "book": "Draft Kings",
+    "book": "DraftKings",
     "home_ml": -148.0,
     "away_ml": 124.0,
     "home_spread": -1.5,
@@ -200,7 +200,7 @@
    "base_home": 1.3474145512001878,
    "base_away": 0.8289983025794094,
    "odds": {
-    "book": "Draft Kings",
+    "book": "DraftKings",
     "home_ml": -265.0,
     "away_ml": 215.0,
     "home_spread": -1.5,
@@ -307,7 +307,7 @@
    "base_home": 1.3922922094626617,
    "base_away": 0.9408437688717954,
    "odds": {
-    "book": "Draft Kings",
+    "book": "DraftKings",
     "home_ml": -265.0,
     "away_ml": 215.0,
     "home_spread": -1.5,
@@ -406,7 +406,7 @@
    "base_home": 1.3315334460000747,
    "base_away": 0.9805879580114407,
    "odds": {
-    "book": "Draft Kings",
+    "book": "DraftKings",
     "home_ml": -230.0,
     "away_ml": 190.0,
     "home_spread": -1.5,
