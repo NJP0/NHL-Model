@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "generated_at": "2026-12-17T02:45:15+00:00",
+ "generated_at": "2026-12-17T03:13:04+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
@@ -11,9 +11,9 @@
   {
    "id": 2026020547,
    "start_utc": "2026-12-17T00:30:00Z",
-   "state": "LIVE",
+   "state": "CRIT",
    "home_score": 3,
-   "away_score": 0,
+   "away_score": 2,
    "home": {
     "abbr": "PHI",
     "b2b": 0,
@@ -290,7 +290,7 @@
       "rating": -0.232,
       "starts_last10": 4,
       "weight": 4.17,
-      "status": "projected"
+      "status": "confirmed"
      },
      {
       "id": 8479394,
@@ -343,7 +343,7 @@
    "base_home": 1.3315334460000747,
    "base_away": 0.9805879580114407,
    "odds": {
-    "book": "Draft Kings",
+    "book": "DraftKings",
     "home_ml": -250.0,
     "away_ml": 205.0,
     "home_spread": -1.5,
