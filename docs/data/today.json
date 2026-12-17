@@ -1,6 +1,6 @@
 {
  "date": "2026-12-17",
- "generated_at": "2026-12-17T19:03:26+00:00",
+ "generated_at": "2026-12-17T23:56:53+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
@@ -11,7 +11,7 @@
   {
    "id": 2026020551,
    "start_utc": "2026-12-18T00:00:00Z",
-   "state": "FUT",
+   "state": "PRE",
    "home_score": null,
    "away_score": null,
    "home": {
@@ -54,7 +54,7 @@
       "rating": 1.709,
       "starts_last10": 7,
       "weight": 5.848,
-      "status": "projected"
+      "status": "confirmed"
      },
      {
       "id": 8476412,
@@ -78,15 +78,15 @@
    "base_away": 1.121327184436599,
    "odds": {
     "book": "DraftKings",
-    "home_ml": -155.0,
-    "away_ml": 130.0,
+    "home_ml": -142.0,
+    "away_ml": 120.0,
     "home_spread": -1.5,
-    "home_spread_odds": 164.0,
+    "home_spread_odds": 170.0,
     "away_spread": 1.5,
-    "away_spread_odds": -198.0,
+    "away_spread_odds": -205.0,
     "total": 6.5,
-    "over_odds": -108.0,
-    "under_odds": -112.0
+    "over_odds": -112.0,
+    "under_odds": -108.0
    },
    "projected": {
     "home_xg": 3.212,
@@ -94,23 +94,23 @@
     "home_win": 0.5321,
     "away_win": 0.4678,
     "home_edge": {
-     "odds": -155,
-     "implied": 0.6078,
-     "edge": -0.0757,
-     "ev": -0.1246
+     "odds": -142,
+     "implied": 0.5868,
+     "edge": -0.0547,
+     "ev": -0.0932
     },
     "away_edge": {
-     "odds": 130,
-     "implied": 0.4348,
-     "edge": 0.0331,
-     "ev": 0.076
+     "odds": 120,
+     "implied": 0.4545,
+     "edge": 0.0133,
+     "ev": 0.0293
     }
    }
   },
   {
    "id": 2026020552,
    "start_utc": "2026-12-18T00:00:00Z",
-   "state": "FUT",
+   "state": "PRE",
    "home_score": null,
    "away_score": null,
    "home": {
@@ -185,15 +185,15 @@
    "base_away": 0.9177878446805556,
    "odds": {
     "book": "DraftKings",
-    "home_ml": -238.0,
-    "away_ml": 195.0,
+    "home_ml": -250.0,
+    "away_ml": 205.0,
     "home_spread": -1.5,
-    "home_spread_odds": 105.0,
+    "home_spread_odds": 100.0,
     "away_spread": 1.5,
-    "away_spread_odds": -125.0,
+    "away_spread_odds": -120.0,
     "total": 6.5,
-    "over_odds": -110.0,
-    "under_odds": -110.0
+    "over_odds": -102.0,
+    "under_odds": -118.0
    },
    "projected": {
     "home_xg": 3.655,
@@ -201,23 +201,23 @@
     "home_win": 0.6768,
     "away_win": 0.3231,
     "home_edge": {
-     "odds": -238,
-     "implied": 0.7041,
-     "edge": -0.0274,
-     "ev": -0.0389
+     "odds": -250,
+     "implied": 0.7143,
+     "edge": -0.0375,
+     "ev": -0.0525
     },
     "away_edge": {
-     "odds": 195,
-     "implied": 0.339,
-     "edge": -0.0159,
-     "ev": -0.0468
+     "odds": 205,
+     "implied": 0.3279,
+     "edge": -0.0047,
+     "ev": -0.0145
     }
    }
   },
   {
    "id": 2026020554,
    "start_utc": "2026-12-18T00:00:00Z",
-   "state": "FUT",
+   "state": "PRE",
    "home_score": null,
    "away_score": null,
    "home": {
@@ -284,15 +284,15 @@
    "base_away": 1.0660574976757708,
    "odds": {
     "book": "DraftKings",
-    "home_ml": -122.0,
-    "away_ml": 102.0,
+    "home_ml": -118.0,
+    "away_ml": -102.0,
     "home_spread": -1.5,
     "home_spread_odds": 200.0,
     "away_spread": 1.5,
     "away_spread_odds": -245.0,
     "total": 6.5,
-    "over_odds": 102.0,
-    "under_odds": -122.0
+    "over_odds": -105.0,
+    "under_odds": -115.0
    },
    "projected": {
     "home_xg": 3.245,
@@ -300,23 +300,23 @@
     "home_win": 0.55,
     "away_win": 0.4499,
     "home_edge": {
-     "odds": -122,
-     "implied": 0.5495,
-     "edge": 0.0005,
-     "ev": 0.0009
+     "odds": -118,
+     "implied": 0.5413,
+     "edge": 0.0088,
+     "ev": 0.0162
     },
     "away_edge": {
-     "odds": 102,
-     "implied": 0.495,
-     "edge": -0.0451,
-     "ev": -0.0912
+     "odds": -102,
+     "implied": 0.505,
+     "edge": -0.055,
+     "ev": -0.109
     }
    }
   },
   {
    "id": 2026020555,
    "start_utc": "2026-12-18T00:00:00Z",
-   "state": "FUT",
+   "state": "PRE",
    "home_score": null,
    "away_score": null,
    "home": {
@@ -407,15 +407,15 @@
    "base_away": 1.0078057908936895,
    "odds": {
     "book": "DraftKings",
-    "home_ml": -198.0,
-    "away_ml": 164.0,
+    "home_ml": -175.0,
+    "away_ml": 145.0,
     "home_spread": -1.5,
-    "home_spread_odds": 136.0,
+    "home_spread_odds": 145.0,
     "away_spread": 1.5,
-    "away_spread_odds": -162.0,
-    "total": 6.5,
-    "over_odds": 105.0,
-    "under_odds": -125.0
+    "away_spread_odds": -175.0,
+    "total": 5.5,
+    "over_odds": -125.0,
+    "under_odds": 105.0
    },
    "projected": {
     "home_xg": 3.4,
@@ -423,23 +423,23 @@
     "home_win": 0.6133,
     "away_win": 0.3866,
     "home_edge": {
-     "odds": -198,
-     "implied": 0.6644,
-     "edge": -0.0511,
-     "ev": -0.0769
+     "odds": -175,
+     "implied": 0.6364,
+     "edge": -0.023,
+     "ev": -0.0362
     },
     "away_edge": {
-     "odds": 164,
-     "implied": 0.3788,
-     "edge": 0.0078,
-     "ev": 0.0206
+     "odds": 145,
+     "implied": 0.4082,
+     "edge": -0.0216,
+     "ev": -0.0528
     }
    }
   },
   {
    "id": 2026020556,
    "start_utc": "2026-12-18T00:00:00Z",
-   "state": "FUT",
+   "state": "PRE",
    "home_score": null,
    "away_score": null,
    "home": {
@@ -513,8 +513,8 @@
     "away_spread": 1.5,
     "away_spread_odds": -155.0,
     "total": 6.5,
-    "over_odds": -102.0,
-    "under_odds": -118.0
+    "over_odds": 100.0,
+    "under_odds": -120.0
    },
    "projected": {
     "home_xg": 3.273,
@@ -605,15 +605,15 @@
    "base_away": 0.8886983825121313,
    "odds": {
     "book": "DraftKings",
-    "home_ml": -230.0,
-    "away_ml": 190.0,
+    "home_ml": -218.0,
+    "away_ml": 180.0,
     "home_spread": -1.5,
     "home_spread_odds": 114.0,
     "away_spread": 1.5,
     "away_spread_odds": -135.0,
     "total": 6.5,
-    "over_odds": 102.0,
-    "under_odds": -122.0
+    "over_odds": 105.0,
+    "under_odds": -125.0
    },
    "projected": {
     "home_xg": 4.03,
@@ -621,16 +621,16 @@
     "home_win": 0.7328,
     "away_win": 0.2669,
     "home_edge": {
-     "odds": -230,
-     "implied": 0.697,
-     "edge": 0.0358,
-     "ev": 0.0514
+     "odds": -218,
+     "implied": 0.6855,
+     "edge": 0.0473,
+     "ev": 0.0689
     },
     "away_edge": {
-     "odds": 190,
-     "implied": 0.3448,
-     "edge": -0.0779,
-     "ev": -0.226
+     "odds": 180,
+     "implied": 0.3571,
+     "edge": -0.0902,
+     "ev": -0.2527
     }
    }
   },
@@ -712,12 +712,12 @@
    "base_away": 1.0601792558944239,
    "odds": {
     "book": "DraftKings",
-    "home_ml": -115.0,
-    "away_ml": -105.0,
+    "home_ml": -105.0,
+    "away_ml": -115.0,
     "home_spread": -1.5,
-    "home_spread_odds": 225.0,
+    "home_spread_odds": 230.0,
     "away_spread": 1.5,
-    "away_spread_odds": -278.0,
+    "away_spread_odds": -285.0,
     "total": 5.5,
     "over_odds": -122.0,
     "under_odds": 102.0
@@ -728,16 +728,16 @@
     "home_win": 0.5022,
     "away_win": 0.4978,
     "home_edge": {
-     "odds": -115,
-     "implied": 0.5349,
-     "edge": -0.0327,
-     "ev": -0.0611
-    },
-    "away_edge": {
      "odds": -105,
      "implied": 0.5122,
-     "edge": -0.0144,
-     "ev": -0.0282
+     "edge": -0.01,
+     "ev": -0.0195
+    },
+    "away_edge": {
+     "odds": -115,
+     "implied": 0.5349,
+     "edge": -0.0371,
+     "ev": -0.0694
     }
    }
   },
@@ -811,12 +811,12 @@
    "base_away": 1.324365433750487,
    "odds": {
     "book": "DraftKings",
-    "home_ml": 164.0,
-    "away_ml": -198.0,
+    "home_ml": 160.0,
+    "away_ml": -192.0,
     "home_spread": 1.5,
-    "home_spread_odds": -148.0,
+    "home_spread_odds": -155.0,
     "away_spread": -1.5,
-    "away_spread_odds": 124.0,
+    "away_spread_odds": 130.0,
     "total": 6.5,
     "over_odds": -108.0,
     "under_odds": -112.0
@@ -827,16 +827,16 @@
     "home_win": 0.3327,
     "away_win": 0.6672,
     "home_edge": {
-     "odds": 164,
-     "implied": 0.3788,
-     "edge": -0.0461,
-     "ev": -0.1217
+     "odds": 160,
+     "implied": 0.3846,
+     "edge": -0.0519,
+     "ev": -0.135
     },
     "away_edge": {
-     "odds": -198,
-     "implied": 0.6644,
-     "edge": 0.0027,
-     "ev": 0.0041
+     "odds": -192,
+     "implied": 0.6575,
+     "edge": 0.0096,
+     "ev": 0.0147
     }
    }
   }
