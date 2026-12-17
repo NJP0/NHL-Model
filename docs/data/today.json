@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "generated_at": "2026-12-17T03:13:04+00:00",
+ "generated_at": "2026-12-17T03:29:32+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
@@ -11,8 +11,8 @@
   {
    "id": 2026020547,
    "start_utc": "2026-12-17T00:30:00Z",
-   "state": "CRIT",
-   "home_score": 3,
+   "state": "FINAL",
+   "home_score": 4,
    "away_score": 2,
    "home": {
     "abbr": "PHI",
@@ -106,7 +106,7 @@
    "id": 2026020548,
    "start_utc": "2026-12-17T02:00:00Z",
    "state": "LIVE",
-   "home_score": 1,
+   "home_score": 2,
    "away_score": 1,
    "home": {
     "abbr": "COL",
@@ -192,8 +192,8 @@
    "id": 2026020549,
    "start_utc": "2026-12-17T02:00:00Z",
    "state": "LIVE",
-   "home_score": 1,
-   "away_score": 1,
+   "home_score": 2,
+   "away_score": 2,
    "home": {
     "abbr": "ANA",
     "b2b": 0,
@@ -277,9 +277,9 @@
   {
    "id": 2026020550,
    "start_utc": "2026-12-17T03:00:00Z",
-   "state": "PRE",
-   "home_score": null,
-   "away_score": null,
+   "state": "LIVE",
+   "home_score": 1,
+   "away_score": 1,
    "home": {
     "abbr": "VGK",
     "b2b": 0,
@@ -342,35 +342,14 @@
    },
    "base_home": 1.3315334460000747,
    "base_away": 0.9805879580114407,
-   "odds": {
-    "book": "DraftKings",
-    "home_ml": -250.0,
-    "away_ml": 205.0,
-    "home_spread": -1.5,
-    "home_spread_odds": 102.0,
-    "away_spread": 1.5,
-    "away_spread_odds": -122.0,
-    "total": 6.5,
-    "over_odds": -135.0,
-    "under_odds": 114.0
-   },
+   "odds": null,
    "projected": {
     "home_xg": 3.897,
     "away_xg": 2.675,
     "home_win": 0.6804,
     "away_win": 0.3194,
-    "home_edge": {
-     "odds": -250,
-     "implied": 0.7143,
-     "edge": -0.0339,
-     "ev": -0.0474
-    },
-    "away_edge": {
-     "odds": 205,
-     "implied": 0.3279,
-     "edge": -0.0085,
-     "ev": -0.0259
-    }
+    "home_edge": null,
+    "away_edge": null
    }
   }
  ]
