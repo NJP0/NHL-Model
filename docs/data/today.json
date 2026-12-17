@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "generated_at": "2026-12-17T02:13:18+00:00",
+ "generated_at": "2026-12-17T02:45:15+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
@@ -106,8 +106,8 @@
    "id": 2026020548,
    "start_utc": "2026-12-17T02:00:00Z",
    "state": "LIVE",
-   "home_score": 0,
-   "away_score": 0,
+   "home_score": 1,
+   "away_score": 1,
    "home": {
     "abbr": "COL",
     "b2b": 0,
@@ -192,8 +192,8 @@
    "id": 2026020549,
    "start_utc": "2026-12-17T02:00:00Z",
    "state": "LIVE",
-   "home_score": 0,
-   "away_score": 0,
+   "home_score": 1,
+   "away_score": 1,
    "home": {
     "abbr": "ANA",
     "b2b": 0,
@@ -277,7 +277,7 @@
   {
    "id": 2026020550,
    "start_utc": "2026-12-17T03:00:00Z",
-   "state": "FUT",
+   "state": "PRE",
    "home_score": null,
    "away_score": null,
    "home": {
