@@ -1,6 +1,6 @@
 {
  "date": "2026-12-17",
- "generated_at": "2026-12-18T02:13:11+00:00",
+ "generated_at": "2026-12-18T02:40:52+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
@@ -11,8 +11,8 @@
   {
    "id": 2026020551,
    "start_utc": "2026-12-18T00:00:00Z",
-   "state": "LIVE",
-   "home_score": 2,
+   "state": "FINAL",
+   "home_score": 3,
    "away_score": 5,
    "home": {
     "abbr": "BOS",
@@ -89,8 +89,8 @@
   {
    "id": 2026020552,
    "start_utc": "2026-12-18T00:00:00Z",
-   "state": "LIVE",
-   "home_score": 1,
+   "state": "CRIT",
+   "home_score": 2,
    "away_score": 3,
    "home": {
     "abbr": "TBL",
@@ -175,9 +175,9 @@
   {
    "id": 2026020554,
    "start_utc": "2026-12-18T00:00:00Z",
-   "state": "LIVE",
+   "state": "CRIT",
    "home_score": 2,
-   "away_score": 1,
+   "away_score": 2,
    "home": {
     "abbr": "PIT",
     "b2b": 0,
@@ -253,9 +253,9 @@
   {
    "id": 2026020555,
    "start_utc": "2026-12-18T00:00:00Z",
-   "state": "LIVE",
+   "state": "FINAL",
    "home_score": 1,
-   "away_score": 3,
+   "away_score": 4,
    "home": {
     "abbr": "WSH",
     "b2b": 0,
@@ -355,9 +355,9 @@
   {
    "id": 2026020556,
    "start_utc": "2026-12-18T00:00:00Z",
-   "state": "LIVE",
-   "home_score": 3,
-   "away_score": 2,
+   "state": "FINAL",
+   "home_score": 4,
+   "away_score": 3,
    "home": {
     "abbr": "CBJ",
     "b2b": 0,
