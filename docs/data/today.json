@@ -1,6 +1,6 @@
 {
  "date": "2026-12-17",
- "generated_at": "2026-12-18T01:43:44+00:00",
+ "generated_at": "2026-12-18T02:13:11+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
@@ -255,7 +255,7 @@
    "start_utc": "2026-12-18T00:00:00Z",
    "state": "LIVE",
    "home_score": 1,
-   "away_score": 2,
+   "away_score": 3,
    "home": {
     "abbr": "WSH",
     "b2b": 0,
@@ -434,7 +434,7 @@
    "id": 2026020553,
    "start_utc": "2026-12-18T00:30:00Z",
    "state": "LIVE",
-   "home_score": 1,
+   "home_score": 2,
    "away_score": 0,
    "home": {
     "abbr": "NJD",
@@ -512,7 +512,7 @@
    "id": 2026020557,
    "start_utc": "2026-12-18T01:00:00Z",
    "state": "LIVE",
-   "home_score": 2,
+   "home_score": 3,
    "away_score": 0,
    "home": {
     "abbr": "EDM",
@@ -597,9 +597,9 @@
   {
    "id": 2026020558,
    "start_utc": "2026-12-18T02:00:00Z",
-   "state": "PRE",
-   "home_score": null,
-   "away_score": null,
+   "state": "LIVE",
+   "home_score": 0,
+   "away_score": 0,
    "home": {
     "abbr": "UTA",
     "b2b": 0,
@@ -662,35 +662,14 @@
    },
    "base_home": 0.9791006849589527,
    "base_away": 1.324365433750487,
-   "odds": {
-    "book": "Draft Kings",
-    "home_ml": 160.0,
-    "away_ml": -192.0,
-    "home_spread": 1.5,
-    "home_spread_odds": -155.0,
-    "away_spread": -1.5,
-    "away_spread_odds": 130.0,
-    "total": 6.5,
-    "over_odds": -108.0,
-    "under_odds": -112.0
-   },
+   "odds": null,
    "projected": {
     "home_xg": 2.636,
     "away_xg": 3.747,
     "home_win": 0.3327,
     "away_win": 0.6672,
-    "home_edge": {
-     "odds": 160,
-     "implied": 0.3846,
-     "edge": -0.0519,
-     "ev": -0.135
-    },
-    "away_edge": {
-     "odds": -192,
-     "implied": 0.6575,
-     "edge": 0.0096,
-     "ev": 0.0147
-    }
+    "home_edge": null,
+    "away_edge": null
    }
   }
  ]
