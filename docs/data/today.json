@@ -1,6 +1,6 @@
 {
  "date": "2026-12-19",
- "generated_at": "2026-12-19T18:28:53+00:00",
+ "generated_at": "2026-12-19T23:36:37+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
@@ -11,9 +11,9 @@
   {
    "id": 2026020567,
    "start_utc": "2026-12-19T17:00:00Z",
-   "state": "LIVE",
-   "home_score": 3,
-   "away_score": 1,
+   "state": "OFF",
+   "home_score": 5,
+   "away_score": 2,
    "home": {
     "abbr": "NJD",
     "b2b": 0,
@@ -89,9 +89,9 @@
   {
    "id": 2026020568,
    "start_utc": "2026-12-19T18:00:00Z",
-   "state": "LIVE",
-   "home_score": 1,
-   "away_score": 0,
+   "state": "OFF",
+   "home_score": 4,
+   "away_score": 1,
    "home": {
     "abbr": "FLA",
     "b2b": 0,
@@ -167,9 +167,9 @@
   {
    "id": 2026020569,
    "start_utc": "2026-12-19T20:30:00Z",
-   "state": "FUT",
-   "home_score": null,
-   "away_score": null,
+   "state": "FINAL",
+   "home_score": 3,
+   "away_score": 2,
    "home": {
     "abbr": "EDM",
     "b2b": 0,
@@ -218,7 +218,7 @@
       "rating": 0.339,
       "starts_last10": 7,
       "weight": 5.716,
-      "status": "projected"
+      "status": "confirmed"
      },
      {
       "id": 8482657,
@@ -240,41 +240,20 @@
    },
    "base_home": 1.157644561824217,
    "base_away": 1.0524029262814671,
-   "odds": {
-    "book": "DraftKings",
-    "home_ml": -120.0,
-    "away_ml": 100.0,
-    "home_spread": -1.5,
-    "home_spread_odds": 200.0,
-    "away_spread": 1.5,
-    "away_spread_odds": -245.0,
-    "total": 6.5,
-    "over_odds": 105.0,
-    "under_odds": -125.0
-   },
+   "odds": null,
    "projected": {
     "home_xg": 3.153,
     "away_xg": 2.86,
     "home_win": 0.5465,
     "away_win": 0.4534,
-    "home_edge": {
-     "odds": -120,
-     "implied": 0.5455,
-     "edge": 0.0011,
-     "ev": 0.002
-    },
-    "away_edge": {
-     "odds": 100,
-     "implied": 0.5,
-     "edge": -0.0466,
-     "ev": -0.0931
-    }
+    "home_edge": null,
+    "away_edge": null
    }
   },
   {
    "id": 2026020570,
    "start_utc": "2026-12-20T00:00:00Z",
-   "state": "FUT",
+   "state": "PRE",
    "home_score": null,
    "away_score": null,
    "home": {
@@ -348,7 +327,7 @@
    "base_home": 0.989146492617734,
    "base_away": 1.1949599798387494,
    "odds": {
-    "book": "DraftKings",
+    "book": "Draft Kings",
     "home_ml": 114.0,
     "away_ml": -135.0,
     "home_spread": 1.5,
@@ -381,7 +360,7 @@
   {
    "id": 2026020571,
    "start_utc": "2026-12-20T00:00:00Z",
-   "state": "FUT",
+   "state": "PRE",
    "home_score": null,
    "away_score": null,
    "home": {
@@ -432,7 +411,7 @@
       "rating": 1.582,
       "starts_last10": 7,
       "weight": 6.21,
-      "status": "projected"
+      "status": "confirmed"
      },
      {
       "id": 8476412,
@@ -455,13 +434,13 @@
    "base_home": 1.2843858836494233,
    "base_away": 1.0479469149688614,
    "odds": {
-    "book": "DraftKings",
-    "home_ml": -180.0,
-    "away_ml": 150.0,
+    "book": "Draft Kings",
+    "home_ml": -205.0,
+    "away_ml": 170.0,
     "home_spread": -1.5,
-    "home_spread_odds": 145.0,
+    "home_spread_odds": 136.0,
     "away_spread": 1.5,
-    "away_spread_odds": -175.0,
+    "away_spread_odds": -162.0,
     "total": 6.5,
     "over_odds": -102.0,
     "under_odds": -118.0
@@ -472,23 +451,23 @@
     "home_win": 0.6038,
     "away_win": 0.3961,
     "home_edge": {
-     "odds": -180,
-     "implied": 0.6429,
-     "edge": -0.039,
-     "ev": -0.0607
+     "odds": -205,
+     "implied": 0.6721,
+     "edge": -0.0683,
+     "ev": -0.1016
     },
     "away_edge": {
-     "odds": 150,
-     "implied": 0.4,
-     "edge": -0.0039,
-     "ev": -0.0098
+     "odds": 170,
+     "implied": 0.3704,
+     "edge": 0.0257,
+     "ev": 0.0694
     }
    }
   },
   {
    "id": 2026020572,
    "start_utc": "2026-12-20T00:00:00Z",
-   "state": "FUT",
+   "state": "PRE",
    "home_score": null,
    "away_score": null,
    "home": {
@@ -562,13 +541,13 @@
    "base_home": 1.0551554838475106,
    "base_away": 1.0868178921614533,
    "odds": {
-    "book": "DraftKings",
+    "book": "Draft Kings",
     "home_ml": -108.0,
     "away_ml": -112.0,
     "home_spread": 1.5,
-    "home_spread_odds": -285.0,
+    "home_spread_odds": -278.0,
     "away_spread": -1.5,
-    "away_spread_odds": 230.0,
+    "away_spread_odds": 225.0,
     "total": 5.5,
     "over_odds": -125.0,
     "under_odds": 105.0
@@ -595,7 +574,7 @@
   {
    "id": 2026020573,
    "start_utc": "2026-12-20T00:00:00Z",
-   "state": "FUT",
+   "state": "PRE",
    "home_score": null,
    "away_score": null,
    "home": {
@@ -661,16 +640,16 @@
    "base_home": 1.2252789970773412,
    "base_away": 0.9365082443935939,
    "odds": {
-    "book": "DraftKings",
+    "book": "Draft Kings",
     "home_ml": -166.0,
     "away_ml": 140.0,
     "home_spread": -1.5,
     "home_spread_odds": 154.0,
     "away_spread": 1.5,
     "away_spread_odds": -185.0,
-    "total": 6.5,
-    "over_odds": 114.0,
-    "under_odds": -135.0
+    "total": 5.5,
+    "over_odds": -135.0,
+    "under_odds": 114.0
    },
    "projected": {
     "home_xg": 3.283,
@@ -694,7 +673,7 @@
   {
    "id": 2026020574,
    "start_utc": "2026-12-20T00:00:00Z",
-   "state": "FUT",
+   "state": "PRE",
    "home_score": null,
    "away_score": null,
    "home": {
@@ -707,7 +686,7 @@
       "rating": 0.532,
       "starts_last10": 5,
       "weight": 4.229,
-      "status": "projected"
+      "status": "confirmed"
      },
      {
       "id": 8482076,
@@ -760,7 +739,7 @@
    "base_home": 1.042951868645424,
    "base_away": 1.1352091159955664,
    "odds": {
-    "book": "DraftKings",
+    "book": "Draft Kings",
     "home_ml": 124.0,
     "away_ml": -148.0,
     "home_spread": 1.5,
@@ -844,7 +823,7 @@
       "rating": -1.058,
       "starts_last10": 7,
       "weight": 5.872,
-      "status": "projected"
+      "status": "confirmed"
      },
      {
       "id": 8477968,
@@ -867,7 +846,7 @@
    "base_home": 1.0886000928028392,
    "base_away": 1.199024492270015,
    "odds": {
-    "book": "DraftKings",
+    "book": "Draft Kings",
     "home_ml": 136.0,
     "away_ml": -162.0,
     "home_spread": 1.5,
