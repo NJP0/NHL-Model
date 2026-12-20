@@ -1,11 +1,11 @@
 {
  "date": "2026-12-20",
- "generated_at": "2026-12-20T18:27:01+00:00",
+ "generated_at": "2026-12-20T23:57:13+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
- "w_goalie": 0.003553128957123601,
- "w_opp_goalie": -0.02862268086275384,
+ "w_goalie": 0.0035531289571235974,
+ "w_opp_goalie": -0.02862268086275382,
  "data_through": "20261219",
  "games": [
   {
@@ -32,14 +32,6 @@
       "rating": -0.238,
       "starts_last10": 6,
       "weight": 5.05,
-      "status": null
-     },
-     {
-      "id": 8477484,
-      "name": "Spencer Martin",
-      "rating": -1.971,
-      "starts_last10": 0,
-      "weight": 0,
       "status": null
      }
     ],
@@ -82,8 +74,8 @@
      "shotsOnGoalAgainst_form": 25.529
     }
    },
-   "base_home": 0.9482324729287164,
-   "base_away": 1.2132426729081056,
+   "base_home": 0.9482324729287159,
+   "base_away": 1.2132426729081054,
    "odds": null,
    "projected": {
     "home_xg": 2.525,
@@ -97,9 +89,9 @@
   {
    "id": 2026020576,
    "start_utc": "2026-12-20T18:00:00Z",
-   "state": "LIVE",
-   "home_score": 0,
-   "away_score": 1,
+   "state": "OFF",
+   "home_score": 1,
+   "away_score": 4,
    "home": {
     "abbr": "BOS",
     "b2b": 1,
@@ -183,20 +175,28 @@
   {
    "id": 2026020578,
    "start_utc": "2026-12-20T22:00:00Z",
-   "state": "FUT",
-   "home_score": null,
-   "away_score": null,
+   "state": "LIVE",
+   "home_score": 2,
+   "away_score": 1,
    "home": {
     "abbr": "DET",
     "b2b": 0,
     "goalies": [
+     {
+      "id": 8485545,
+      "name": "Michal Postava",
+      "rating": 0.998,
+      "starts_last10": 2,
+      "weight": 1.685,
+      "status": "confirmed"
+     },
      {
       "id": 8480193,
       "name": "Daniil Tarasov",
       "rating": 0.102,
       "starts_last10": 5,
       "weight": 3.708,
-      "status": "projected"
+      "status": null
      },
      {
       "id": 8476434,
@@ -204,14 +204,6 @@
       "rating": 0.545,
       "starts_last10": 3,
       "weight": 2.864,
-      "status": "expected"
-     },
-     {
-      "id": 8485545,
-      "name": "Michal Postava",
-      "rating": 0.998,
-      "starts_last10": 2,
-      "weight": 1.685,
       "status": null
      },
      {
@@ -237,20 +229,20 @@
     "b2b": 1,
     "goalies": [
      {
-      "id": 8476883,
-      "name": "Andrei Vasilevskiy",
-      "rating": 1.044,
-      "starts_last10": 7,
-      "weight": 4.825,
-      "status": "projected"
-     },
-     {
       "id": 8481544,
       "name": "Mads Sogaard",
       "rating": -1.52,
       "starts_last10": 0,
       "weight": 0,
-      "status": "expected"
+      "status": "confirmed"
+     },
+     {
+      "id": 8476883,
+      "name": "Andrei Vasilevskiy",
+      "rating": 1.044,
+      "starts_last10": 7,
+      "weight": 4.825,
+      "status": null
      },
      {
       "id": 8483710,
@@ -271,55 +263,42 @@
     }
    },
    "base_home": 1.0918988614858238,
-   "base_away": 1.0499246932620034,
-   "odds": {
-    "book": "DraftKings",
-    "home_ml": -108.0,
-    "away_ml": -112.0,
-    "home_spread": 1.5,
-    "home_spread_odds": -258.0,
-    "away_spread": -1.5,
-    "away_spread_odds": 210.0,
-    "total": 6.5,
-    "over_odds": 110.0,
-    "under_odds": -130.0
-   },
+   "base_away": 1.0499246932620032,
+   "odds": null,
    "projected": {
-    "home_xg": 2.893,
-    "away_xg": 2.86,
-    "home_win": 0.5054,
-    "away_win": 0.4945,
-    "home_edge": {
-     "odds": -108,
-     "implied": 0.5192,
-     "edge": -0.0138,
-     "ev": -0.0266
-    },
-    "away_edge": {
-     "odds": -112,
-     "implied": 0.5283,
-     "edge": -0.0338,
-     "ev": -0.0639
-    }
+    "home_xg": 3.123,
+    "away_xg": 2.762,
+    "home_win": 0.5579,
+    "away_win": 0.442,
+    "home_edge": null,
+    "away_edge": null
    }
   },
   {
    "id": 2026020580,
    "start_utc": "2026-12-20T22:00:00Z",
-   "state": "FUT",
-   "home_score": null,
-   "away_score": null,
+   "state": "LIVE",
+   "home_score": 1,
+   "away_score": 3,
    "home": {
     "abbr": "WPG",
     "b2b": 1,
     "goalies": [
+     {
+      "id": 8479973,
+      "name": "Stuart Skinner",
+      "rating": 0.56,
+      "starts_last10": 5,
+      "weight": 4.668,
+      "status": "confirmed"
+     },
      {
       "id": 8482076,
       "name": "Nico Daws",
       "rating": 0.001,
       "starts_last10": 5,
       "weight": 3.588,
-      "status": "projected"
+      "status": null
      },
      {
       "id": 8483659,
@@ -327,14 +306,6 @@
       "rating": 0.0,
       "starts_last10": 0,
       "weight": 0,
-      "status": null
-     },
-     {
-      "id": 8479973,
-      "name": "Stuart Skinner",
-      "rating": 0.56,
-      "starts_last10": 5,
-      "weight": 4.668,
       "status": null
      }
     ],
@@ -377,45 +348,24 @@
      "shotsOnGoalAgainst_form": 24.487
     }
    },
-   "base_home": 1.0410797950260633,
-   "base_away": 1.1124874735599313,
-   "odds": {
-    "book": "DraftKings",
-    "home_ml": 105.0,
-    "away_ml": -125.0,
-    "home_spread": 1.5,
-    "home_spread_odds": -258.0,
-    "away_spread": -1.5,
-    "away_spread_odds": 210.0,
-    "total": 5.5,
-    "over_odds": -120.0,
-    "under_odds": 100.0
-   },
+   "base_home": 1.041079795026063,
+   "base_away": 1.112487473559931,
+   "odds": null,
    "projected": {
-    "home_xg": 2.779,
-    "away_xg": 3.049,
-    "home_win": 0.4565,
-    "away_win": 0.5435,
-    "home_edge": {
-     "odds": 105,
-     "implied": 0.4878,
-     "edge": -0.0313,
-     "ev": -0.0641
-    },
-    "away_edge": {
-     "odds": -125,
-     "implied": 0.5556,
-     "edge": -0.0121,
-     "ev": -0.0218
-    }
+    "home_xg": 2.785,
+    "away_xg": 3.001,
+    "home_win": 0.4651,
+    "away_win": 0.5349,
+    "home_edge": null,
+    "away_edge": null
    }
   },
   {
    "id": 2026020579,
    "start_utc": "2026-12-20T23:00:00Z",
-   "state": "FUT",
-   "home_score": null,
-   "away_score": null,
+   "state": "LIVE",
+   "home_score": 1,
+   "away_score": 1,
    "home": {
     "abbr": "BUF",
     "b2b": 0,
@@ -426,7 +376,7 @@
       "rating": 0.358,
       "starts_last10": 5,
       "weight": 4.028,
-      "status": "projected"
+      "status": "confirmed"
      },
      {
       "id": 8481551,
@@ -459,20 +409,20 @@
     "b2b": 1,
     "goalies": [
      {
-      "id": 8475311,
-      "name": "Darcy Kuemper",
-      "rating": -0.732,
-      "starts_last10": 6,
-      "weight": 5.129,
-      "status": "projected"
-     },
-     {
       "id": 8484857,
       "name": "Carter George",
       "rating": 0.0,
       "starts_last10": 0,
       "weight": 0,
-      "status": "expected"
+      "status": "confirmed"
+     },
+     {
+      "id": 8475311,
+      "name": "Darcy Kuemper",
+      "rating": -0.732,
+      "starts_last10": 6,
+      "weight": 5.129,
+      "status": null
      },
      {
       "id": 8476341,
@@ -492,43 +442,22 @@
      "shotsOnGoalAgainst_form": 27.798
     }
    },
-   "base_home": 1.219650670847887,
-   "base_away": 1.024753195612381,
-   "odds": {
-    "book": "DraftKings",
-    "home_ml": -166.0,
-    "away_ml": 140.0,
-    "home_spread": -1.5,
-    "home_spread_odds": 154.0,
-    "away_spread": 1.5,
-    "away_spread_odds": -185.0,
-    "total": 6.5,
-    "over_odds": 100.0,
-    "under_odds": -120.0
-   },
+   "base_home": 1.2196506708478865,
+   "base_away": 1.0247531956123805,
+   "odds": null,
    "projected": {
-    "home_xg": 3.462,
-    "away_xg": 2.751,
-    "home_win": 0.6101,
-    "away_win": 0.3898,
-    "home_edge": {
-     "odds": -166,
-     "implied": 0.6241,
-     "edge": -0.0139,
-     "ev": -0.0223
-    },
-    "away_edge": {
-     "odds": 140,
-     "implied": 0.4167,
-     "edge": -0.0269,
-     "ev": -0.0645
-    }
+    "home_xg": 3.39,
+    "away_xg": 2.758,
+    "home_win": 0.5986,
+    "away_win": 0.4013,
+    "home_edge": null,
+    "away_edge": null
    }
   },
   {
    "id": 2026020581,
    "start_utc": "2026-12-21T00:00:00Z",
-   "state": "FUT",
+   "state": "PRE",
    "home_score": null,
    "away_score": null,
    "home": {
@@ -592,18 +521,18 @@
     }
    },
    "base_home": 1.2493952634915475,
-   "base_away": 1.0501432843738563,
+   "base_away": 1.0501432843738558,
    "odds": {
-    "book": "DraftKings",
-    "home_ml": -162.0,
-    "away_ml": 136.0,
+    "book": "Draft Kings",
+    "home_ml": -155.0,
+    "away_ml": 130.0,
     "home_spread": -1.5,
     "home_spread_odds": 154.0,
     "away_spread": 1.5,
     "away_spread_odds": -185.0,
     "total": 6.5,
-    "over_odds": 100.0,
-    "under_odds": -120.0
+    "over_odds": -105.0,
+    "under_odds": -115.0
    },
    "projected": {
     "home_xg": 3.494,
@@ -611,23 +540,23 @@
     "home_win": 0.5998,
     "away_win": 0.4001,
     "home_edge": {
-     "odds": -162,
-     "implied": 0.6183,
-     "edge": -0.0185,
-     "ev": -0.0299
+     "odds": -155,
+     "implied": 0.6078,
+     "edge": -0.008,
+     "ev": -0.0132
     },
     "away_edge": {
-     "odds": 136,
-     "implied": 0.4237,
-     "edge": -0.0236,
-     "ev": -0.0558
+     "odds": 130,
+     "implied": 0.4348,
+     "edge": -0.0347,
+     "ev": -0.0798
     }
    }
   },
   {
    "id": 2026020582,
    "start_utc": "2026-12-21T00:00:00Z",
-   "state": "FUT",
+   "state": "PRE",
    "home_score": null,
    "away_score": null,
    "home": {
@@ -640,7 +569,7 @@
       "rating": 1.469,
       "starts_last10": 7,
       "weight": 5.488,
-      "status": "projected"
+      "status": "confirmed"
      },
      {
       "id": 8473575,
@@ -698,19 +627,19 @@
      "shotsOnGoalAgainst_form": 28.39
     }
    },
-   "base_home": 1.1433523769359681,
-   "base_away": 1.0644767655653842,
+   "base_home": 1.1433523769359677,
+   "base_away": 1.064476765565384,
    "odds": {
-    "book": "DraftKings",
-    "home_ml": -120.0,
-    "away_ml": 100.0,
+    "book": "Draft Kings",
+    "home_ml": -112.0,
+    "away_ml": -108.0,
     "home_spread": -1.5,
-    "home_spread_odds": 195.0,
+    "home_spread_odds": 210.0,
     "away_spread": 1.5,
-    "away_spread_odds": -238.0,
-    "total": 6.5,
-    "over_odds": 114.0,
-    "under_odds": -135.0
+    "away_spread_odds": -258.0,
+    "total": 5.5,
+    "over_odds": -135.0,
+    "under_odds": 114.0
    },
    "projected": {
     "home_xg": 3.079,
@@ -718,23 +647,23 @@
     "home_win": 0.5467,
     "away_win": 0.4533,
     "home_edge": {
-     "odds": -120,
-     "implied": 0.5455,
-     "edge": 0.0012,
-     "ev": 0.0023
+     "odds": -112,
+     "implied": 0.5283,
+     "edge": 0.0184,
+     "ev": 0.0348
     },
     "away_edge": {
-     "odds": 100,
-     "implied": 0.5,
-     "edge": -0.0467,
-     "ev": -0.0934
+     "odds": -108,
+     "implied": 0.5192,
+     "edge": -0.066,
+     "ev": -0.127
     }
    }
   },
   {
    "id": 2026020583,
    "start_utc": "2026-12-21T00:00:00Z",
-   "state": "FUT",
+   "state": "PRE",
    "home_score": null,
    "away_score": null,
    "home": {
@@ -753,6 +682,14 @@
       "id": 8475883,
       "name": "Frederik Andersen",
       "rating": 0.38,
+      "starts_last10": 0,
+      "weight": 0,
+      "status": null
+     },
+     {
+      "id": 8477035,
+      "name": "Matt Tomkins",
+      "rating": -0.312,
       "starts_last10": 0,
       "weight": 0,
       "status": null
@@ -805,12 +742,12 @@
      "shotsOnGoalAgainst_form": 25.354
     }
    },
-   "base_home": 1.1237040087363017,
-   "base_away": 1.1220247263490546,
+   "base_home": 1.1237040087363015,
+   "base_away": 1.122024726349054,
    "odds": {
-    "book": "DraftKings",
-    "home_ml": -142.0,
-    "away_ml": 120.0,
+    "book": "Draft Kings",
+    "home_ml": -135.0,
+    "away_ml": 114.0,
     "home_spread": -1.5,
     "home_spread_odds": 170.0,
     "away_spread": 1.5,
@@ -825,16 +762,16 @@
     "home_win": 0.5179,
     "away_win": 0.4821,
     "home_edge": {
-     "odds": -142,
-     "implied": 0.5868,
-     "edge": -0.0689,
-     "ev": -0.1174
+     "odds": -135,
+     "implied": 0.5745,
+     "edge": -0.0566,
+     "ev": -0.0985
     },
     "away_edge": {
-     "odds": 120,
-     "implied": 0.4545,
-     "edge": 0.0275,
-     "ev": 0.0605
+     "odds": 114,
+     "implied": 0.4673,
+     "edge": 0.0148,
+     "ev": 0.0316
     }
    }
   },
@@ -912,19 +849,19 @@
      "shotsOnGoalAgainst_form": 31.087
     }
    },
-   "base_home": 1.3992062393685303,
-   "base_away": 0.908010550257095,
+   "base_home": 1.39920623936853,
+   "base_away": 0.9080105502570948,
    "odds": {
-    "book": "DraftKings",
-    "home_ml": -325.0,
-    "away_ml": 260.0,
+    "book": "Draft Kings",
+    "home_ml": -395.0,
+    "away_ml": 310.0,
     "home_spread": -1.5,
-    "home_spread_odds": -130.0,
+    "home_spread_odds": -148.0,
     "away_spread": 1.5,
-    "away_spread_odds": 110.0,
+    "away_spread_odds": 124.0,
     "total": 6.5,
-    "over_odds": -135.0,
-    "under_odds": 114.0
+    "over_odds": -142.0,
+    "under_odds": 120.0
    },
    "projected": {
     "home_xg": 4.107,
@@ -932,16 +869,16 @@
     "home_win": 0.7376,
     "away_win": 0.262,
     "home_edge": {
-     "odds": -325,
-     "implied": 0.7647,
-     "edge": -0.0271,
-     "ev": -0.0354
+     "odds": -395,
+     "implied": 0.798,
+     "edge": -0.0603,
+     "ev": -0.0756
     },
     "away_edge": {
-     "odds": 260,
-     "implied": 0.2778,
-     "edge": -0.0158,
-     "ev": -0.0567
+     "odds": 310,
+     "implied": 0.2439,
+     "edge": 0.0181,
+     "ev": 0.0743
     }
    }
   }
