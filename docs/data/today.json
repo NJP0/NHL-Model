@@ -1,6 +1,6 @@
 {
  "date": "2026-12-19",
- "generated_at": "2026-12-20T01:52:14+00:00",
+ "generated_at": "2026-12-20T02:17:37+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
@@ -341,7 +341,7 @@
    "start_utc": "2026-12-20T00:00:00Z",
    "state": "LIVE",
    "home_score": 1,
-   "away_score": 1,
+   "away_score": 2,
    "home": {
     "abbr": "WSH",
     "b2b": 0,
@@ -418,8 +418,8 @@
    "id": 2026020572,
    "start_utc": "2026-12-20T00:00:00Z",
    "state": "LIVE",
-   "home_score": 1,
-   "away_score": 3,
+   "home_score": 3,
+   "away_score": 4,
    "home": {
     "abbr": "CBJ",
     "b2b": 0,
@@ -504,7 +504,7 @@
    "id": 2026020573,
    "start_utc": "2026-12-20T00:00:00Z",
    "state": "LIVE",
-   "home_score": 1,
+   "home_score": 2,
    "away_score": 2,
    "home": {
     "abbr": "MIN",
@@ -583,7 +583,7 @@
    "start_utc": "2026-12-20T00:00:00Z",
    "state": "LIVE",
    "home_score": 3,
-   "away_score": 1,
+   "away_score": 2,
    "home": {
     "abbr": "WPG",
     "b2b": 0,
@@ -733,7 +733,7 @@
    "base_home": 1.0886000928028383,
    "base_away": 1.1990244922700137,
    "odds": {
-    "book": "Draft Kings",
+    "book": "DraftKings",
     "home_ml": 142.0,
     "away_ml": -170.0,
     "home_spread": 1.5,
