@@ -1,6 +1,6 @@
 {
  "date": "2026-12-20",
- "generated_at": "2026-12-21T01:59:55+00:00",
+ "generated_at": "2026-12-21T02:34:43+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
@@ -363,7 +363,7 @@
   {
    "id": 2026020579,
    "start_utc": "2026-12-20T23:00:00Z",
-   "state": "FINAL",
+   "state": "OFF",
    "home_score": 5,
    "away_score": 2,
    "home": {
@@ -457,9 +457,9 @@
   {
    "id": 2026020581,
    "start_utc": "2026-12-21T00:00:00Z",
-   "state": "LIVE",
+   "state": "CRIT",
    "home_score": 2,
-   "away_score": 1,
+   "away_score": 3,
    "home": {
     "abbr": "NJD",
     "b2b": 1,
@@ -535,8 +535,8 @@
   {
    "id": 2026020582,
    "start_utc": "2026-12-21T00:00:00Z",
-   "state": "LIVE",
-   "home_score": 2,
+   "state": "CRIT",
+   "home_score": 3,
    "away_score": 2,
    "home": {
     "abbr": "NYI",
@@ -621,8 +621,8 @@
   {
    "id": 2026020583,
    "start_utc": "2026-12-21T00:00:00Z",
-   "state": "LIVE",
-   "home_score": 1,
+   "state": "CRIT",
+   "home_score": 3,
    "away_score": 1,
    "home": {
     "abbr": "EDM",
@@ -716,7 +716,7 @@
    "id": 2026020584,
    "start_utc": "2026-12-21T01:00:00Z",
    "state": "LIVE",
-   "home_score": 1,
+   "home_score": 3,
    "away_score": 2,
    "home": {
     "abbr": "COL",
