@@ -1,6 +1,6 @@
 {
  "date": "2026-12-20",
- "generated_at": "2026-12-21T01:05:47+00:00",
+ "generated_at": "2026-12-21T01:31:36+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
@@ -175,7 +175,7 @@
   {
    "id": 2026020578,
    "start_utc": "2026-12-20T22:00:00Z",
-   "state": "FINAL",
+   "state": "OFF",
    "home_score": 4,
    "away_score": 1,
    "home": {
@@ -277,7 +277,7 @@
   {
    "id": 2026020580,
    "start_utc": "2026-12-20T22:00:00Z",
-   "state": "FINAL",
+   "state": "OFF",
    "home_score": 3,
    "away_score": 5,
    "home": {
@@ -363,9 +363,9 @@
   {
    "id": 2026020579,
    "start_utc": "2026-12-20T23:00:00Z",
-   "state": "LIVE",
-   "home_score": 2,
-   "away_score": 1,
+   "state": "CRIT",
+   "home_score": 3,
+   "away_score": 2,
    "home": {
     "abbr": "BUF",
     "b2b": 0,
@@ -458,8 +458,8 @@
    "id": 2026020581,
    "start_utc": "2026-12-21T00:00:00Z",
    "state": "LIVE",
-   "home_score": 1,
-   "away_score": 0,
+   "home_score": 2,
+   "away_score": 1,
    "home": {
     "abbr": "NJD",
     "b2b": 1,
@@ -536,8 +536,8 @@
    "id": 2026020582,
    "start_utc": "2026-12-21T00:00:00Z",
    "state": "LIVE",
-   "home_score": 0,
-   "away_score": 1,
+   "home_score": 2,
+   "away_score": 2,
    "home": {
     "abbr": "NYI",
     "b2b": 0,
@@ -622,8 +622,8 @@
    "id": 2026020583,
    "start_utc": "2026-12-21T00:00:00Z",
    "state": "LIVE",
-   "home_score": 0,
-   "away_score": 0,
+   "home_score": 1,
+   "away_score": 1,
    "home": {
     "abbr": "EDM",
     "b2b": 1,
@@ -715,9 +715,9 @@
   {
    "id": 2026020584,
    "start_utc": "2026-12-21T01:00:00Z",
-   "state": "PRE",
-   "home_score": null,
-   "away_score": null,
+   "state": "LIVE",
+   "home_score": 1,
+   "away_score": 0,
    "home": {
     "abbr": "COL",
     "b2b": 0,
@@ -788,35 +788,14 @@
    },
    "base_home": 1.39920623936853,
    "base_away": 0.9080105502570948,
-   "odds": {
-    "book": "Draft Kings",
-    "home_ml": -395.0,
-    "away_ml": 310.0,
-    "home_spread": -1.5,
-    "home_spread_odds": -155.0,
-    "away_spread": 1.5,
-    "away_spread_odds": 130.0,
-    "total": 6.5,
-    "over_odds": -148.0,
-    "under_odds": 124.0
-   },
+   "odds": null,
    "projected": {
     "home_xg": 4.035,
     "away_xg": 2.46,
     "home_win": 0.7287,
     "away_win": 0.271,
-    "home_edge": {
-     "odds": -395,
-     "implied": 0.798,
-     "edge": -0.0693,
-     "ev": -0.0868
-    },
-    "away_edge": {
-     "odds": 310,
-     "implied": 0.2439,
-     "edge": 0.0271,
-     "ev": 0.111
-    }
+    "home_edge": null,
+    "away_edge": null
    }
   }
  ]
