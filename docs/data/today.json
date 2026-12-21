@@ -1,6 +1,6 @@
 {
  "date": "2026-12-20",
- "generated_at": "2026-12-20T23:57:13+00:00",
+ "generated_at": "2026-12-21T01:05:47+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
@@ -175,8 +175,8 @@
   {
    "id": 2026020578,
    "start_utc": "2026-12-20T22:00:00Z",
-   "state": "LIVE",
-   "home_score": 2,
+   "state": "FINAL",
+   "home_score": 4,
    "away_score": 1,
    "home": {
     "abbr": "DET",
@@ -277,9 +277,9 @@
   {
    "id": 2026020580,
    "start_utc": "2026-12-20T22:00:00Z",
-   "state": "LIVE",
-   "home_score": 1,
-   "away_score": 3,
+   "state": "FINAL",
+   "home_score": 3,
+   "away_score": 5,
    "home": {
     "abbr": "WPG",
     "b2b": 1,
@@ -364,7 +364,7 @@
    "id": 2026020579,
    "start_utc": "2026-12-20T23:00:00Z",
    "state": "LIVE",
-   "home_score": 1,
+   "home_score": 2,
    "away_score": 1,
    "home": {
     "abbr": "BUF",
@@ -457,9 +457,9 @@
   {
    "id": 2026020581,
    "start_utc": "2026-12-21T00:00:00Z",
-   "state": "PRE",
-   "home_score": null,
-   "away_score": null,
+   "state": "LIVE",
+   "home_score": 1,
+   "away_score": 0,
    "home": {
     "abbr": "NJD",
     "b2b": 1,
@@ -522,43 +522,22 @@
    },
    "base_home": 1.2493952634915475,
    "base_away": 1.0501432843738558,
-   "odds": {
-    "book": "Draft Kings",
-    "home_ml": -155.0,
-    "away_ml": 130.0,
-    "home_spread": -1.5,
-    "home_spread_odds": 154.0,
-    "away_spread": 1.5,
-    "away_spread_odds": -185.0,
-    "total": 6.5,
-    "over_odds": -105.0,
-    "under_odds": -115.0
-   },
+   "odds": null,
    "projected": {
     "home_xg": 3.494,
     "away_xg": 2.844,
     "home_win": 0.5998,
     "away_win": 0.4001,
-    "home_edge": {
-     "odds": -155,
-     "implied": 0.6078,
-     "edge": -0.008,
-     "ev": -0.0132
-    },
-    "away_edge": {
-     "odds": 130,
-     "implied": 0.4348,
-     "edge": -0.0347,
-     "ev": -0.0798
-    }
+    "home_edge": null,
+    "away_edge": null
    }
   },
   {
    "id": 2026020582,
    "start_utc": "2026-12-21T00:00:00Z",
-   "state": "PRE",
-   "home_score": null,
-   "away_score": null,
+   "state": "LIVE",
+   "home_score": 0,
+   "away_score": 1,
    "home": {
     "abbr": "NYI",
     "b2b": 0,
@@ -629,43 +608,22 @@
    },
    "base_home": 1.1433523769359677,
    "base_away": 1.064476765565384,
-   "odds": {
-    "book": "Draft Kings",
-    "home_ml": -112.0,
-    "away_ml": -108.0,
-    "home_spread": -1.5,
-    "home_spread_odds": 210.0,
-    "away_spread": 1.5,
-    "away_spread_odds": -258.0,
-    "total": 5.5,
-    "over_odds": -135.0,
-    "under_odds": 114.0
-   },
+   "odds": null,
    "projected": {
     "home_xg": 3.079,
     "away_xg": 2.788,
     "home_win": 0.5467,
     "away_win": 0.4533,
-    "home_edge": {
-     "odds": -112,
-     "implied": 0.5283,
-     "edge": 0.0184,
-     "ev": 0.0348
-    },
-    "away_edge": {
-     "odds": -108,
-     "implied": 0.5192,
-     "edge": -0.066,
-     "ev": -0.127
-    }
+    "home_edge": null,
+    "away_edge": null
    }
   },
   {
    "id": 2026020583,
    "start_utc": "2026-12-21T00:00:00Z",
-   "state": "PRE",
-   "home_score": null,
-   "away_score": null,
+   "state": "LIVE",
+   "home_score": 0,
+   "away_score": 0,
    "home": {
     "abbr": "EDM",
     "b2b": 1,
@@ -717,20 +675,20 @@
     "b2b": 0,
     "goalies": [
      {
-      "id": 8478024,
-      "name": "Ville Husso",
-      "rating": -1.164,
-      "starts_last10": 5,
-      "weight": 4.579,
-      "status": "projected"
-     },
-     {
       "id": 8480843,
       "name": "Lukas Dostal",
       "rating": -0.718,
       "starts_last10": 4,
       "weight": 2.449,
-      "status": "expected"
+      "status": "confirmed"
+     },
+     {
+      "id": 8478024,
+      "name": "Ville Husso",
+      "rating": -1.164,
+      "starts_last10": 5,
+      "weight": 4.579,
+      "status": null
      }
     ],
     "form": {
@@ -744,41 +702,20 @@
    },
    "base_home": 1.1237040087363015,
    "base_away": 1.122024726349054,
-   "odds": {
-    "book": "Draft Kings",
-    "home_ml": -135.0,
-    "away_ml": 114.0,
-    "home_spread": -1.5,
-    "home_spread_odds": 170.0,
-    "away_spread": 1.5,
-    "away_spread_odds": -205.0,
-    "total": 6.5,
-    "over_odds": -105.0,
-    "under_odds": -115.0
-   },
+   "odds": null,
    "projected": {
-    "home_xg": 3.18,
-    "away_xg": 3.065,
-    "home_win": 0.5179,
-    "away_win": 0.4821,
-    "home_edge": {
-     "odds": -135,
-     "implied": 0.5745,
-     "edge": -0.0566,
-     "ev": -0.0985
-    },
-    "away_edge": {
-     "odds": 114,
-     "implied": 0.4673,
-     "edge": 0.0148,
-     "ev": 0.0316
-    }
+    "home_xg": 3.139,
+    "away_xg": 3.07,
+    "home_win": 0.5109,
+    "away_win": 0.4891,
+    "home_edge": null,
+    "away_edge": null
    }
   },
   {
    "id": 2026020584,
    "start_utc": "2026-12-21T01:00:00Z",
-   "state": "FUT",
+   "state": "PRE",
    "home_score": null,
    "away_score": null,
    "home": {
@@ -824,20 +761,20 @@
     "b2b": 0,
     "goalies": [
      {
-      "id": 8478916,
-      "name": "Joey Daccord",
-      "rating": -0.435,
-      "starts_last10": 4,
-      "weight": 3.611,
-      "status": "projected"
-     },
-     {
       "id": 8475831,
       "name": "Philipp Grubauer",
       "rating": 0.185,
       "starts_last10": 3,
       "weight": 3.188,
-      "status": "expected"
+      "status": "confirmed"
+     },
+     {
+      "id": 8478916,
+      "name": "Joey Daccord",
+      "rating": -0.435,
+      "starts_last10": 4,
+      "weight": 3.611,
+      "status": null
      }
     ],
     "form": {
@@ -856,29 +793,29 @@
     "home_ml": -395.0,
     "away_ml": 310.0,
     "home_spread": -1.5,
-    "home_spread_odds": -148.0,
+    "home_spread_odds": -155.0,
     "away_spread": 1.5,
-    "away_spread_odds": 124.0,
+    "away_spread_odds": 130.0,
     "total": 6.5,
-    "over_odds": -142.0,
-    "under_odds": 120.0
+    "over_odds": -148.0,
+    "under_odds": 124.0
    },
    "projected": {
-    "home_xg": 4.107,
-    "away_xg": 2.455,
-    "home_win": 0.7376,
-    "away_win": 0.262,
+    "home_xg": 4.035,
+    "away_xg": 2.46,
+    "home_win": 0.7287,
+    "away_win": 0.271,
     "home_edge": {
      "odds": -395,
      "implied": 0.798,
-     "edge": -0.0603,
-     "ev": -0.0756
+     "edge": -0.0693,
+     "ev": -0.0868
     },
     "away_edge": {
      "odds": 310,
      "implied": 0.2439,
-     "edge": 0.0181,
-     "ev": 0.0743
+     "edge": 0.0271,
+     "ev": 0.111
     }
    }
   }

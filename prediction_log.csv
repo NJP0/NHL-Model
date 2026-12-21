@@ -486,4 +486,4 @@ date,home,away,home_goalie,away_goalie,home_xg,away_xg,home_win_prob,away_win_pr
 2026-12-20,NJD,NSH,Connor Hellebuyck,Justus Annunen,3.49,2.84,0.6,0.4,,-155,130,2026020581,,,,6.5,0.496,-105,-115,v3-nhl-xg,live,0.362,0.192,-1.5,154,-185,,,,,,,,,confirmed,confirmed,8476945,8477424,8476945,8481020,,
 2026-12-20,NYI,NYR,Ilya Sorokin,Dylan Garand,3.08,2.79,0.547,0.453,,-112,-108,2026020582,,,,5.5,0.533,-135,114,v3-nhl-xg,live,0.303,0.224,-1.5,210,-258,,,,,,,,,confirmed,confirmed,8478009,8476914,8478009,8482193,,
 2026-12-20,EDM,ANA,Devon Levi,Ville Husso,3.18,3.06,0.518,0.482,,-135,114,2026020583,,,,6.5,0.483,-105,-115,v3-nhl-xg,live,0.284,0.254,-1.5,170,-205,,,,,,,,,confirmed,projected,8482221,8478024,8482221,8480843,,
-2026-12-20,COL,SEA,Ilya Nabokov,Joey Daccord,4.11,2.45,0.738,0.262,,-395,310,2026020584,,,,6.5,0.523,-142,120,v3-nhl-xg,live,0.517,0.104,-1.5,-148,124,,,,,,,,,confirmed,projected,8475809,8478916,8484996,8475831,,
+2026-12-20,COL,SEA,Ilya Nabokov,Philipp Grubauer,4.03,2.46,0.729,0.271,,-395,310,2026020584,,,,6.5,0.513,-148,124,v3-nhl-xg,live,0.505,0.108,-1.5,-155,130,,,,,,,,,confirmed,confirmed,8475809,8478916,8484996,8475831,,
