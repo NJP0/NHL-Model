@@ -1,11 +1,11 @@
 {
  "date": "2026-12-21",
- "generated_at": "2026-12-22T02:27:26+00:00",
+ "generated_at": "2026-12-22T03:14:27+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
- "w_goalie": 0.0036945033265054364,
- "w_opp_goalie": -0.028518080288870398,
+ "w_goalie": 0.003694503326506184,
+ "w_opp_goalie": -0.02851808028887079,
  "data_through": "20261220",
  "games": [
   {
@@ -74,8 +74,8 @@
      "shotsOnGoalAgainst_form": 25.446
     }
    },
-   "base_home": 1.0342728932657488,
-   "base_away": 1.2418317551304103,
+   "base_home": 1.03427289326575,
+   "base_away": 1.2418317551304079,
    "odds": null,
    "projected": {
     "home_xg": 2.74,
@@ -89,9 +89,9 @@
   {
    "id": 2026020586,
    "start_utc": "2026-12-22T00:00:00Z",
-   "state": "LIVE",
+   "state": "FINAL",
    "home_score": 5,
-   "away_score": 5,
+   "away_score": 7,
    "home": {
     "abbr": "FLA",
     "b2b": 0,
@@ -167,9 +167,9 @@
   {
    "id": 2026020587,
    "start_utc": "2026-12-22T00:00:00Z",
-   "state": "CRIT",
+   "state": "OFF",
    "home_score": 3,
-   "away_score": 2,
+   "away_score": 4,
    "home": {
     "abbr": "PHI",
     "b2b": 1,
@@ -238,8 +238,8 @@
      "shotsOnGoalAgainst_form": 28.626
     }
    },
-   "base_home": 1.1328784523065365,
-   "base_away": 1.0067687740872735,
+   "base_home": 1.132878452306534,
+   "base_away": 1.0067687740872746,
    "odds": null,
    "projected": {
     "home_xg": 3.118,
@@ -254,7 +254,7 @@
    "id": 2026020588,
    "start_utc": "2026-12-22T02:00:00Z",
    "state": "LIVE",
-   "home_score": 1,
+   "home_score": 2,
    "away_score": 0,
    "home": {
     "abbr": "VAN",
@@ -325,7 +325,7 @@
     }
    },
    "base_home": 0.9564626513965979,
-   "base_away": 1.2629323496464198,
+   "base_away": 1.262932349646417,
    "odds": null,
    "projected": {
     "home_xg": 2.567,
@@ -339,9 +339,9 @@
   {
    "id": 2026020589,
    "start_utc": "2026-12-22T03:00:00Z",
-   "state": "FUT",
-   "home_score": null,
-   "away_score": null,
+   "state": "LIVE",
+   "home_score": 1,
+   "away_score": 0,
    "home": {
     "abbr": "VGK",
     "b2b": 0,
@@ -402,37 +402,16 @@
      "shotsOnGoalAgainst_form": 23.469
     }
    },
-   "base_home": 1.0250927948722561,
+   "base_home": 1.0250927948722577,
    "base_away": 1.2495011462024783,
-   "odds": {
-    "book": "DraftKings",
-    "home_ml": 136.0,
-    "away_ml": -162.0,
-    "home_spread": 1.5,
-    "home_spread_odds": -192.0,
-    "away_spread": -1.5,
-    "away_spread_odds": 160.0,
-    "total": 6.5,
-    "over_odds": 105.0,
-    "under_odds": -125.0
-   },
+   "odds": null,
    "projected": {
     "home_xg": 2.747,
     "away_xg": 3.527,
     "home_win": 0.3799,
     "away_win": 0.62,
-    "home_edge": {
-     "odds": 136,
-     "implied": 0.4237,
-     "edge": -0.0438,
-     "ev": -0.1034
-    },
-    "away_edge": {
-     "odds": -162,
-     "implied": 0.6183,
-     "edge": 0.0017,
-     "ev": 0.0027
-    }
+    "home_edge": null,
+    "away_edge": null
    }
   }
  ]
