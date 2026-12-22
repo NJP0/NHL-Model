@@ -1,11 +1,11 @@
 {
  "date": "2026-12-21",
- "generated_at": "2026-12-22T03:29:52+00:00",
+ "generated_at": "2026-12-22T03:52:39+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
- "w_goalie": 0.003694503326506184,
- "w_opp_goalie": -0.02851808028887079,
+ "w_goalie": 0.0036945033265054364,
+ "w_opp_goalie": -0.028518080288870398,
  "data_through": "20261220",
  "games": [
   {
@@ -74,8 +74,8 @@
      "shotsOnGoalAgainst_form": 25.446
     }
    },
-   "base_home": 1.03427289326575,
-   "base_away": 1.2418317551304079,
+   "base_home": 1.0342728932657488,
+   "base_away": 1.2418317551304103,
    "odds": null,
    "projected": {
     "home_xg": 2.74,
@@ -238,8 +238,8 @@
      "shotsOnGoalAgainst_form": 28.626
     }
    },
-   "base_home": 1.132878452306534,
-   "base_away": 1.0067687740872746,
+   "base_home": 1.1328784523065365,
+   "base_away": 1.0067687740872735,
    "odds": null,
    "projected": {
     "home_xg": 3.118,
@@ -254,7 +254,7 @@
    "id": 2026020588,
    "start_utc": "2026-12-22T02:00:00Z",
    "state": "LIVE",
-   "home_score": 2,
+   "home_score": 3,
    "away_score": 0,
    "home": {
     "abbr": "VAN",
@@ -325,7 +325,7 @@
     }
    },
    "base_home": 0.9564626513965979,
-   "base_away": 1.262932349646417,
+   "base_away": 1.2629323496464198,
    "odds": null,
    "projected": {
     "home_xg": 2.567,
@@ -402,7 +402,7 @@
      "shotsOnGoalAgainst_form": 23.469
     }
    },
-   "base_home": 1.0250927948722577,
+   "base_home": 1.0250927948722561,
    "base_away": 1.2495011462024783,
    "odds": null,
    "projected": {
