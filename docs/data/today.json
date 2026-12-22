@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "generated_at": "2026-12-21T22:06:49+00:00",
+ "generated_at": "2026-12-22T02:27:26+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
@@ -89,9 +89,9 @@
   {
    "id": 2026020586,
    "start_utc": "2026-12-22T00:00:00Z",
-   "state": "FUT",
-   "home_score": null,
-   "away_score": null,
+   "state": "LIVE",
+   "home_score": 5,
+   "away_score": 5,
    "home": {
     "abbr": "FLA",
     "b2b": 0,
@@ -154,43 +154,22 @@
    },
    "base_home": 1.2368524190402623,
    "base_away": 1.0642139733473701,
-   "odds": {
-    "book": "Draft Kings",
-    "home_ml": -225.0,
-    "away_ml": 185.0,
-    "home_spread": -1.5,
-    "home_spread_odds": 114.0,
-    "away_spread": 1.5,
-    "away_spread_odds": -135.0,
-    "total": 6.5,
-    "over_odds": -122.0,
-    "under_odds": 102.0
-   },
+   "odds": null,
    "projected": {
     "home_xg": 3.623,
     "away_xg": 2.873,
     "home_win": 0.6134,
     "away_win": 0.3864,
-    "home_edge": {
-     "odds": -225,
-     "implied": 0.6923,
-     "edge": -0.0789,
-     "ev": -0.1139
-    },
-    "away_edge": {
-     "odds": 185,
-     "implied": 0.3509,
-     "edge": 0.0356,
-     "ev": 0.1013
-    }
+    "home_edge": null,
+    "away_edge": null
    }
   },
   {
    "id": 2026020587,
    "start_utc": "2026-12-22T00:00:00Z",
-   "state": "FUT",
-   "home_score": null,
-   "away_score": null,
+   "state": "CRIT",
+   "home_score": 3,
+   "away_score": 2,
    "home": {
     "abbr": "PHI",
     "b2b": 1,
@@ -201,7 +180,7 @@
       "rating": -0.051,
       "starts_last10": 8,
       "weight": 5.866,
-      "status": "projected"
+      "status": "confirmed"
      },
      {
       "id": 8478435,
@@ -261,43 +240,22 @@
    },
    "base_home": 1.1328784523065365,
    "base_away": 1.0067687740872735,
-   "odds": {
-    "book": "Draft Kings",
-    "home_ml": -108.0,
-    "away_ml": -112.0,
-    "home_spread": 1.5,
-    "home_spread_odds": -270.0,
-    "away_spread": -1.5,
-    "away_spread_odds": 220.0,
-    "total": 5.5,
-    "over_odds": -130.0,
-    "under_odds": 110.0
-   },
+   "odds": null,
    "projected": {
     "home_xg": 3.118,
     "away_xg": 2.739,
     "home_win": 0.5608,
     "away_win": 0.4392,
-    "home_edge": {
-     "odds": -108,
-     "implied": 0.5192,
-     "edge": 0.0416,
-     "ev": 0.0801
-    },
-    "away_edge": {
-     "odds": -112,
-     "implied": 0.5283,
-     "edge": -0.0891,
-     "ev": -0.1687
-    }
+    "home_edge": null,
+    "away_edge": null
    }
   },
   {
    "id": 2026020588,
    "start_utc": "2026-12-22T02:00:00Z",
-   "state": "FUT",
-   "home_score": null,
-   "away_score": null,
+   "state": "LIVE",
+   "home_score": 1,
+   "away_score": 0,
    "home": {
     "abbr": "VAN",
     "b2b": 0,
@@ -308,7 +266,7 @@
       "rating": -1.448,
       "starts_last10": 6,
       "weight": 5.432,
-      "status": "projected"
+      "status": "confirmed"
      },
      {
       "id": 8480947,
@@ -346,7 +304,7 @@
       "rating": 0.289,
       "starts_last10": 8,
       "weight": 5.993,
-      "status": "projected"
+      "status": "confirmed"
      },
      {
       "id": 8482657,
@@ -368,35 +326,14 @@
    },
    "base_home": 0.9564626513965979,
    "base_away": 1.2629323496464198,
-   "odds": {
-    "book": "Draft Kings",
-    "home_ml": 235.0,
-    "away_ml": -290.0,
-    "home_spread": 1.5,
-    "home_spread_odds": -108.0,
-    "away_spread": -1.5,
-    "away_spread_odds": -112.0,
-    "total": 6.5,
-    "over_odds": -105.0,
-    "under_odds": -115.0
-   },
+   "odds": null,
    "projected": {
     "home_xg": 2.567,
     "away_xg": 3.689,
     "home_win": 0.3297,
     "away_win": 0.6702,
-    "home_edge": {
-     "odds": 235,
-     "implied": 0.2985,
-     "edge": 0.0312,
-     "ev": 0.1045
-    },
-    "away_edge": {
-     "odds": -290,
-     "implied": 0.7436,
-     "edge": -0.0734,
-     "ev": -0.0987
-    }
+    "home_edge": null,
+    "away_edge": null
    }
   },
   {
@@ -468,16 +405,16 @@
    "base_home": 1.0250927948722561,
    "base_away": 1.2495011462024783,
    "odds": {
-    "book": "Draft Kings",
+    "book": "DraftKings",
     "home_ml": 136.0,
     "away_ml": -162.0,
     "home_spread": 1.5,
-    "home_spread_odds": -185.0,
+    "home_spread_odds": -192.0,
     "away_spread": -1.5,
-    "away_spread_odds": 154.0,
+    "away_spread_odds": 160.0,
     "total": 6.5,
-    "over_odds": 102.0,
-    "under_odds": -122.0
+    "over_odds": 105.0,
+    "under_odds": -125.0
    },
    "projected": {
     "home_xg": 2.747,

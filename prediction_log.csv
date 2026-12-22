@@ -491,4 +491,4 @@ date,home,away,home_goalie,away_goalie,home_xg,away_xg,home_win_prob,away_win_pr
 2026-12-21,FLA,STL,Jacob Markstrom,Jordan Binnington,3.62,2.87,0.613,0.386,,-225,185,2026020586,,,,6.5,0.52,-122,102,v3-nhl-xg,live,0.378,0.184,-1.5,114,-135,,,,,,,,,confirmed,confirmed,8474593,8480981,8474593,8476412,,
 2026-12-21,PHI,CBJ,Joseph Woll,Cam Talbot,3.12,2.74,0.561,0.439,,-108,-112,2026020587,,,,5.5,0.531,-130,110,v3-nhl-xg,live,0.315,0.213,1.5,-270,220,,,,,,,,,projected,confirmed,8479361,8482982,8479361,8475660,,
 2026-12-21,VAN,UTA,Leevi Meriläinen,Karel Vejmelka,2.57,3.69,0.33,0.67,,235,-290,2026020588,,,,6.5,0.48,-105,-115,v3-nhl-xg,live,0.142,0.433,1.5,-108,-112,,,,,,,,,projected,projected,8482447,8478872,8482447,8478872,,
-2026-12-21,VGK,CAR,Adin Hill,Brandon Bussi,2.75,3.53,0.38,0.62,,136,-162,2026020589,,,,6.5,0.485,102,-122,v3-nhl-xg,live,0.176,0.381,1.5,-185,154,,,,,,,,,confirmed,confirmed,8479394,8481611,8478499,8483548,,
+2026-12-21,VGK,CAR,Adin Hill,Brandon Bussi,2.75,3.53,0.38,0.62,,136,-162,2026020589,,,,6.5,0.485,105,-125,v3-nhl-xg,live,0.176,0.381,1.5,-192,160,,,,,,,,,confirmed,confirmed,8479394,8481611,8478499,8483548,,
