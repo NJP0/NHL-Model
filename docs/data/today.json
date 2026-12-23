@@ -1,6 +1,6 @@
 {
  "date": "2026-12-22",
- "generated_at": "2026-12-23T02:51:54+00:00",
+ "generated_at": "2026-12-23T03:17:44+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
@@ -11,9 +11,9 @@
   {
    "id": 2026020590,
    "start_utc": "2026-12-23T00:00:00Z",
-   "state": "CRIT",
+   "state": "FINAL",
    "home_score": 1,
-   "away_score": 1,
+   "away_score": 2,
    "home": {
     "abbr": "TBL",
     "b2b": 0,
@@ -175,7 +175,7 @@
   {
    "id": 2026020592,
    "start_utc": "2026-12-23T00:00:00Z",
-   "state": "FINAL",
+   "state": "OFF",
    "home_score": 3,
    "away_score": 2,
    "home": {
@@ -261,7 +261,7 @@
   {
    "id": 2026020593,
    "start_utc": "2026-12-23T00:00:00Z",
-   "state": "FINAL",
+   "state": "OFF",
    "home_score": 3,
    "away_score": 4,
    "home": {
@@ -347,7 +347,7 @@
   {
    "id": 2026020594,
    "start_utc": "2026-12-23T00:00:00Z",
-   "state": "FINAL",
+   "state": "OFF",
    "home_score": 4,
    "away_score": 3,
    "home": {
@@ -425,7 +425,7 @@
   {
    "id": 2026020595,
    "start_utc": "2026-12-23T00:00:00Z",
-   "state": "FINAL",
+   "state": "OFF",
    "home_score": 6,
    "away_score": 3,
    "home": {
@@ -520,7 +520,7 @@
    "id": 2026020596,
    "start_utc": "2026-12-23T01:00:00Z",
    "state": "LIVE",
-   "home_score": 1,
+   "home_score": 2,
    "away_score": 2,
    "home": {
     "abbr": "NSH",
@@ -606,7 +606,7 @@
    "id": 2026020597,
    "start_utc": "2026-12-23T01:00:00Z",
    "state": "LIVE",
-   "home_score": 4,
+   "home_score": 5,
    "away_score": 1,
    "home": {
     "abbr": "DAL",
@@ -685,7 +685,7 @@
    "start_utc": "2026-12-23T01:00:00Z",
    "state": "LIVE",
    "home_score": 3,
-   "away_score": 7,
+   "away_score": 9,
    "home": {
     "abbr": "MIN",
     "b2b": 0,
@@ -770,7 +770,7 @@
    "id": 2026020600,
    "start_utc": "2026-12-23T02:30:00Z",
    "state": "LIVE",
-   "home_score": 0,
+   "home_score": 2,
    "away_score": 0,
    "home": {
     "abbr": "ANA",
@@ -848,8 +848,8 @@
    "id": 2026020599,
    "start_utc": "2026-12-23T02:40:00Z",
    "state": "LIVE",
-   "home_score": 0,
-   "away_score": 0,
+   "home_score": 1,
+   "away_score": 1,
    "home": {
     "abbr": "SEA",
     "b2b": 0,
