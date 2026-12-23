@@ -1,11 +1,11 @@
 {
  "date": "2026-12-22",
- "generated_at": "2026-12-23T00:49:04+00:00",
+ "generated_at": "2026-12-23T02:06:45+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
- "w_goalie": 0.0034082222255181855,
- "w_opp_goalie": -0.028556060901562635,
+ "w_goalie": 0.003408222225518186,
+ "w_opp_goalie": -0.028556060901562624,
  "data_through": "20261221",
  "games": [
   {
@@ -74,8 +74,8 @@
      "shotsOnGoalAgainst_form": 30.461
     }
    },
-   "base_home": 1.2880734921877919,
-   "base_away": 0.9933519951135141,
+   "base_home": 1.288073492187792,
+   "base_away": 0.9933519951135148,
    "odds": null,
    "projected": {
     "home_xg": 3.474,
@@ -90,8 +90,8 @@
    "id": 2026020591,
    "start_utc": "2026-12-23T00:00:00Z",
    "state": "LIVE",
-   "home_score": 2,
-   "away_score": 0,
+   "home_score": 4,
+   "away_score": 1,
    "home": {
     "abbr": "NYI",
     "b2b": 0,
@@ -160,8 +160,8 @@
      "shotsOnGoalAgainst_form": 29.293
     }
    },
-   "base_home": 1.1784810673086124,
-   "base_away": 1.1091233959299407,
+   "base_home": 1.178481067308613,
+   "base_away": 1.1091233959299411,
    "odds": null,
    "projected": {
     "home_xg": 3.176,
@@ -176,8 +176,8 @@
    "id": 2026020592,
    "start_utc": "2026-12-23T00:00:00Z",
    "state": "LIVE",
-   "home_score": 0,
-   "away_score": 0,
+   "home_score": 3,
+   "away_score": 1,
    "home": {
     "abbr": "NYR",
     "b2b": 0,
@@ -247,7 +247,7 @@
     }
    },
    "base_home": 0.9985758030766081,
-   "base_away": 1.293099611531693,
+   "base_away": 1.2930996115316935,
    "odds": null,
    "projected": {
     "home_xg": 2.704,
@@ -262,8 +262,8 @@
    "id": 2026020593,
    "start_utc": "2026-12-23T00:00:00Z",
    "state": "LIVE",
-   "home_score": 1,
-   "away_score": 1,
+   "home_score": 3,
+   "away_score": 3,
    "home": {
     "abbr": "PIT",
     "b2b": 0,
@@ -332,7 +332,7 @@
      "shotsOnGoalAgainst_form": 27.64
     }
    },
-   "base_home": 1.1604379786551495,
+   "base_home": 1.1604379786551497,
    "base_away": 1.1757860818221768,
    "odds": null,
    "projected": {
@@ -348,8 +348,8 @@
    "id": 2026020594,
    "start_utc": "2026-12-23T00:00:00Z",
    "state": "LIVE",
-   "home_score": 0,
-   "away_score": 1,
+   "home_score": 3,
+   "away_score": 3,
    "home": {
     "abbr": "CBJ",
     "b2b": 1,
@@ -410,8 +410,8 @@
      "shotsOnGoalAgainst_form": 27.444
     }
    },
-   "base_home": 1.0537818361553983,
-   "base_away": 1.1229597975269683,
+   "base_home": 1.0537818361553988,
+   "base_away": 1.1229597975269685,
    "odds": null,
    "projected": {
     "home_xg": 2.76,
@@ -426,7 +426,7 @@
    "id": 2026020595,
    "start_utc": "2026-12-23T00:00:00Z",
    "state": "LIVE",
-   "home_score": 2,
+   "home_score": 3,
    "away_score": 1,
    "home": {
     "abbr": "DET",
@@ -504,8 +504,8 @@
      "shotsOnGoalAgainst_form": 30.561
     }
    },
-   "base_home": 1.2468805153444826,
-   "base_away": 0.8778267596637266,
+   "base_home": 1.2468805153444829,
+   "base_away": 0.8778267596637268,
    "odds": null,
    "projected": {
     "home_xg": 3.584,
@@ -519,9 +519,9 @@
   {
    "id": 2026020596,
    "start_utc": "2026-12-23T01:00:00Z",
-   "state": "PRE",
-   "home_score": null,
-   "away_score": null,
+   "state": "LIVE",
+   "home_score": 0,
+   "away_score": 1,
    "home": {
     "abbr": "NSH",
     "b2b": 0,
@@ -590,45 +590,24 @@
      "shotsOnGoalAgainst_form": 29.601
     }
    },
-   "base_home": 1.235615601495373,
-   "base_away": 1.0181449607628392,
-   "odds": {
-    "book": "DraftKings",
-    "home_ml": -166.0,
-    "away_ml": 140.0,
-    "home_spread": -1.5,
-    "home_spread_odds": 160.0,
-    "away_spread": 1.5,
-    "away_spread_odds": -192.0,
-    "total": 6.5,
-    "over_odds": 105.0,
-    "under_odds": -125.0
-   },
+   "base_home": 1.2356156014953732,
+   "base_away": 1.0181449607628397,
+   "odds": null,
    "projected": {
     "home_xg": 3.383,
     "away_xg": 2.781,
     "home_win": 0.5939,
     "away_win": 0.406,
-    "home_edge": {
-     "odds": -166,
-     "implied": 0.6241,
-     "edge": -0.0301,
-     "ev": -0.0483
-    },
-    "away_edge": {
-     "odds": 140,
-     "implied": 0.4167,
-     "edge": -0.0106,
-     "ev": -0.0256
-    }
+    "home_edge": null,
+    "away_edge": null
    }
   },
   {
    "id": 2026020597,
    "start_utc": "2026-12-23T01:00:00Z",
-   "state": "PRE",
-   "home_score": null,
-   "away_score": null,
+   "state": "LIVE",
+   "home_score": 2,
+   "away_score": 0,
    "home": {
     "abbr": "DAL",
     "b2b": 0,
@@ -689,45 +668,24 @@
      "shotsOnGoalAgainst_form": 30.808
     }
    },
-   "base_home": 1.3049188051743572,
-   "base_away": 0.895882237156703,
-   "odds": {
-    "book": "DraftKings",
-    "home_ml": -238.0,
-    "away_ml": 195.0,
-    "home_spread": -1.5,
-    "home_spread_odds": 114.0,
-    "away_spread": 1.5,
-    "away_spread_odds": -135.0,
-    "total": 5.5,
-    "over_odds": -118.0,
-    "under_odds": -102.0
-   },
+   "base_home": 1.3049188051743577,
+   "base_away": 0.8958822371567032,
+   "odds": null,
    "projected": {
     "home_xg": 3.685,
     "away_xg": 2.401,
     "home_win": 0.6956,
     "away_win": 0.3043,
-    "home_edge": {
-     "odds": -238,
-     "implied": 0.7041,
-     "edge": -0.0085,
-     "ev": -0.0121
-    },
-    "away_edge": {
-     "odds": 195,
-     "implied": 0.339,
-     "edge": -0.0347,
-     "ev": -0.1024
-    }
+    "home_edge": null,
+    "away_edge": null
    }
   },
   {
    "id": 2026020598,
    "start_utc": "2026-12-23T01:00:00Z",
-   "state": "PRE",
-   "home_score": null,
-   "away_score": null,
+   "state": "LIVE",
+   "home_score": 3,
+   "away_score": 4,
    "home": {
     "abbr": "MIN",
     "b2b": 0,
@@ -796,43 +754,22 @@
      "shotsOnGoalAgainst_form": 27.934
     }
    },
-   "base_home": 1.239718448018658,
-   "base_away": 0.955245571682654,
-   "odds": {
-    "book": "DraftKings",
-    "home_ml": -205.0,
-    "away_ml": 170.0,
-    "home_spread": -1.5,
-    "home_spread_odds": 130.0,
-    "away_spread": 1.5,
-    "away_spread_odds": -155.0,
-    "total": 6.5,
-    "over_odds": 114.0,
-    "under_odds": -135.0
-   },
+   "base_home": 1.2397184480186585,
+   "base_away": 0.9552455716826542,
+   "odds": null,
    "projected": {
     "home_xg": 3.436,
     "away_xg": 2.535,
     "home_win": 0.6412,
     "away_win": 0.3588,
-    "home_edge": {
-     "odds": -205,
-     "implied": 0.6721,
-     "edge": -0.031,
-     "ev": -0.0461
-    },
-    "away_edge": {
-     "odds": 170,
-     "implied": 0.3704,
-     "edge": -0.0116,
-     "ev": -0.0313
-    }
+    "home_edge": null,
+    "away_edge": null
    }
   },
   {
    "id": 2026020600,
    "start_utc": "2026-12-23T02:30:00Z",
-   "state": "FUT",
+   "state": "PRE",
    "home_score": null,
    "away_score": null,
    "home": {
@@ -895,8 +832,8 @@
      "shotsOnGoalAgainst_form": 25.679
     }
    },
-   "base_home": 1.196796512862988,
-   "base_away": 1.0936053079602044,
+   "base_home": 1.1967965128629885,
+   "base_away": 1.093605307960205,
    "odds": {
     "book": "DraftKings",
     "home_ml": -105.0,
@@ -1003,7 +940,7 @@
     }
    },
    "base_home": 1.1752574809092784,
-   "base_away": 1.1508007633088801,
+   "base_away": 1.1508007633088806,
    "odds": {
     "book": "DraftKings",
     "home_ml": 102.0,
