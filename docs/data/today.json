@@ -1,6 +1,6 @@
 {
  "date": "2026-12-26",
- "generated_at": "2026-12-27T01:21:52+00:00",
+ "generated_at": "2026-12-27T01:52:08+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
@@ -11,7 +11,7 @@
   {
    "id": 2026020601,
    "start_utc": "2026-12-26T23:00:00Z",
-   "state": "LIVE",
+   "state": "FINAL",
    "home_score": 4,
    "away_score": 1,
    "home": {
@@ -90,7 +90,7 @@
    "id": 2026020602,
    "start_utc": "2026-12-27T00:00:00Z",
    "state": "LIVE",
-   "home_score": 2,
+   "home_score": 3,
    "away_score": 1,
    "home": {
     "abbr": "BOS",
@@ -270,7 +270,7 @@
    "id": 2026020604,
    "start_utc": "2026-12-27T00:00:00Z",
    "state": "LIVE",
-   "home_score": 1,
+   "home_score": 2,
    "away_score": 1,
    "home": {
     "abbr": "MTL",
@@ -348,8 +348,8 @@
    "id": 2026020606,
    "start_utc": "2026-12-27T00:00:00Z",
    "state": "LIVE",
-   "home_score": 1,
-   "away_score": 1,
+   "home_score": 3,
+   "away_score": 2,
    "home": {
     "abbr": "CAR",
     "b2b": 0,
@@ -520,7 +520,7 @@
    "id": 2026020608,
    "start_utc": "2026-12-27T00:00:00Z",
    "state": "LIVE",
-   "home_score": 0,
+   "home_score": 2,
    "away_score": 2,
    "home": {
     "abbr": "MIN",
@@ -607,7 +607,7 @@
    "start_utc": "2026-12-27T01:00:00Z",
    "state": "LIVE",
    "home_score": 1,
-   "away_score": 2,
+   "away_score": 3,
    "home": {
     "abbr": "WSH",
     "b2b": 0,
