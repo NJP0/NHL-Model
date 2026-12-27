@@ -1,6 +1,6 @@
 {
  "date": "2026-12-26",
- "generated_at": "2026-12-27T01:52:08+00:00",
+ "generated_at": "2026-12-27T02:30:41+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
@@ -11,7 +11,7 @@
   {
    "id": 2026020601,
    "start_utc": "2026-12-26T23:00:00Z",
-   "state": "FINAL",
+   "state": "OFF",
    "home_score": 4,
    "away_score": 1,
    "home": {
@@ -89,8 +89,8 @@
   {
    "id": 2026020602,
    "start_utc": "2026-12-27T00:00:00Z",
-   "state": "LIVE",
-   "home_score": 3,
+   "state": "CRIT",
+   "home_score": 4,
    "away_score": 1,
    "home": {
     "abbr": "BOS",
@@ -183,8 +183,8 @@
   {
    "id": 2026020603,
    "start_utc": "2026-12-27T00:00:00Z",
-   "state": "LIVE",
-   "home_score": 2,
+   "state": "FINAL",
+   "home_score": 5,
    "away_score": 1,
    "home": {
     "abbr": "BUF",
@@ -347,8 +347,8 @@
   {
    "id": 2026020606,
    "start_utc": "2026-12-27T00:00:00Z",
-   "state": "LIVE",
-   "home_score": 3,
+   "state": "CRIT",
+   "home_score": 7,
    "away_score": 2,
    "home": {
     "abbr": "CAR",
@@ -426,8 +426,8 @@
    "id": 2026020607,
    "start_utc": "2026-12-27T00:00:00Z",
    "state": "LIVE",
-   "home_score": 0,
-   "away_score": 0,
+   "home_score": 2,
+   "away_score": 1,
    "home": {
     "abbr": "NSH",
     "b2b": 0,
@@ -606,7 +606,7 @@
    "id": 2026020605,
    "start_utc": "2026-12-27T01:00:00Z",
    "state": "LIVE",
-   "home_score": 1,
+   "home_score": 4,
    "away_score": 3,
    "home": {
     "abbr": "WSH",
@@ -683,7 +683,7 @@
   {
    "id": 2026020609,
    "start_utc": "2026-12-27T03:00:00Z",
-   "state": "FUT",
+   "state": "PRE",
    "home_score": null,
    "away_score": null,
    "home": {
@@ -765,8 +765,8 @@
     "away_spread": 1.5,
     "away_spread_odds": -162.0,
     "total": 6.5,
-    "over_odds": -105.0,
-    "under_odds": -115.0
+    "over_odds": -110.0,
+    "under_odds": -110.0
    },
    "projected": {
     "home_xg": 3.419,
@@ -790,7 +790,7 @@
   {
    "id": 2026020610,
    "start_utc": "2026-12-27T03:00:00Z",
-   "state": "FUT",
+   "state": "PRE",
    "home_score": null,
    "away_score": null,
    "home": {
@@ -897,7 +897,7 @@
   {
    "id": 2026020611,
    "start_utc": "2026-12-27T03:00:00Z",
-   "state": "FUT",
+   "state": "PRE",
    "home_score": null,
    "away_score": null,
    "home": {
