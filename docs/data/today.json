@@ -1,11 +1,11 @@
 {
  "date": "2026-12-27",
- "generated_at": "2026-12-28T02:00:41+00:00",
+ "generated_at": "2026-12-28T02:21:30+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
- "w_goalie": 0.0033882629100736154,
- "w_opp_goalie": -0.0283672259819278,
+ "w_goalie": 0.003388262910072247,
+ "w_opp_goalie": -0.02836722598192706,
  "data_through": "20261226",
  "games": [
   {
@@ -74,8 +74,8 @@
      "shotsOnGoalAgainst_form": 26.36
     }
    },
-   "base_home": 0.9647051312701134,
-   "base_away": 1.2064262547109557,
+   "base_home": 0.9647051312701156,
+   "base_away": 1.2064262547109592,
    "odds": null,
    "projected": {
     "home_xg": 2.634,
@@ -160,8 +160,8 @@
      "shotsOnGoalAgainst_form": 28.354
     }
    },
-   "base_home": 1.2310559964649552,
-   "base_away": 1.069818472011385,
+   "base_home": 1.2310559964649574,
+   "base_away": 1.0698184720113877,
    "odds": null,
    "projected": {
     "home_xg": 3.497,
@@ -246,8 +246,8 @@
      "shotsOnGoalAgainst_form": 26.358
     }
    },
-   "base_home": 1.0025414476962209,
-   "base_away": 1.1777994113755998,
+   "base_home": 1.002541447696221,
+   "base_away": 1.1777994113756,
    "odds": null,
    "projected": {
     "home_xg": 2.726,
@@ -262,7 +262,7 @@
    "id": 2026020615,
    "start_utc": "2026-12-28T00:00:00Z",
    "state": "LIVE",
-   "home_score": 1,
+   "home_score": 2,
    "away_score": 2,
    "home": {
     "abbr": "MTL",
@@ -332,8 +332,8 @@
      "shotsOnGoalAgainst_form": 24.57
     }
    },
-   "base_home": 0.9853306056479896,
-   "base_away": 1.1843626148453517,
+   "base_home": 0.9853306056479902,
+   "base_away": 1.1843626148453512,
    "odds": null,
    "projected": {
     "home_xg": 2.631,
@@ -418,8 +418,8 @@
      "shotsOnGoalAgainst_form": 28.939
     }
    },
-   "base_home": 1.3380936076103194,
-   "base_away": 0.9698248017483,
+   "base_home": 1.3380936076103185,
+   "base_away": 0.969824801748298,
    "odds": null,
    "projected": {
     "home_xg": 3.762,
@@ -504,8 +504,8 @@
      "shotsOnGoalAgainst_form": 25.676
     }
    },
-   "base_home": 0.9698422156052531,
-   "base_away": 1.1888146319335435,
+   "base_home": 0.9698422156052517,
+   "base_away": 1.1888146319335444,
    "odds": null,
    "projected": {
     "home_xg": 2.579,
@@ -520,8 +520,8 @@
    "id": 2026020618,
    "start_utc": "2026-12-28T01:00:00Z",
    "state": "LIVE",
-   "home_score": 1,
-   "away_score": 0,
+   "home_score": 2,
+   "away_score": 1,
    "home": {
     "abbr": "ANA",
     "b2b": 0,
@@ -590,8 +590,8 @@
      "shotsOnGoalAgainst_form": 26.711
     }
    },
-   "base_home": 1.1230601123038317,
-   "base_away": 1.1942026109963546,
+   "base_home": 1.1230601123038355,
+   "base_away": 1.1942026109963555,
    "odds": null,
    "projected": {
     "home_xg": 2.973,
