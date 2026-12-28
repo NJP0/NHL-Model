@@ -520,4 +520,4 @@ date,home,away,home_goalie,away_goalie,home_xg,away_xg,home_win_prob,away_win_pr
 2026-12-27,MTL,DAL,Jacob Fowler,Jake Oettinger,2.63,3.16,0.415,0.585,,-102,-118,2026020615,,,,5.5,0.52,102,-122,v3-nhl-xg,live,0.194,0.336,1.5,-270,220,,,,,,,,,projected,confirmed,8484170,8479979,8484170,8479979,,
 2026-12-27,NJD,BOS,Jake Allen,Jeremy Swayman,3.74,2.63,0.667,0.333,,-198,164,2026020616,,,,6.5,0.499,-130,110,v3-nhl-xg,live,0.432,0.146,-1.5,124,-148,,,,,,,,,projected,projected,8474596,8480280,8474596,8480022,,
 2026-12-27,NYI,OTT,Ilya Sorokin,Linus Ullmark,2.59,3.16,0.408,0.592,,164,-198,2026020617,,,,5.5,0.513,-118,-102,v3-nhl-xg,live,0.189,0.342,1.5,-170,142,,,,,,,,,projected,confirmed,8478009,8476999,8473575,8476999,,
-2026-12-27,ANA,COL,Ville Husso,Ilya Nabokov,3.07,3.39,0.45,0.55,,145,-175,2026020618,,,,6.5,0.517,-130,110,v3-nhl-xg,live,0.231,0.317,1.5,-162,136,,,,,,,,,projected,projected,8478024,8484996,8478024,8475809,,
+2026-12-27,ANA,COL,Ville Husso,Ilya Nabokov,3.07,3.39,0.45,0.55,,145,-175,2026020618,,,,6.5,0.517,-135,114,v3-nhl-xg,live,0.231,0.317,1.5,-162,136,,,,,,,,,projected,projected,8478024,8484996,8478024,8475809,,
