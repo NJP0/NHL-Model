@@ -1,11 +1,11 @@
 {
  "date": "2026-12-28",
- "generated_at": "2026-12-29T04:11:34+00:00",
+ "generated_at": "2026-12-29T04:24:03+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
- "w_goalie": 0.0032199437550862894,
- "w_opp_goalie": -0.028317389701676018,
+ "w_goalie": 0.0032199437550847394,
+ "w_opp_goalie": -0.02831738970167518,
  "data_through": "20261227",
  "games": [
   {
@@ -74,8 +74,8 @@
      "shotsOnGoalAgainst_form": 25.741
     }
    },
-   "base_home": 1.1834907938015597,
-   "base_away": 1.034142082055723,
+   "base_home": 1.1834907938015624,
+   "base_away": 1.0341420820557252,
    "odds": null,
    "projected": {
     "home_xg": 3.3,
@@ -176,8 +176,8 @@
      "shotsOnGoalAgainst_form": 25.703
     }
    },
-   "base_home": 1.2023702049668503,
-   "base_away": 1.0371175186416255,
+   "base_home": 1.2023702049668532,
+   "base_away": 1.0371175186416277,
    "odds": null,
    "projected": {
     "home_xg": 3.207,
@@ -254,8 +254,8 @@
      "shotsOnGoalAgainst_form": 28.388
     }
    },
-   "base_home": 1.1907876544203773,
-   "base_away": 1.083364465262795,
+   "base_home": 1.1907876544203797,
+   "base_away": 1.0833644652627965,
    "odds": null,
    "projected": {
     "home_xg": 3.3,
@@ -340,8 +340,8 @@
      "shotsOnGoalAgainst_form": 26.428
     }
    },
-   "base_home": 1.2329263031379276,
-   "base_away": 1.0243033475387984,
+   "base_home": 1.2329263031379278,
+   "base_away": 1.024303347538799,
    "odds": null,
    "projected": {
     "home_xg": 3.439,
@@ -418,8 +418,8 @@
      "shotsOnGoalAgainst_form": 26.175
     }
    },
-   "base_home": 1.3747585498845953,
-   "base_away": 0.8745816974827347,
+   "base_home": 1.3747585498845976,
+   "base_away": 0.8745816974827363,
    "odds": null,
    "projected": {
     "home_xg": 3.824,
@@ -512,8 +512,8 @@
      "shotsOnGoalAgainst_form": 29.597
     }
    },
-   "base_home": 1.195054770228003,
-   "base_away": 1.080533715145407,
+   "base_home": 1.1950547702280065,
+   "base_away": 1.0805337151454086,
    "odds": null,
    "projected": {
     "home_xg": 3.32,
@@ -606,8 +606,8 @@
      "shotsOnGoalAgainst_form": 28.188
     }
    },
-   "base_home": 0.9830460283901037,
-   "base_away": 1.2364453430519515,
+   "base_home": 0.9830460283901081,
+   "base_away": 1.2364453430519533,
    "odds": null,
    "projected": {
     "home_xg": 2.621,
