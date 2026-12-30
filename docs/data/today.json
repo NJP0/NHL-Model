@@ -1,6 +1,6 @@
 {
  "date": "2026-12-29",
- "generated_at": "2026-12-30T02:35:45+00:00",
+ "generated_at": "2026-12-30T02:58:36+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
@@ -11,8 +11,8 @@
   {
    "id": 2026020626,
    "start_utc": "2026-12-30T00:00:00Z",
-   "state": "CRIT",
-   "home_score": 2,
+   "state": "FINAL",
+   "home_score": 3,
    "away_score": 4,
    "home": {
     "abbr": "MTL",
@@ -177,7 +177,7 @@
    "start_utc": "2026-12-30T00:00:00Z",
    "state": "CRIT",
    "home_score": 4,
-   "away_score": 2,
+   "away_score": 4,
    "home": {
     "abbr": "TBL",
     "b2b": 1,
@@ -253,9 +253,9 @@
   {
    "id": 2026020629,
    "start_utc": "2026-12-30T00:00:00Z",
-   "state": "LIVE",
+   "state": "FINAL",
    "home_score": 5,
-   "away_score": 3,
+   "away_score": 4,
    "home": {
     "abbr": "NYR",
     "b2b": 0,
@@ -355,7 +355,7 @@
   {
    "id": 2026020630,
    "start_utc": "2026-12-30T00:00:00Z",
-   "state": "CRIT",
+   "state": "FINAL",
    "home_score": 4,
    "away_score": 7,
    "home": {
@@ -512,7 +512,7 @@
    "id": 2026020632,
    "start_utc": "2026-12-30T01:00:00Z",
    "state": "LIVE",
-   "home_score": 4,
+   "home_score": 5,
    "away_score": 1,
    "home": {
     "abbr": "CGY",
@@ -598,8 +598,8 @@
    "id": 2026020633,
    "start_utc": "2026-12-30T02:00:00Z",
    "state": "LIVE",
-   "home_score": 1,
-   "away_score": 0,
+   "home_score": 2,
+   "away_score": 1,
    "home": {
     "abbr": "COL",
     "b2b": 0,
@@ -684,7 +684,7 @@
    "id": 2026020634,
    "start_utc": "2026-12-30T02:00:00Z",
    "state": "LIVE",
-   "home_score": 0,
+   "home_score": 1,
    "away_score": 1,
    "home": {
     "abbr": "UTA",
@@ -761,9 +761,9 @@
   {
    "id": 2026020635,
    "start_utc": "2026-12-30T02:40:00Z",
-   "state": "PRE",
-   "home_score": null,
-   "away_score": null,
+   "state": "LIVE",
+   "home_score": 0,
+   "away_score": 0,
    "home": {
     "abbr": "SEA",
     "b2b": 0,
@@ -826,35 +826,14 @@
    },
    "base_home": 1.0364690572091604,
    "base_away": 1.1784849981524497,
-   "odds": {
-    "book": "DraftKings",
-    "home_ml": 114.0,
-    "away_ml": -135.0,
-    "home_spread": 1.5,
-    "home_spread_odds": -225.0,
-    "away_spread": -1.5,
-    "away_spread_odds": 185.0,
-    "total": 6.5,
-    "over_odds": -105.0,
-    "under_odds": -115.0
-   },
+   "odds": null,
    "projected": {
     "home_xg": 2.802,
     "away_xg": 3.255,
     "home_win": 0.4283,
     "away_win": 0.5716,
-    "home_edge": {
-     "odds": 114,
-     "implied": 0.4673,
-     "edge": -0.039,
-     "ev": -0.0834
-    },
-    "away_edge": {
-     "odds": -135,
-     "implied": 0.5745,
-     "edge": -0.0028,
-     "ev": -0.0049
-    }
+    "home_edge": null,
+    "away_edge": null
    }
   },
   {
@@ -934,7 +913,7 @@
    "base_home": 1.3235592440378081,
    "base_away": 0.9567033361784851,
    "odds": {
-    "book": "DraftKings",
+    "book": "Draft Kings",
     "home_ml": -108.0,
     "away_ml": -112.0,
     "home_spread": -1.5,
