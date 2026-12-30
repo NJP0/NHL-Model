@@ -1,6 +1,6 @@
 {
  "date": "2026-12-29",
- "generated_at": "2026-12-30T03:29:12+00:00",
+ "generated_at": "2026-12-30T03:43:10+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
@@ -175,7 +175,7 @@
   {
    "id": 2026020628,
    "start_utc": "2026-12-30T00:00:00Z",
-   "state": "FINAL",
+   "state": "OFF",
    "home_score": 4,
    "away_score": 5,
    "home": {
@@ -433,7 +433,7 @@
   {
    "id": 2026020631,
    "start_utc": "2026-12-30T01:00:00Z",
-   "state": "CRIT",
+   "state": "FINAL",
    "home_score": 2,
    "away_score": 5,
    "home": {
@@ -511,7 +511,7 @@
   {
    "id": 2026020632,
    "start_utc": "2026-12-30T01:00:00Z",
-   "state": "LIVE",
+   "state": "CRIT",
    "home_score": 5,
    "away_score": 1,
    "home": {
