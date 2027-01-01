@@ -1,6 +1,6 @@
 {
  "date": "2026-12-31",
- "generated_at": "2027-01-01T02:37:22+00:00",
+ "generated_at": "2027-01-01T03:10:02+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
@@ -417,7 +417,7 @@
   {
    "id": 2026020647,
    "start_utc": "2026-12-31T23:00:00Z",
-   "state": "FINAL",
+   "state": "OFF",
    "home_score": 2,
    "away_score": 1,
    "home": {
@@ -505,7 +505,7 @@
    "start_utc": "2027-01-01T01:00:00Z",
    "state": "LIVE",
    "home_score": 3,
-   "away_score": 0,
+   "away_score": 1,
    "home": {
     "abbr": "CGY",
     "b2b": 0,
