@@ -556,4 +556,4 @@ date,home,away,home_goalie,away_goalie,home_xg,away_xg,home_win_prob,away_win_pr
 2027-01-01,CHI,BOS,Spencer Knight,Michael DiPietro,2.95,3.2,0.461,0.539,,130,-155,2026020651,,,,6.5,0.468,105,-125,v3-nhl-xg,live,0.235,0.301,1.5,-205,170,,,,,,,,,projected,projected,8481519,8480022,8481519,8480280,,
 2027-01-01,ANA,NJD,Laurent Brossoit,Connor Hellebuyck,3.14,3.19,0.493,0.507,,124,-148,2026020652,,,,6.5,0.497,-130,110,v3-nhl-xg,live,0.264,0.277,1.5,-192,160,,,,,,,,,confirmed,projected,8478024,8476945,8476316,8476945,,
 2027-01-01,SJS,PHI,Yaroslav Askarov,Joseph Woll,2.91,3.16,0.46,0.54,,-108,-112,2026020653,,,,6.5,0.455,105,-125,v3-nhl-xg,live,0.234,0.3,1.5,-290,235,,,,,,,,,projected,projected,8482137,8479361,8477968,8479361,,
-2027-01-01,PIT,MIN,Sergei Murashov,Jesper Wallstedt,2.62,3.67,0.341,0.659,,170,-205,2026020654,,,,6.5,0.486,-112,-108,v3-nhl-xg,live,0.15,0.421,1.5,-142,120,,,,,,,,,projected,confirmed,8483703,8482661,8483703,8482661,,
+2027-01-01,PIT,MIN,Sergei Murashov,Jesper Wallstedt,2.62,3.67,0.341,0.659,,190,-230,2026020654,,,,6.5,0.486,-108,-112,v3-nhl-xg,live,0.15,0.421,1.5,-130,110,,,,,,,,,projected,confirmed,8483703,8482661,8483703,8482661,,
