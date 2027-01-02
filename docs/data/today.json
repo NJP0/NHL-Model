@@ -1,11 +1,11 @@
 {
  "date": "2027-01-01",
- "generated_at": "2027-01-02T01:43:35+00:00",
+ "generated_at": "2027-01-02T02:36:08+00:00",
  "model_version": "v3-nhl-xg",
  "ot_home": 0.5,
  "max_goals": 12,
- "w_goalie": 0.003278247236947224,
- "w_opp_goalie": -0.028142993731913105,
+ "w_goalie": 0.0032782472369472476,
+ "w_opp_goalie": -0.028142993731913157,
  "data_through": "20261231",
  "games": [
   {
@@ -75,7 +75,7 @@
     }
    },
    "base_home": 1.1533631734845777,
-   "base_away": 1.1277429712725988,
+   "base_away": 1.1277429712725984,
    "odds": null,
    "projected": {
     "home_xg": 3.176,
@@ -152,8 +152,8 @@
      "shotsOnGoalAgainst_form": 29.104
     }
    },
-   "base_home": 1.1025201349858589,
-   "base_away": 1.154689287037199,
+   "base_home": 1.1025201349858584,
+   "base_away": 1.1546892870371992,
    "odds": null,
    "projected": {
     "home_xg": 2.957,
@@ -238,8 +238,8 @@
      "shotsOnGoalAgainst_form": 25.987
     }
    },
-   "base_home": 1.141751436226748,
-   "base_away": 1.1769180355671398,
+   "base_home": 1.1417514362267476,
+   "base_away": 1.1769180355671396,
    "odds": null,
    "projected": {
     "home_xg": 3.144,
@@ -316,8 +316,8 @@
      "shotsOnGoalAgainst_form": 26.793
     }
    },
-   "base_home": 1.0682837844599946,
-   "base_away": 1.1186490376817162,
+   "base_home": 1.0682837844599944,
+   "base_away": 1.118649037681716,
    "odds": null,
    "projected": {
     "home_xg": 2.923,
@@ -331,7 +331,7 @@
   {
    "id": 2026020654,
    "start_utc": "2027-01-01T23:00:00Z",
-   "state": "FINAL",
+   "state": "OFF",
    "home_score": 2,
    "away_score": 5,
    "home": {
@@ -394,8 +394,8 @@
      "shotsOnGoalAgainst_form": 25.051
     }
    },
-   "base_home": 0.9836845766648201,
-   "base_away": 1.2813087603701994,
+   "base_home": 0.9836845766648199,
+   "base_away": 1.2813087603701991,
    "odds": null,
    "projected": {
     "home_xg": 2.623,
